@@ -12,7 +12,7 @@ import java.util.Vector;
  */
 public class Encabezado {
     private String nombreArchivo = null;
-    private Vector<Campo> campos = null;
+    private Vector<Campo> campos = new Vector<>();
     private int llavePrimaria = -1; // Provisional: Se asume que es el indice del campo dentro de campos
     
     // Información sobre indices y arboles se dejaran hasta despues.

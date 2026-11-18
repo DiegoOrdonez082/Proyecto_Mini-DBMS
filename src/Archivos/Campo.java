@@ -11,7 +11,7 @@ package Archivos;
 public class Campo {
     private String nombre;
     private String tipo; // Entero, decimal, texto, fecha y booleano por minimo.
-    private int longitudMaxima; // -1 si no aplica; no es texto
+    private int longitudMaxima = -1; // -1 si no aplica; no es texto
     private boolean obligatorio;
     private String valorDefecto; // Se va convertir de string al tipo indicado
     
