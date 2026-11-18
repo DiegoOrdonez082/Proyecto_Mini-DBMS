@@ -4,6 +4,8 @@
  */
 package GestionIO;
 import Archivos.*;
+import java.io.IOException;
+import java.util.Vector;
 /**
  *
  * @author PC
@@ -23,8 +25,94 @@ public class Lector {
         return archivo;
     }
     
-    public Encabezado leerEncabezado() {
-        return new Encabezado();
+    public Encabezado leerEncabezado() throws IOException {
+        Encabezado enc = new Encabezado();
+        
+        archivo.buscar(0);
+        int tamanioNombre = archivo.leerEntero32();
+        enc.setNombreArchivo(archivo.leerDatos(tamanioNombre));
+        
+        // Metadata
+        enc.setLlavePrimaria(archivo.leerEntero32());
+        Encabezado.REUTILIZACION reutilizacion = Encabezado.REUTILIZACION.BEST_FIT;
+        char charReutilizacion = (char) archivo.leerByte();
+        
+        switch (charReutilizacion) {
+            case 'B': {
+                reutilizacion = Encabezado.REUTILIZACION.BEST_FIT;
+                break;
+            }
+            case 'F': {
+                reutilizacion = Encabezado.REUTILIZACION.FIRST_FIT;
+                break;
+            }
+            case 'W': {
+                reutilizacion = Encabezado.REUTILIZACION.WORST_FIT;
+                break;
+            }
+            default: {
+                throw new IOException("Error: Politica de reutilización posiblemente corrupto");
+            }
+        }
+        
+        enc.setPoliticaAvail(reutilizacion);
+        enc.setCabeza(archivo.leerEntero32());
+        
+        enc.setRegistrosActivos(archivo.leerEntero32());
+        enc.setRegistrosEliminados(archivo.leerEntero32());
+        enc.setBytesLibres(archivo.leerEntero32());
+        
+        int cantidadCampos = archivo.leerEntero32();
+        Vector<Campo> campos = new Vector<>();
+        
+        for (int i = 0; i < cantidadCampos; ++i) {
+            Campo campo = new Campo();
+            
+            campo.setNombre(archivo.leerDatos(archivo.leerEntero32()));
+            
+            String tipoCodificado = "";
+            for (int c = 0; c < 3; ++c) {
+                tipoCodificado += (char) archivo.leerByte();
+            }
+            
+            String tipo = "";
+            switch (tipoCodificado) {
+                case "ENT": {
+                    tipo = "Entero";
+                    break;
+                }
+                case "DCM": {
+                    tipo = "Decimal";
+                    break;
+                }
+                case "TXT": {
+                    tipo = "Texto";
+                    break;
+                }
+                case "FCH": {
+                    tipo = "Fecha";
+                    break;
+                }
+                case "BLN": {
+                    tipo = "Booleano";
+                    break;
+                }
+                default: {
+                    throw new IOException("Error: El tipo de un campo está posiblemente corrupto.");
+                }
+            }
+            
+            campo.setTipo(tipo);
+            
+            campo.setLongitudMaxima(archivo.leerEntero32());
+            campo.setObligatorio(archivo.leerByte() != 0);
+            
+            campo.setValorDefecto(archivo.leerDatos(archivo.leerEntero32()));
+            campos.add(campo);
+        }
+        
+        enc.setCampos(campos);
+        return enc;
     }
     
     public int leerSiguiente(int offset) {

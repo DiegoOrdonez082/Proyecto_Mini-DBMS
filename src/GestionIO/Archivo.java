@@ -106,6 +106,10 @@ public class Archivo {
         abierto = false;
         f = null;
     }
+    
+    public int longitudDe(String texto) {
+        return texto.getBytes(StandardCharsets.UTF_8).length;
+    }
 
     public String getNombre() {
         if (file != null) {
