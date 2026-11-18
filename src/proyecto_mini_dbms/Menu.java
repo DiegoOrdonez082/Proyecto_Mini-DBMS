@@ -1146,10 +1146,14 @@ public class Menu extends javax.swing.JFrame {
                         lectorMain = new Lector(archivoAbierto);
                         escritorMain = new Escritor(archivoAbierto);
 
-                        enc = lectorMain.leerEncabezado();
+                        try {
+                            enc = lectorMain.leerEncabezado();
+                        } catch (IOException ex) {
+                            JOptionPane.showMessageDialog(this, "Error inesperado al leer encabezado denuevo.");
+                        }
 
                         LabelEstadoAbierto.setText("Archivo abierto: " + nombre);
-                        JOptionPane.showMessageDialog(this, "Archivo abierto con exito.");
+                        JOptionPane.showMessageDialog(this, "Archivo abierto con éxito.");
                     }
                 } else {
                     JOptionPane.showMessageDialog(this,
@@ -1165,11 +1169,11 @@ public class Menu extends javax.swing.JFrame {
 
     private void BotonGuardarArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonGuardarArchivoActionPerformed
         if (archivoAbierto != null) {
-            // try {
-            escritorMain.escribirEncabezado(enc);
-            // } catch (IOException ex) {
-
-            //}
+            try {
+                escritorMain.escribirEncabezado(enc);
+            } catch (IOException ex) {
+                JOptionPane.showMessageDialog(this, "ERROR al guardar archivo: " + ex.getMessage());
+            }
             JOptionPane.showMessageDialog(this, "Archivo guardado con exito.");
         } else {
             JOptionPane.showMessageDialog(this, "No hay un archivo abierto para guardar.");
@@ -1501,6 +1505,12 @@ public class Menu extends javax.swing.JFrame {
 
         if (respuesta == JOptionPane.YES_OPTION) {
             Vector<Campo> campos = enc.getCampos();
+            
+            int llavePrimaria = enc.getLlavePrimaria();
+            
+            if (campoSeleccionado < llavePrimaria) {
+                enc.setLlavePrimaria(llavePrimaria - 1);
+            }
 
             campos.remove(campoSeleccionado);
             DefaultTableModel tablaCamposModel = (DefaultTableModel) tablaCampos.getModel();
