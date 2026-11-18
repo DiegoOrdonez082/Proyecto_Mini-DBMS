@@ -396,7 +396,7 @@
         </Container>
       </SubComponents>
     </Container>
-    <Container class="javax.swing.JDialog" name="jDialog3">
+    <Container class="javax.swing.JDialog" name="VentanaRegistros">
 
       <Layout>
         <DimensionLayout dim="0">

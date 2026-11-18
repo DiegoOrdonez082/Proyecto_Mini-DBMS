@@ -65,6 +65,7 @@ public class Menu extends javax.swing.JFrame {
         this.VentanaMenuArchivo.pack();
         this.VentanaMenuCampos.pack();
         this.VentanaRenombrarCampo.pack();
+        this.VentanaRegistros.pack();
     }
 
     /**
@@ -100,7 +101,7 @@ public class Menu extends javax.swing.JFrame {
         LabelCampoLlavePrimaria = new javax.swing.JLabel();
         BotonCambiarValorDefecto = new javax.swing.JButton();
         BotonCambiarLlavePrimaria = new javax.swing.JButton();
-        jDialog3 = new javax.swing.JDialog();
+        VentanaRegistros = new javax.swing.JDialog();
         jPanel4 = new javax.swing.JPanel();
         jLabel7 = new javax.swing.JLabel();
         jButton15 = new javax.swing.JButton();
@@ -549,14 +550,14 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)))
         );
 
-        javax.swing.GroupLayout jDialog3Layout = new javax.swing.GroupLayout(jDialog3.getContentPane());
-        jDialog3.getContentPane().setLayout(jDialog3Layout);
-        jDialog3Layout.setHorizontalGroup(
-            jDialog3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout VentanaRegistrosLayout = new javax.swing.GroupLayout(VentanaRegistros.getContentPane());
+        VentanaRegistros.getContentPane().setLayout(VentanaRegistrosLayout);
+        VentanaRegistrosLayout.setHorizontalGroup(
+            VentanaRegistrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
-        jDialog3Layout.setVerticalGroup(
-            jDialog3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        VentanaRegistrosLayout.setVerticalGroup(
+            VentanaRegistrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
@@ -1019,7 +1020,7 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonMenuCamposActionPerformed
 
     private void BotonMenuRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMenuRegistrosActionPerformed
-        this.jDialog3.setVisible(true);
+        this.VentanaRegistros.setVisible(true);
         this.setVisible(false);
     }//GEN-LAST:event_BotonMenuRegistrosActionPerformed
 
@@ -1034,7 +1035,7 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton13ActionPerformed
 
     private void jButton19ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton19ActionPerformed
-        this.jDialog3.setVisible(false);
+        this.VentanaRegistros.setVisible(false);
         this.setVisible(true);
     }//GEN-LAST:event_jButton19ActionPerformed
 
@@ -1692,6 +1693,7 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JDialog VentanaCambiarValorDefecto;
     private javax.swing.JDialog VentanaMenuArchivo;
     private javax.swing.JDialog VentanaMenuCampos;
+    private javax.swing.JDialog VentanaRegistros;
     private javax.swing.JDialog VentanaRenombrarCampo;
     private javax.swing.JButton jButton13;
     private javax.swing.JButton jButton15;
@@ -1702,7 +1704,6 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton jButton20;
     private javax.swing.JButton jButton21;
     private javax.swing.JButton jButton22;
-    private javax.swing.JDialog jDialog3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
