@@ -57,7 +57,7 @@ public class Menu extends javax.swing.JFrame {
 
         tablaCampos.setAutoCreateRowSorter(false);
         tablaCampos.setRowSorter(null);
-        
+
         this.VentanaAgregarCampo.pack();
         this.VentanaCambiarLongitudMax.pack();
         this.VentanaCambiarTipo.pack();
@@ -159,10 +159,12 @@ public class Menu extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         BotonCerrarAplicacion = new javax.swing.JButton();
 
+        VentanaMenuArchivo.setResizable(false);
+
         jPanel1.setBackground(new java.awt.Color(51, 255, 204));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
-        jLabel4.setText("Menu Archivo");
+        jLabel4.setText("Menú Archivo");
 
         BotonCrearArchivo.setText("Crear");
         BotonCrearArchivo.addActionListener(new java.awt.event.ActionListener() {
@@ -259,6 +261,8 @@ public class Menu extends javax.swing.JFrame {
             VentanaMenuArchivoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
+
+        VentanaMenuCampos.setResizable(false);
 
         jPanel3.setBackground(new java.awt.Color(51, 255, 204));
 
@@ -366,19 +370,19 @@ public class Menu extends javax.swing.JFrame {
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 656, Short.MAX_VALUE))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(BotonRenombrarCampo, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(BotonAgregarCampo, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGap(6, 6, 6))
-                                .addComponent(BotonCambiarTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(BotonBorrarCampo, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                                .addComponent(BotonCambiarLongitudMax)
-                                .addGap(3, 3, 3)))
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                        .addComponent(BotonAgregarCampo, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(9, 9, 9))
+                                    .addComponent(BotonCambiarTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                        .addComponent(BotonBorrarCampo, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(jButton13, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                                    .addComponent(BotonCambiarLongitudMax)
+                                    .addGap(3, 3, 3)))
+                            .addComponent(BotonRenombrarCampo, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(25, 25, 25))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
@@ -560,6 +564,8 @@ public class Menu extends javax.swing.JFrame {
             .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
+        VentanaAgregarCampo.setResizable(false);
+
         jLabel6.setText("Definir nuevo campo");
 
         jLabel9.setText("Nombre:");
@@ -656,6 +662,8 @@ public class Menu extends javax.swing.JFrame {
                 .addGap(29, 29, 29))
         );
 
+        VentanaRenombrarCampo.setResizable(false);
+
         jLabel15.setText("Cambiar Nombre de Campo");
 
         jLabel16.setText("Nuevo nombre:");
@@ -699,6 +707,8 @@ public class Menu extends javax.swing.JFrame {
                 .addComponent(BotonCambiarNombreCampo)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
+
+        VentanaCambiarTipo.setResizable(false);
 
         jLabel17.setText("Cambiar Tipo de Campo");
 
@@ -746,6 +756,8 @@ public class Menu extends javax.swing.JFrame {
                 .addContainerGap(17, Short.MAX_VALUE))
         );
 
+        VentanaCambiarLongitudMax.setResizable(false);
+
         jLabel19.setText("Cambiar Longitud Máxima");
 
         jLabel20.setText("Longitud Máxima: ");
@@ -790,6 +802,8 @@ public class Menu extends javax.swing.JFrame {
                 .addComponent(BotonCambiarLongMaxCampo)
                 .addContainerGap(21, Short.MAX_VALUE))
         );
+
+        VentanaCambiarValorDefecto.setResizable(false);
 
         jLabel22.setText("Cambiar Valor por Defecto");
 
@@ -848,7 +862,12 @@ public class Menu extends javax.swing.JFrame {
                 .addGap(30, 30, 30))
         );
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         jPanel2.setBackground(new java.awt.Color(102, 255, 204));
 
@@ -980,42 +999,6 @@ public class Menu extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "Aún no hay ningún archivo abierto. Puede ir a Menú Archivo y crear o abrir uno.");
         }
-
-//        DefaultTableModel tablaCamposModel = (DefaultTableModel) tablaCampos.getModel();
-//
-//        // ENCABEZADO DE EJEMPLO:
-//        Encabezado encDefecto = new Encabezado();
-//
-//        Vector<Campo> campos = encDefecto.getCampos();
-//        Campo campoDefecto = new Campo();
-//
-//        campoDefecto.setNombre("Campo1");
-//        campoDefecto.setTipo("Texto");
-//        campoDefecto.setObligatorio(true);
-//        campoDefecto.setLongitudMaxima(30);
-//
-//        campos.add(campoDefecto);
-//        encDefecto.setCampos(campos);
-//        encDefecto.setNombreArchivo("NO HAY ARCHIVO / PRUEBA");
-//        encDefecto.setLlavePrimaria(0);
-//
-//        enc = encDefecto;
-//
-//        for (int campo = 0; campo < campos.size(); ++campo) {
-//            Campo campoObj = campos.get(campo);
-//            tablaCamposModel.addRow(new Object[]{
-//                campoObj.getNombre(),
-//                campoObj.getTipo(),
-//                campoObj.getLongitudMaxima(),
-//                campoObj.isObligatorio(),
-//                campoObj.getValorDefecto()
-//            });
-//        }
-//
-//        this.LabelNombreMenuCampos.setText("Campos de archivo: " + enc.getNombreArchivo());
-//        this.LabelCampoLlavePrimaria.setText("Campo llave primaria: " + campos.get(enc.getLlavePrimaria()).getNombre());
-//        this.VentanaMenuCampos.setVisible(true);
-//        this.setVisible(false);
     }//GEN-LAST:event_BotonMenuCamposActionPerformed
 
     private void BotonMenuRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMenuRegistrosActionPerformed
@@ -1086,16 +1069,25 @@ public class Menu extends javax.swing.JFrame {
 
                     Escritor escritor = new Escritor(archivoLogico);
                     escritor.escribirEncabezado(encDefecto);
+                    
+                    boolean exitoCerrar = false;
+                    
+                    try {
+                        archivoLogico.cerrar();
+                        exitoCerrar = true;
+                    } catch (IOException ex) {
+                        mostrarError("Error al cerrar el archivo creado.");
+                    }
 
-                    JOptionPane.showMessageDialog(this,
+                    if (exitoCerrar) {
+                        JOptionPane.showMessageDialog(this,
                             "Archivo creado correctamente.");
+                    }
                 } else {
-                    JOptionPane.showMessageDialog(this,
-                            "El archivo ya existe.");
+                    mostrarError("El archivo ya existe.");
                 }
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this,
-                        "Error: " + ex.getMessage());
+                mostrarError("Error: " + ex.getMessage());
             }
         }
     }//GEN-LAST:event_BotonCrearArchivoActionPerformed
@@ -1130,12 +1122,12 @@ public class Menu extends javax.swing.JFrame {
                     try {
                         lector.leerEncabezado();
                         exito = true;
-                    } catch (Exception ex) { // Aun no se sabe que tipo especifico de excepciones
-                        JOptionPane.showMessageDialog(this, "Error al abrir el archivo: Encabezado no compatible.\n" + ex.getMessage());
+                    } catch (IOException ex) { // Aun no se sabe que tipo especifico de excepciones
+                        mostrarError("Error al abrir el archivo: Encabezado no compatible.\n" + ex.getMessage());
                         try {
                             archivoAbierto.cerrar();
                         } catch (IOException exception) {
-                            JOptionPane.showMessageDialog(this, "Error al cerrar el archivo de manera segura.");
+                            mostrarError("Error al cerrar el archivo de manera segura.");
                         } finally {
                             archivo = null;
                             archivoAbierto = null;
@@ -1149,21 +1141,18 @@ public class Menu extends javax.swing.JFrame {
                         try {
                             enc = lectorMain.leerEncabezado();
                         } catch (IOException ex) {
-                            JOptionPane.showMessageDialog(this, "Error inesperado al leer encabezado denuevo.");
+                            mostrarError("Error inesperado al leer encabezado denuevo.");
                         }
 
                         LabelEstadoAbierto.setText("Archivo abierto: " + nombre);
                         JOptionPane.showMessageDialog(this, "Archivo abierto con éxito.");
                     }
                 } else {
-                    JOptionPane.showMessageDialog(this,
-                            "El archivo debe tener extensión .dat.",
-                            "Extensión incorrecta",
-                            JOptionPane.ERROR_MESSAGE);
+                    mostrarError("El archivo debe tener extensión .dat.");
                 }
             }
         } else {
-            JOptionPane.showMessageDialog(this, "Ya hay un archivo abierto.");
+            mostrarError("Ya hay un archivo abierto.");
         }
     }//GEN-LAST:event_BotonAbrirArchivoActionPerformed
 
@@ -1172,7 +1161,7 @@ public class Menu extends javax.swing.JFrame {
             try {
                 escritorMain.escribirEncabezado(enc);
             } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "ERROR al guardar archivo: " + ex.getMessage());
+                mostrarError("ERROR al guardar archivo: " + ex.getMessage());
             }
             JOptionPane.showMessageDialog(this, "Archivo guardado con exito.");
         } else {
@@ -1182,20 +1171,7 @@ public class Menu extends javax.swing.JFrame {
 
     private void BotonCerrarArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCerrarArchivoActionPerformed
         if (archivoAbierto != null) {
-            boolean exito = false;
-
-            try {
-                archivoAbierto.cerrar();
-
-                archivoAbierto = null;
-                enc = null;
-                lectorMain = null;
-                escritorMain = null;
-
-                exito = true;
-            } catch (IOException ex) {
-                JOptionPane.showMessageDialog(this, "Error al cerrar el archivo de manera segura.\n" + ex.getMessage());
-            }
+            boolean exito = cerrarArchivo();
 
             if (exito) {
                 JOptionPane.showMessageDialog(this, "Archivo cerrado con exito.");
@@ -1215,14 +1191,14 @@ public class Menu extends javax.swing.JFrame {
         String nombreCampo = this.FieldNombreCampo.getText();
 
         if (nombreCampo.isBlank()) {
-            JOptionPane.showMessageDialog(this, "El nombre no puede estar vacío.");
+            mostrarError("El nombre no puede estar vacío.");
             return;
         }
 
         Vector<Campo> campos = enc.getCampos();
         for (int campo = 0; campo < campos.size(); ++campo) {
             if (campos.get(campo).getNombre().equals(nombreCampo)) {
-                JOptionPane.showMessageDialog(this, "Ya existe un campo con este nombre.");
+                mostrarError("Ya existe un campo con este nombre.");
                 return;
             }
         }
@@ -1234,12 +1210,12 @@ public class Menu extends javax.swing.JFrame {
             try {
                 longMax = Integer.parseInt(this.FieldLongMaxCampo.getText());
             } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(this, "La longitud máxima solamente puede ser un entero positivo.");
+                mostrarError("La longitud máxima solamente puede ser un entero positivo.");
                 return;
             }
 
             if (longMax <= 0) {
-                JOptionPane.showMessageDialog(this, "La longitud máxima no puede ser menor o igual a 0.");
+                mostrarError("La longitud máxima no puede ser menor o igual a 0.");
                 return;
             }
         }
@@ -1296,7 +1272,7 @@ public class Menu extends javax.swing.JFrame {
             }
             case "Texto": {
                 if (valorDefecto.length() > longMax) {
-                    JOptionPane.showMessageDialog(this, "El valor por defecto no puede exceder la longitud máxima.");
+                    mostrarError("El valor por defecto no puede exceder la longitud máxima.");
                     return;
                 }
                 break;
@@ -1304,7 +1280,7 @@ public class Menu extends javax.swing.JFrame {
         }
 
         if (!valorDefectoValido) {
-            JOptionPane.showMessageDialog(this, "El valor por defecto no coincide con el tipo elegido.");
+            mostrarError("El valor por defecto no coincide con el tipo elegido.");
             return;
         }
 
@@ -1350,7 +1326,7 @@ public class Menu extends javax.swing.JFrame {
         String nombreCampo = this.FieldCambiarNombreCampo.getText();
 
         if (nombreCampo.isBlank()) {
-            JOptionPane.showMessageDialog(this, "El nuevo nombre no puede estar vacío.");
+            mostrarError("El nuevo nombre no puede estar vacío.");
             return;
         }
 
@@ -1359,7 +1335,7 @@ public class Menu extends javax.swing.JFrame {
         Vector<Campo> campos = enc.getCampos();
         for (int campo = 0; campo < campos.size(); ++campo) {
             if (campos.get(campo).getNombre().equals(nombreCampo)) {
-                JOptionPane.showMessageDialog(this, "Ya existe un campo con este nombre.");
+                mostrarError("Ya existe un campo con este nombre.");
                 return;
             }
 
@@ -1371,6 +1347,9 @@ public class Menu extends javax.swing.JFrame {
         campos.get(campoSeleccionado).setNombre(nombreCampo);
         tablaCampos.setValueAt(nombreCampo, filaSeleccionada, 0);
         enc.setCampos(campos);
+        if (campoSeleccionado == enc.getLlavePrimaria()) {
+            actualizarLabelLlavePrimaria(filaSeleccionada);
+        }
         JOptionPane.showMessageDialog(this, "Nombre de campo fue cambiado con éxito.");
     }//GEN-LAST:event_BotonCambiarNombreCampoActionPerformed
 
@@ -1461,17 +1440,17 @@ public class Menu extends javax.swing.JFrame {
         try {
             longMax = Integer.parseInt(this.FieldCambiarLongMax.getText());
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this, "La longitud máxima solamente puede ser un entero positivo.");
+            mostrarError("La longitud máxima solamente puede ser un entero positivo.");
             return;
         }
 
         if (longMax <= 0) {
-            JOptionPane.showMessageDialog(this, "La longitud máxima no puede ser menor o igual a 0.");
+            mostrarError("La longitud máxima no puede ser menor o igual a 0.");
             return;
         }
 
         if (campos.get(campoSeleccionado).getValorDefecto().length() > longMax) {
-            JOptionPane.showMessageDialog(this, "El valor por defecto no puede exceder la nueva longitud máxima.");
+            mostrarError("El valor por defecto no puede exceder la nueva longitud máxima.");
             return;
         }
 
@@ -1491,7 +1470,7 @@ public class Menu extends javax.swing.JFrame {
 
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
         if (enc.getLlavePrimaria() == campoSeleccionado) {
-            JOptionPane.showMessageDialog(this, "No se puede borrar el campo llave primaria.");
+            mostrarError("No se puede borrar el campo llave primaria.");
             return;
         }
 
@@ -1505,9 +1484,9 @@ public class Menu extends javax.swing.JFrame {
 
         if (respuesta == JOptionPane.YES_OPTION) {
             Vector<Campo> campos = enc.getCampos();
-            
+
             int llavePrimaria = enc.getLlavePrimaria();
-            
+
             if (campoSeleccionado < llavePrimaria) {
                 enc.setLlavePrimaria(llavePrimaria - 1);
             }
@@ -1581,7 +1560,7 @@ public class Menu extends javax.swing.JFrame {
                 int longMax = campos.get(campoSeleccionado).getLongitudMaxima();
 
                 if (valorDefecto.length() > longMax) {
-                    JOptionPane.showMessageDialog(this, "El valor por defecto no puede exceder la longitud máxima.");
+                    mostrarError("El valor por defecto no puede exceder la longitud máxima.");
                     return;
                 }
                 break;
@@ -1589,7 +1568,7 @@ public class Menu extends javax.swing.JFrame {
         }
 
         if (!valorDefectoValido) {
-            JOptionPane.showMessageDialog(this, "El valor por defecto no coincide con el tipo elegido.");
+            mostrarError("El valor por defecto no coincide con el tipo elegido.");
             return;
         }
 
@@ -1640,11 +1619,40 @@ public class Menu extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_ComboTipoCampoActionPerformed
 
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        if (archivoAbierto != null) {
+            cerrarArchivo();
+        }
+    }//GEN-LAST:event_formWindowClosing
+
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> new Menu().setVisible(true));
+    }
+
+    private boolean cerrarArchivo() {
+        if (archivoAbierto == null) {
+            return true;
+        }
+        
+        boolean exito = false;
+
+        try {
+            archivoAbierto.cerrar();
+
+            archivoAbierto = null;
+            enc = null;
+            lectorMain = null;
+            escritorMain = null;
+
+            exito = true;
+        } catch (IOException ex) {
+            mostrarError("Error al cerrar el archivo de manera segura.\n" + ex.getMessage());
+        }
+        
+        return exito;
     }
 
     private int conseguirCampoConNombre(int filaSeleccionada) {
@@ -1660,6 +1668,22 @@ public class Menu extends javax.swing.JFrame {
         }
 
         return campoSeleccionado;
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(
+                null,
+                mensaje,
+                "Error",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+
+    private void actualizarLabelLlavePrimaria(int filaSeleccionada) {
+        int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
+        Vector<Campo> campos = enc.getCampos();
+
+        LabelCampoLlavePrimaria.setText("Campo Llave Primaria: " + campos.get(campoSeleccionado).getNombre());
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
