@@ -402,7 +402,7 @@
         </Container>
       </SubComponents>
     </Container>
-    <Container class="javax.swing.JDialog" name="jDialog3">
+    <Container class="javax.swing.JDialog" name="VentanaMenuRegistros">
 
       <Layout>
         <DimensionLayout dim="0">
@@ -431,41 +431,41 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="jScrollPane2" alignment="0" min="-2" pref="440" max="-2" attributes="0"/>
-                          <Component id="jLabel8" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="LabelNombreBaseDatos" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jButton20" min="-2" pref="131" max="-2" attributes="0"/>
+                                  <Component id="BotonListarRegistros" min="-2" pref="131" max="-2" attributes="0"/>
                                   <Group type="103" groupAlignment="1" attributes="0">
-                                      <Component id="jButton17" min="-2" pref="128" max="-2" attributes="0"/>
-                                      <Component id="jButton18" min="-2" pref="128" max="-2" attributes="0"/>
+                                      <Component id="BotonBorrarRegistros" min="-2" pref="128" max="-2" attributes="0"/>
+                                      <Component id="BotonModificarRegistros" min="-2" pref="128" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
                               <EmptySpace max="32767" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
                               <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
-                              <Component id="jButton21" max="32767" attributes="0"/>
+                              <Component id="BotonCargarRegistrosPrueba" max="32767" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Group type="102" alignment="1" attributes="0">
-                                      <Component id="jButton16" min="-2" pref="128" max="-2" attributes="0"/>
+                                      <Component id="BotonIntroducirRegistros" min="-2" pref="128" max="-2" attributes="0"/>
                                       <EmptySpace min="-2" pref="6" max="-2" attributes="0"/>
                                   </Group>
-                                  <Component id="jButton19" alignment="1" min="-2" pref="134" max="-2" attributes="0"/>
+                                  <Component id="BotonSalirRegistros" alignment="1" min="-2" pref="134" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
                           </Group>
                           <Group type="102" attributes="0">
                               <EmptySpace max="32767" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="jButton15" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
-                                  <Component id="jButton22" alignment="0" min="-2" pref="126" max="-2" attributes="0"/>
+                                  <Component id="BotonBuscarRegistros" alignment="0" min="-2" pref="127" max="-2" attributes="0"/>
+                                  <Component id="BotonCruzarArchivosRegistros" alignment="0" min="-2" pref="126" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="32767" attributes="0"/>
                           </Group>
@@ -484,25 +484,25 @@
                       <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
                       <EmptySpace max="32767" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jLabel8" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="jButton16" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
+                          <Component id="LabelNombreBaseDatos" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="BotonIntroducirRegistros" alignment="3" min="-2" pref="38" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Group type="102" attributes="0">
-                              <Component id="jButton15" min="-2" pref="38" max="-2" attributes="0"/>
+                              <Component id="BotonBuscarRegistros" min="-2" pref="38" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jButton18" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="BotonModificarRegistros" min="-2" pref="37" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jButton17" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="BotonBorrarRegistros" min="-2" pref="37" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jButton20" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="BotonListarRegistros" min="-2" pref="37" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jButton21" min="-2" pref="37" max="-2" attributes="0"/>
+                              <Component id="BotonCargarRegistrosPrueba" min="-2" pref="37" max="-2" attributes="0"/>
                               <EmptySpace max="32767" attributes="0"/>
-                              <Component id="jButton22" min="-2" pref="35" max="-2" attributes="0"/>
+                              <Component id="BotonCruzarArchivosRegistros" min="-2" pref="35" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
-                              <Component id="jButton19" min="-2" pref="42" max="-2" attributes="0"/>
+                              <Component id="BotonSalirRegistros" min="-2" pref="42" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                           </Group>
                           <Component id="jScrollPane2" min="-2" pref="301" max="-2" attributes="0"/>
@@ -520,32 +520,32 @@
                 <Property name="text" type="java.lang.String" value="Menu Registros"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton15">
+            <Component class="javax.swing.JButton" name="BotonBuscarRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Buscar"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton16">
+            <Component class="javax.swing.JButton" name="BotonIntroducirRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Introducir"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton17">
+            <Component class="javax.swing.JButton" name="BotonBorrarRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Borrar"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton18">
+            <Component class="javax.swing.JButton" name="BotonModificarRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Modificar"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton19">
+            <Component class="javax.swing.JButton" name="BotonSalirRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Salir"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton19ActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonSalirRegistrosActionPerformed"/>
               </Events>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jScrollPane2">
@@ -555,7 +555,7 @@
 
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
-                <Component class="javax.swing.JTable" name="jTable2">
+                <Component class="javax.swing.JTable" name="TablaRegistros">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
                       <Table columnCount="3" rowCount="5">
@@ -590,25 +590,25 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JLabel" name="jLabel8">
+            <Component class="javax.swing.JLabel" name="LabelNombreBaseDatos">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Nombre de la base de datos"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton20">
+            <Component class="javax.swing.JButton" name="BotonListarRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Listar"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton21">
+            <Component class="javax.swing.JButton" name="BotonCargarRegistrosPrueba">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cargar Registros de Prueba"/>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButton21ActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonCargarRegistrosPruebaActionPerformed"/>
               </Events>
             </Component>
-            <Component class="javax.swing.JButton" name="jButton22">
+            <Component class="javax.swing.JButton" name="BotonCruzarArchivosRegistros">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cruzar Archivos"/>
               </Properties>
