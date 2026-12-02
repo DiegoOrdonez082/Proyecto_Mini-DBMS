@@ -29,8 +29,9 @@ public class Lector {
         Encabezado enc = new Encabezado();
         
         archivo.buscar(0);
-        int tamanioNombre = archivo.leerEntero32();
-        enc.setNombreArchivo(archivo.leerDatos(tamanioNombre));
+        archivo.leerEntero32(); // Desplazarse 4 bytes del tamaño del encabezado
+        
+        enc.setNombreArchivo(archivo.leerDatos(64));
         
         // Metadata
         enc.setLlavePrimaria(archivo.leerEntero32());
@@ -68,7 +69,7 @@ public class Lector {
         for (int i = 0; i < cantidadCampos; ++i) {
             Campo campo = new Campo();
             
-            campo.setNombre(archivo.leerDatos(archivo.leerEntero32()));
+            campo.setNombre(archivo.leerDatos(48));
             
             String tipoCodificado = "";
             for (int c = 0; c < 3; ++c) {
@@ -107,12 +108,22 @@ public class Lector {
             campo.setLongitudMaxima(archivo.leerEntero32());
             campo.setObligatorio(archivo.leerByte() != 0);
             
-            campo.setValorDefecto(archivo.leerDatos(archivo.leerEntero32()));
+            campo.setValorDefecto(archivo.leerDatos(128));
             campos.add(campo);
         }
         
         enc.setCampos(campos);
         return enc;
+    }
+    
+    public int leerLongitudEncabezado() {
+        try {
+            archivo.buscar(0);
+            return archivo.leerEntero32();
+        } catch (IOException ex) {
+            System.err.println("Error inesperado al leer la longitud del encabezado.");
+        }
+        return -1;
     }
     
     public int leerSiguiente(int offset) {

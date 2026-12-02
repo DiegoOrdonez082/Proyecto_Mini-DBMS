@@ -1039,6 +1039,10 @@ public class Menu extends javax.swing.JFrame {
             File seleccionado = selector.getSelectedFile();
 
             String nombre = seleccionado.getName();
+            if (Archivo.longitudDe(nombre) > 64) {
+                mostrarError("El nombre excede la cantidad soportada para tamaño. Intente un nombre más corto.");
+                return;
+            }
 
             int punto = nombre.lastIndexOf('.');
             if (punto != -1) {
@@ -1195,6 +1199,11 @@ public class Menu extends javax.swing.JFrame {
             mostrarError("El nombre no puede estar vacío.");
             return;
         }
+        
+        if (Archivo.longitudDe(nombreCampo) > 48) {
+            mostrarError("El nombre excede el tamaño soportado. Intente un nombre más pequeño.");
+            return;
+        }
 
         Vector<Campo> campos = enc.getCampos();
         for (int campo = 0; campo < campos.size(); ++campo) {
@@ -1224,6 +1233,11 @@ public class Menu extends javax.swing.JFrame {
         boolean obligatorio = this.CheckObligatorioCampo.isSelected();
         String valorDefecto = this.FieldValorDefectoCampo.getText();
         boolean valorDefectoValido = true;
+        
+        if (Archivo.longitudDe(valorDefecto) > 128) {
+            mostrarError("El tamaño del valor por defecto excede la cantidad soportada.");
+            return;
+        }
 
         switch (tipoCampo) {
             case "Entero": {
@@ -1331,6 +1345,10 @@ public class Menu extends javax.swing.JFrame {
             return;
         }
 
+        if (Archivo.longitudDe(nombreCampo) > 48) {
+            mostrarError("El nuevo nombre excede el tamaño soportado. Intente un nombre más pequeño.");
+            return;
+        }
         int campoSeleccionado = 0;
 
         Vector<Campo> campos = enc.getCampos();
@@ -1510,6 +1528,11 @@ public class Menu extends javax.swing.JFrame {
 
         String valorDefecto = this.FieldCambiarValorDefecto.getText();
         boolean valorDefectoValido = true;
+        
+        if (Archivo.longitudDe(valorDefecto) > 128) {
+            mostrarError("El tamaño del valor por defecto excede la cantidad soportada.");
+            return;
+        }
 
         switch (tipoCampo) {
             case "Entero": {

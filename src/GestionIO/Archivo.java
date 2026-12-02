@@ -9,6 +9,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.RandomAccessFile;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 
 /**
  *
@@ -69,13 +70,23 @@ public class Archivo {
         escribirDatos(cadena.getBytes(StandardCharsets.UTF_8));
     }
 
+    public void escribirDatos(String cadena, int cantidadBytes) throws IOException {
+        byte[] datos = cadena.getBytes(StandardCharsets.UTF_8);
+
+        if (datos.length > cantidadBytes) {
+            throw new IllegalArgumentException("La cadena es demasiado larga.");
+        }
+
+        escribirDatos(Arrays.copyOf(datos, cantidadBytes));
+    }
+
     public String leerDatos(int bytes) throws IOException {
         revisarAbierto();
 
         byte[] datos = new byte[bytes];
         f.readFully(datos);
 
-        return new String(datos, StandardCharsets.UTF_8);
+        return new String(quitarRelleno(datos), StandardCharsets.UTF_8);
     }
 
     public byte leerByte() throws IOException {
@@ -106,9 +117,19 @@ public class Archivo {
         abierto = false;
         f = null;
     }
-    
-    public int longitudDe(String texto) {
+
+    public static int longitudDe(String texto) {
         return texto.getBytes(StandardCharsets.UTF_8).length;
+    }
+
+    public static byte[] quitarRelleno(byte[] datos) {
+        int longitud = datos.length;
+
+        while (longitud > 0 && datos[longitud - 1] == 0x00) {
+            longitud--;
+        }
+
+        return Arrays.copyOf(datos, longitud);
     }
 
     public String getNombre() {
