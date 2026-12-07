@@ -11,17 +11,21 @@ import java.util.Vector;
  * @author PC
  */
 public class Registro {
-    private Vector<String> datos;
+    private Vector<Object> datos;
     
     public Registro() {
         
     }
+    
+    public Registro(Vector<Object> datos) {
+        this.datos = datos;
+    }
 
-    public Vector<String> getDatos() {
+    public Vector<Object> getDatos() {
         return datos;
     }
 
-    public void setDatos(Vector<String> datos) {
+    public void setDatos(Vector<Object> datos) {
         this.datos = datos;
     }
     

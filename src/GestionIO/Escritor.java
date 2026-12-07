@@ -31,7 +31,7 @@ public class Escritor {
     // Metodos:
     public void escribirEncabezado(Encabezado enc) throws IOException {
         Vector<Campo> campos = enc.getCampos();
-        
+
         archivo.buscar(0);
         archivo.escribirEntero32(calcularLongitudEncabezado(campos.size()));
         archivo.escribirDatos(enc.getNombreArchivo(), 64);
@@ -103,6 +103,11 @@ public class Escritor {
 
             archivo.escribirDatos(campo.getValorDefecto(), 128);
         }
+
+        // Metadata del arbol B
+        archivo.escribirEntero32(enc.getOrdenArbol());
+        archivo.escribirByte((char) (enc.getIndiceUnico() ? 1 : 0));
+        archivo.escribirDatos(enc.getNombreArchivoIndice(), 64);
     }
 
     public void escribirSiguiente(int offset, int siguiente) {
@@ -110,12 +115,7 @@ public class Escritor {
     }
 
     private static int calcularLongitudEncabezado(int cantidadCampos) {
-        return 93 + 184 * cantidadCampos;
+        return 162 + 184 * cantidadCampos;
         // Bytes del encabezado + Bytes de campo * cantidad de campos
-    }
-
-    // Proceso de packing (Ver presentaciones cap. 4, diapositiva 15)
-    public String pack(Registro registro) {
-        return new String();
     }
 }

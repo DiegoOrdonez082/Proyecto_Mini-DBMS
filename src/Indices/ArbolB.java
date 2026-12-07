@@ -58,6 +58,8 @@ public class ArbolB<T extends Comparable<T>> {
 
         // Método recursivo
         public T buscar(T llave) {
+            ++nodosVisitados;
+
             int i = buscarEnNodo(llave);
             if (i < cantidadLlaves && eq(llave, llaves.get(i))) {
                 return llaves.get(i);
@@ -73,15 +75,12 @@ public class ArbolB<T extends Comparable<T>> {
             int i = cantidadLlaves - 1;
 
             if (esHoja) { // Es hoja: hacer inserción en la hoja
-                // Empieza desde la última llave, y mientras k sea menor, mover la llave una
-                // posición arriba
+                // Empieza desde la última llave, y mientras k sea menor, mover la llave una posición arriba
                 while (i >= 0 && lt(llave, llaves.get(i))) {
-                    // llaves.set(i + 1, llaves.get(i));
                     --i;
                 }
 
                 // i+1 es una copia de i+2 por el ciclo anterior, y la posición debida de k
-                // llaves.set(i + 1, llave);
                 llaves.add(i + 1, llave);
                 ++cantidadLlaves;
             } else {
@@ -123,18 +122,8 @@ public class ArbolB<T extends Comparable<T>> {
 
             izq.cantidadLlaves = medio;
 
-            // Abrir espacio para hijo nuevo
-            // for (int j = cantidadLlaves; j >= i + 1; --j) {
-            // hijos.set(j + 1, hijos.get(j));
-            // }
-            // hijos.set(i + 1, der);
             hijos.add(i + 1, der);
 
-            // Para llave promovida
-            // for (int j = cantidadLlaves - 1; j >= i; --j) {
-            // llaves.set(j + 1, llaves.get(j));
-            // }
-            // llaves.set(i, izq.llaves.get(medio));
             llaves.add(i, izq.llaves.get(medio));
 
             // Limpiar llaves e hijos que ya fueron movidos o promovidos
@@ -150,7 +139,6 @@ public class ArbolB<T extends Comparable<T>> {
             if (hijo < 1 || hijo > cantidadLlaves) {
                 throw new IllegalArgumentException("Hijo proporcionado fuera de rango.");
             }
-
             NodoB nodoHijo = hijos.get(hijo);
             NodoB hermano = hijos.get(hijo - 1);
 
@@ -291,15 +279,44 @@ public class ArbolB<T extends Comparable<T>> {
                 }
             }
         }
+
+        public boolean esHoja() {
+            return esHoja;
+        }
+
+        public int getCantidadLlaves() {
+            return cantidadLlaves;
+        }
+
+        public ArrayList<T> getLlaves() {
+            return llaves;
+        }
+
+        public ArrayList<NodoB> getHijos() {
+            return hijos;
+        }
+
+        public void setCantidadLlaves(int cantidad) {
+            cantidadLlaves = cantidad;
+        }
+
+        public void agregarLlave(T llave) {
+            llaves.add(llave);
+        }
+
+        public void agregarHijo(NodoB hijo) {
+            hijos.add(hijo);
+        }
     }
 
     private NodoB raiz = null;
     private final int grado;
     private final int maxLlaves;
     private final int minLlaves;
+    private int nodosVisitados = 0;
 
     public ArbolB(int t) {
-        if (t % 2 == 1) {
+        if (t < 4 || t % 2 == 1) {
             throw new IllegalArgumentException("El grado necesariamente debe ser par.");
         }
 
@@ -309,6 +326,8 @@ public class ArbolB<T extends Comparable<T>> {
     }
 
     public T buscar(T llave) {
+        nodosVisitados = 0;
+
         if (raiz == null || llave == null) {
             return null;
         }
@@ -316,6 +335,14 @@ public class ArbolB<T extends Comparable<T>> {
     }
 
     public void insertar(T llave) {
+        if (llave == null) {
+            throw new IllegalArgumentException("La llave no puede ser null.");
+        }
+
+        if (buscar(llave) != null) {
+            throw new IllegalArgumentException("La llave ya existe.");
+        }
+
         if (raiz == null) {
             raiz = new NodoB(true);
         }
@@ -346,5 +373,76 @@ public class ArbolB<T extends Comparable<T>> {
                 raiz = raiz.hijos.get(0);
             }
         }
+    }
+
+    private void buscarRango(NodoB nodo, T inferior, T superior, ArrayList<T> resultados) {
+        ++nodosVisitados;
+
+        for (int i = 0; i <= nodo.cantidadLlaves; ++i) {
+            boolean visitar = true;
+
+            if (i > 0 && lteq(superior, nodo.llaves.get(i - 1))) {
+                visitar = false;
+            }
+
+            if (i < nodo.cantidadLlaves && gteq(inferior, nodo.llaves.get(i))) {
+                visitar = true;
+            }
+
+            if (!nodo.esHoja && visitar) {
+                buscarRango(nodo.hijos.get(i), inferior, superior, resultados);
+            }
+
+            // Analizar llave
+            if (i < nodo.cantidadLlaves) {
+                T llave = nodo.llaves.get(i);
+
+                if (gt(llave, superior)) {
+                    return;
+                }
+
+                if (gteq(llave, inferior)) {
+                    resultados.add(llave);
+                }
+            }
+        }
+    }
+
+    public ArrayList<T> buscarRango(T inferior, T superior) {
+        nodosVisitados = 0;
+
+        ArrayList<T> resultados = new ArrayList<>();
+
+        if (inferior == null || superior == null) {
+            throw new IllegalArgumentException("Los límites del rango no pueden ser null.");
+        }
+
+        if (gt(inferior, superior) || raiz == null) {
+            return resultados;
+        }
+
+        buscarRango(raiz, inferior, superior, resultados);
+
+        return resultados;
+    }
+
+    public NodoB getRaiz() {
+        return raiz;
+    }
+
+    public void setRaiz(NodoB raiz) {
+        this.raiz = raiz;
+    }
+
+    public int getGrado() {
+        return grado;
+    }
+
+    public NodoB crearNodo(boolean esHoja) {
+        return new NodoB(esHoja);
+    }
+
+    public int getNodosVisitados() {
+        return nodosVisitados;
     }
 }

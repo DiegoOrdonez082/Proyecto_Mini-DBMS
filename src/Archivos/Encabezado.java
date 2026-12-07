@@ -15,7 +15,10 @@ public class Encabezado {
     private Vector<Campo> campos = new Vector<>();
     private int llavePrimaria = -1; // Provisional: Se asume que es el indice del campo dentro de campos
     
-    // Información sobre indices y arboles se dejaran hasta despues.
+    // Información sobre indices y arboles se dejaran hasta despues (NUEVO).
+    private int ordenArbol = 6;
+    private boolean unico = true;
+    private String nombreArchivoIndice;
     
     public enum REUTILIZACION{FIRST_FIT, BEST_FIT, WORST_FIT};
     private REUTILIZACION politicaAvail = REUTILIZACION.BEST_FIT; // En el encabezado se representara de manera "F", "B", "W".
@@ -91,5 +94,29 @@ public class Encabezado {
 
     public void setCampos(Vector<Campo> campos) {
         this.campos = campos;
+    }
+    
+    public int getOrdenArbol() {
+        return ordenArbol;
+    }
+    
+    public void setOrdenArbol(int orden) {
+        this.ordenArbol = orden;
+    }
+    
+    public boolean getIndiceUnico() {
+        return unico;
+    }
+    
+    public void setIndiceUnico(boolean unico) {
+        this.unico = unico;
+    }
+    
+    public String getNombreArchivoIndice() {
+        return nombreArchivoIndice;
+    }
+    
+    public void setNombreArchivoIndice(String nombre) {
+        this.nombreArchivoIndice = nombre;
     }
 }

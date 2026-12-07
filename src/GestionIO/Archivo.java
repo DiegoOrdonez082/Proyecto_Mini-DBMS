@@ -89,6 +89,15 @@ public class Archivo {
         return new String(quitarRelleno(datos), StandardCharsets.UTF_8);
     }
 
+    public byte[] leerBytes(int bytes) throws IOException {
+        revisarAbierto();
+
+        byte[] datos = new byte[bytes];
+        f.readFully(datos);
+
+        return datos;
+    }
+
     public byte leerByte() throws IOException {
         revisarAbierto();
 
@@ -105,6 +114,24 @@ public class Archivo {
         revisarAbierto();
 
         return f.readInt();
+    }
+
+    public void escribirDouble(double valor) throws IOException {
+        revisarAbierto();
+
+        f.writeDouble(valor);
+    }
+
+    public double leerDouble() throws IOException {
+        revisarAbierto();
+
+        return f.readDouble();
+    }
+
+    public void truncar() throws IOException {
+        revisarAbierto();
+        f.setLength(0);
+        f.seek(0);
     }
 
     public void cerrar() throws IOException {
@@ -132,12 +159,22 @@ public class Archivo {
         return Arrays.copyOf(datos, longitud);
     }
 
+    public int getPosicion() throws IOException {
+        revisarAbierto();
+
+        return (int) f.getFilePointer();
+    }
+
     public String getNombre() {
         if (file != null) {
             return file.getName();
         } else {
             return "ERROR_NOMBRE";
         }
+    }
+
+    public int longitudArchivo() {
+        return (int) file.length();
     }
 
     private void revisarAbierto() throws IOException {

@@ -15,6 +15,7 @@ import javax.swing.JOptionPane;
 
 import GestionIO.*;
 import Archivos.*;
+import Indices.*;
 import java.util.Vector;
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableModel;
@@ -1003,8 +1004,13 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonMenuCamposActionPerformed
 
     private void BotonMenuRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMenuRegistrosActionPerformed
-        this.VentanaMenuRegistros.setVisible(true);
-        this.setVisible(false);
+        if (archivoAbierto != null) {
+            MenuRegistros menuRegistros = new MenuRegistros(this);
+            menuRegistros.setVisible(true);
+            this.setVisible(false);
+        } else {
+            JOptionPane.showMessageDialog(this, "Aún no hay ningún archivo abierto para manipular registros.");
+        }
     }//GEN-LAST:event_BotonMenuRegistrosActionPerformed
 
     private void BotonSalirArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonSalirArchivoActionPerformed
@@ -1054,8 +1060,19 @@ public class Menu extends javax.swing.JFrame {
                     nombre + ".dat"
             );
 
+            File archivoIndice = new File(
+                    seleccionado.getParentFile(),
+                    nombre + ".idx"
+            );
+
             try {
                 if (archivo.createNewFile()) {
+                    if (!archivoIndice.createNewFile()) {
+                        archivo.delete();
+                        mostrarError("El archivo de índice ya existe.");
+                        return;
+                    }
+                    
                     Archivo archivoLogico = new Archivo(archivo);
                     Encabezado encDefecto = new Encabezado();
 
@@ -1071,12 +1088,16 @@ public class Menu extends javax.swing.JFrame {
                     encDefecto.setCampos(campos);
                     encDefecto.setNombreArchivo(nombre);
                     encDefecto.setLlavePrimaria(0);
+                    
+                    encDefecto.setOrdenArbol(6);
+                    encDefecto.setIndiceUnico(true);
+                    encDefecto.setNombreArchivoIndice(nombre);
 
                     Escritor escritor = new Escritor(archivoLogico);
                     escritor.escribirEncabezado(encDefecto);
-                    
+
                     boolean exitoCerrar = false;
-                    
+
                     try {
                         archivoLogico.cerrar();
                         exitoCerrar = true;
@@ -1086,7 +1107,7 @@ public class Menu extends javax.swing.JFrame {
 
                     if (exitoCerrar) {
                         JOptionPane.showMessageDialog(this,
-                            "Archivo creado correctamente.");
+                                "Archivo e índice creados correctamente.");
                     }
                 } else {
                     mostrarError("El archivo ya existe.");
@@ -1199,7 +1220,7 @@ public class Menu extends javax.swing.JFrame {
             mostrarError("El nombre no puede estar vacío.");
             return;
         }
-        
+
         if (Archivo.longitudDe(nombreCampo) > 48) {
             mostrarError("El nombre excede el tamaño soportado. Intente un nombre más pequeño.");
             return;
@@ -1233,7 +1254,7 @@ public class Menu extends javax.swing.JFrame {
         boolean obligatorio = this.CheckObligatorioCampo.isSelected();
         String valorDefecto = this.FieldValorDefectoCampo.getText();
         boolean valorDefectoValido = true;
-        
+
         if (Archivo.longitudDe(valorDefecto) > 128) {
             mostrarError("El tamaño del valor por defecto excede la cantidad soportada.");
             return;
@@ -1528,7 +1549,7 @@ public class Menu extends javax.swing.JFrame {
 
         String valorDefecto = this.FieldCambiarValorDefecto.getText();
         boolean valorDefectoValido = true;
-        
+
         if (Archivo.longitudDe(valorDefecto) > 128) {
             mostrarError("El tamaño del valor por defecto excede la cantidad soportada.");
             return;
@@ -1660,7 +1681,7 @@ public class Menu extends javax.swing.JFrame {
         if (archivoAbierto == null) {
             return true;
         }
-        
+
         boolean exito = false;
 
         try {
@@ -1675,7 +1696,7 @@ public class Menu extends javax.swing.JFrame {
         } catch (IOException ex) {
             mostrarError("Error al cerrar el archivo de manera segura.\n" + ex.getMessage());
         }
-        
+
         return exito;
     }
 
@@ -1708,6 +1729,22 @@ public class Menu extends javax.swing.JFrame {
         Vector<Campo> campos = enc.getCampos();
 
         LabelCampoLlavePrimaria.setText("Campo Llave Primaria: " + campos.get(campoSeleccionado).getNombre());
+    }
+
+    public Encabezado getEncabezado() {
+        return enc;
+    }
+
+    public Archivo getArchivo() {
+        return archivoAbierto;
+    }
+
+    public Lector getLector() {
+        return lectorMain;
+    }
+
+    public Escritor getEscritor() {
+        return escritorMain;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
