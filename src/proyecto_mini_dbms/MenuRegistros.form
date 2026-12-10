@@ -152,6 +152,9 @@
             <Property name="text" type="java.lang.String" value="Anterior"/>
             <Property name="enabled" type="boolean" value="false"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonAnteriorActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonSiguiente">
           <Properties>
@@ -161,6 +164,9 @@
             <Property name="text" type="java.lang.String" value="Siguiente"/>
             <Property name="enabled" type="boolean" value="false"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonSiguienteActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonIntroducirRegistro">
           <Properties>
@@ -169,6 +175,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Introducir Registro"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonIntroducirRegistroActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonBuscar">
           <Properties>
@@ -177,6 +186,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Buscar"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonBuscarActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonModificarRegistro">
           <Properties>
@@ -185,6 +197,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Modificar registro"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonModificarRegistroActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonBorrarRegistro">
           <Properties>
@@ -193,6 +208,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Borrar registro"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonBorrarRegistroActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonListarRegistros">
           <Properties>
@@ -201,6 +219,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Listar Registros"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonListarRegistrosActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonCargarRegistros">
           <Properties>
@@ -209,6 +230,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Cargar Registros"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonCargarRegistrosActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonCruzarArchivos">
           <Properties>
@@ -217,6 +241,9 @@
             </Property>
             <Property name="text" type="java.lang.String" value="Cruzar Archivos"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BotonCruzarArchivosActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="BotonPruebas">
           <Properties>

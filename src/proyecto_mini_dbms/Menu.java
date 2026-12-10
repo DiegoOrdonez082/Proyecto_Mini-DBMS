@@ -66,7 +66,6 @@ public class Menu extends javax.swing.JFrame {
         this.VentanaMenuArchivo.pack();
         this.VentanaMenuCampos.pack();
         this.VentanaRenombrarCampo.pack();
-        this.VentanaMenuRegistros.pack();
     }
 
     /**
@@ -102,20 +101,6 @@ public class Menu extends javax.swing.JFrame {
         LabelCampoLlavePrimaria = new javax.swing.JLabel();
         BotonCambiarValorDefecto = new javax.swing.JButton();
         BotonCambiarLlavePrimaria = new javax.swing.JButton();
-        VentanaMenuRegistros = new javax.swing.JDialog();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel7 = new javax.swing.JLabel();
-        BotonBuscarRegistros = new javax.swing.JButton();
-        BotonIntroducirRegistros = new javax.swing.JButton();
-        BotonBorrarRegistros = new javax.swing.JButton();
-        BotonModificarRegistros = new javax.swing.JButton();
-        BotonSalirRegistros = new javax.swing.JButton();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        TablaRegistros = new javax.swing.JTable();
-        LabelNombreBaseDatos = new javax.swing.JLabel();
-        BotonListarRegistros = new javax.swing.JButton();
-        BotonCargarRegistrosPrueba = new javax.swing.JButton();
-        BotonCruzarArchivosRegistros = new javax.swing.JButton();
         VentanaAgregarCampo = new javax.swing.JDialog();
         jLabel6 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
@@ -437,133 +422,6 @@ public class Menu extends javax.swing.JFrame {
         VentanaMenuCamposLayout.setVerticalGroup(
             VentanaMenuCamposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-
-        jPanel4.setBackground(new java.awt.Color(51, 255, 204));
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 30)); // NOI18N
-        jLabel7.setText("Menu Registros");
-
-        BotonBuscarRegistros.setText("Buscar");
-
-        BotonIntroducirRegistros.setText("Introducir");
-
-        BotonBorrarRegistros.setText("Borrar");
-
-        BotonModificarRegistros.setText("Modificar");
-
-        BotonSalirRegistros.setText("Salir");
-        BotonSalirRegistros.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BotonSalirRegistrosActionPerformed(evt);
-            }
-        });
-
-        TablaRegistros.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
-            },
-            new String [] {
-                "Campo", "Tipo", "Notas"
-            }
-        ));
-        jScrollPane2.setViewportView(TablaRegistros);
-
-        LabelNombreBaseDatos.setText("Nombre de la base de datos");
-
-        BotonListarRegistros.setText("Listar");
-
-        BotonCargarRegistrosPrueba.setText("Cargar Registros de Prueba");
-        BotonCargarRegistrosPrueba.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BotonCargarRegistrosPruebaActionPerformed(evt);
-            }
-        });
-
-        BotonCruzarArchivosRegistros.setText("Cruzar Archivos");
-
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(LabelNombreBaseDatos))
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(BotonListarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(BotonBorrarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(BotonModificarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(BotonCargarRegistrosPrueba, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addContainerGap())
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                                .addComponent(BotonIntroducirRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(6, 6, 6))
-                            .addComponent(BotonSalirRegistros, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(25, 25, 25))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(BotonBuscarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(BotonCruzarArchivosRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(189, 189, 189)
-                .addComponent(jLabel7)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addComponent(jLabel7)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(LabelNombreBaseDatos)
-                    .addComponent(BotonIntroducirRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(BotonBuscarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotonModificarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotonBorrarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotonListarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotonCargarRegistrosPrueba, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(BotonCruzarArchivosRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotonSalirRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap())
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)))
-        );
-
-        javax.swing.GroupLayout VentanaMenuRegistrosLayout = new javax.swing.GroupLayout(VentanaMenuRegistros.getContentPane());
-        VentanaMenuRegistros.getContentPane().setLayout(VentanaMenuRegistrosLayout);
-        VentanaMenuRegistrosLayout.setHorizontalGroup(
-            VentanaMenuRegistrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
-        VentanaMenuRegistrosLayout.setVerticalGroup(
-            VentanaMenuRegistrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         VentanaAgregarCampo.setResizable(false);
@@ -971,10 +829,6 @@ public class Menu extends javax.swing.JFrame {
         this.setVisible(false);
     }//GEN-LAST:event_BotonMenuArchivoActionPerformed
 
-    private void BotonCargarRegistrosPruebaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCargarRegistrosPruebaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_BotonCargarRegistrosPruebaActionPerformed
-
     private void BotonMenuCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMenuCamposActionPerformed
         if (archivoAbierto != null) {
             // Inicializar la tabla...
@@ -1022,11 +876,6 @@ public class Menu extends javax.swing.JFrame {
         this.VentanaMenuCampos.setVisible(false);
         this.setVisible(true);
     }//GEN-LAST:event_jButton13ActionPerformed
-
-    private void BotonSalirRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonSalirRegistrosActionPerformed
-        this.VentanaMenuRegistros.setVisible(false);
-        this.setVisible(true);
-    }//GEN-LAST:event_BotonSalirRegistrosActionPerformed
 
     private void BotonCerrarAplicacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCerrarAplicacionActionPerformed
         System.exit(0);
@@ -1752,8 +1601,6 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton BotonAgregarCampo;
     private javax.swing.JButton BotonAgregarNuevoCampo;
     private javax.swing.JButton BotonBorrarCampo;
-    private javax.swing.JButton BotonBorrarRegistros;
-    private javax.swing.JButton BotonBuscarRegistros;
     private javax.swing.JButton BotonCambiarLlavePrimaria;
     private javax.swing.JButton BotonCambiarLongMaxCampo;
     private javax.swing.JButton BotonCambiarLongitudMax;
@@ -1762,21 +1609,15 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton BotonCambiarTipoCampo;
     private javax.swing.JButton BotonCambiarValorDefecto;
     private javax.swing.JButton BotonCambiarValorDefectoCampo;
-    private javax.swing.JButton BotonCargarRegistrosPrueba;
     private javax.swing.JButton BotonCerrarAplicacion;
     private javax.swing.JButton BotonCerrarArchivo;
     private javax.swing.JButton BotonCrearArchivo;
-    private javax.swing.JButton BotonCruzarArchivosRegistros;
     private javax.swing.JButton BotonGuardarArchivo;
-    private javax.swing.JButton BotonIntroducirRegistros;
-    private javax.swing.JButton BotonListarRegistros;
     private javax.swing.JButton BotonMenuArchivo;
     private javax.swing.JButton BotonMenuCampos;
     private javax.swing.JButton BotonMenuRegistros;
-    private javax.swing.JButton BotonModificarRegistros;
     private javax.swing.JButton BotonRenombrarCampo;
     private javax.swing.JButton BotonSalirArchivo;
-    private javax.swing.JButton BotonSalirRegistros;
     private javax.swing.JCheckBox CheckObligatorioCampo;
     private javax.swing.JComboBox<String> ComboCambiarTipoCampo;
     private javax.swing.JComboBox<String> ComboTipoCampo;
@@ -1788,16 +1629,13 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JTextField FieldValorDefectoCampo;
     private javax.swing.JLabel LabelCampoLlavePrimaria;
     private javax.swing.JLabel LabelEstadoAbierto;
-    private javax.swing.JLabel LabelNombreBaseDatos;
     private javax.swing.JLabel LabelNombreMenuCampos;
-    private javax.swing.JTable TablaRegistros;
     private javax.swing.JDialog VentanaAgregarCampo;
     private javax.swing.JDialog VentanaCambiarLongitudMax;
     private javax.swing.JDialog VentanaCambiarTipo;
     private javax.swing.JDialog VentanaCambiarValorDefecto;
     private javax.swing.JDialog VentanaMenuArchivo;
     private javax.swing.JDialog VentanaMenuCampos;
-    private javax.swing.JDialog VentanaMenuRegistros;
     private javax.swing.JDialog VentanaRenombrarCampo;
     private javax.swing.JButton jButton13;
     private javax.swing.JLabel jLabel1;
@@ -1821,14 +1659,11 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tablaCampos;
     // End of variables declaration//GEN-END:variables
 }

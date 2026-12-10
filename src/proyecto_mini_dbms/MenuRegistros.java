@@ -9,8 +9,13 @@ import GestionIO.*;
 import Indices.*;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Vector;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -128,31 +133,40 @@ public class MenuRegistros extends javax.swing.JFrame {
         BotonAnterior.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonAnterior.setText("Anterior");
         BotonAnterior.setEnabled(false);
+        BotonAnterior.addActionListener(this::BotonAnteriorActionPerformed);
 
         BotonSiguiente.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonSiguiente.setText("Siguiente");
         BotonSiguiente.setEnabled(false);
+        BotonSiguiente.addActionListener(this::BotonSiguienteActionPerformed);
 
         BotonIntroducirRegistro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonIntroducirRegistro.setText("Introducir Registro");
+        BotonIntroducirRegistro.addActionListener(this::BotonIntroducirRegistroActionPerformed);
 
         BotonBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonBuscar.setText("Buscar");
+        BotonBuscar.addActionListener(this::BotonBuscarActionPerformed);
 
         BotonModificarRegistro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonModificarRegistro.setText("Modificar registro");
+        BotonModificarRegistro.addActionListener(this::BotonModificarRegistroActionPerformed);
 
         BotonBorrarRegistro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonBorrarRegistro.setText("Borrar registro");
+        BotonBorrarRegistro.addActionListener(this::BotonBorrarRegistroActionPerformed);
 
         BotonListarRegistros.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonListarRegistros.setText("Listar Registros");
+        BotonListarRegistros.addActionListener(this::BotonListarRegistrosActionPerformed);
 
         BotonCargarRegistros.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonCargarRegistros.setText("Cargar Registros");
+        BotonCargarRegistros.addActionListener(this::BotonCargarRegistrosActionPerformed);
 
         BotonCruzarArchivos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonCruzarArchivos.setText("Cruzar Archivos");
+        BotonCruzarArchivos.addActionListener(this::BotonCruzarArchivosActionPerformed);
 
         BotonPruebas.setText("PRUEBA");
         BotonPruebas.addActionListener(this::BotonPruebasActionPerformed);
@@ -244,6 +258,174 @@ public class MenuRegistros extends javax.swing.JFrame {
 //        }
     }//GEN-LAST:event_BotonPruebasActionPerformed
 
+    private void BotonBorrarRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonBorrarRegistroActionPerformed
+        int fila = filaSeleccionadaModelo();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione un registro de la tabla (use Listar Registros primero).");
+            return;
+        }
+        Llave llave = llaveDeFila(fila);
+        int confirmar = JOptionPane.showConfirmDialog(this,
+                "¿Borrar el registro con llave " + llave.getValor() + "?",
+                "Confirmar borrado", JOptionPane.YES_NO_OPTION);
+
+        if (confirmar != JOptionPane.YES_OPTION) {
+            return;
+        }
+        try {
+            gestorReg.eliminarRegistro(llave);
+            guardarIndice();
+            refrescarTabla();
+        } catch (IOException | IllegalArgumentException ex) {
+            mostrarError("No se pudo borrar el registro:\n" + ex.getMessage());
+        }
+    }//GEN-LAST:event_BotonBorrarRegistroActionPerformed
+
+    private void BotonModificarRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonModificarRegistroActionPerformed
+        int fila = filaSeleccionadaModelo();
+        if (fila < 0) {
+            JOptionPane.showMessageDialog(this, "Seleccione un registro de la tabla (use Listar Registros primero).");
+            return;
+        }
+        Llave llaveAnterior = llaveDeFila(fila);
+        Vector<Campo> campos = enc.getCampos();
+        JPanel panel = new JPanel(new java.awt.GridLayout(campos.size(), 2, 5, 5));
+        JTextField[] entradas = new JTextField[campos.size()];
+
+        for (int i = 0; i < campos.size(); i++) {
+            Campo campo = campos.get(i);
+            Object actual = modelTablaReg.getValueAt(fila, i);
+
+            panel.add(new JLabel(campo.getNombre() + " (" + campo.getTipo()
+                    + (campo.isObligatorio() ? ", obligatorio" : "") + ")"));
+
+            entradas[i] = new JTextField(actual == null ? "" : actual.toString(), 20);
+            panel.add(entradas[i]);
+        }
+        int opcion = JOptionPane.showConfirmDialog(this, panel, "Modificar registro",
+                JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (opcion != JOptionPane.OK_OPTION) {
+            return;
+        }
+        try {
+            Vector<Object> datos = new Vector<>();
+            for (int i = 0; i < campos.size(); i++) {
+                datos.add(parsearValor(campos.get(i), entradas[i].getText()));
+            }
+
+            gestorReg.modificarRegistro(new Registro(datos), llaveAnterior);
+            guardarIndice();
+            refrescarTabla();
+        } catch (IOException | IllegalArgumentException ex) {
+            mostrarError("No se pudo modificar el registro:\n" + ex.getMessage());
+        }
+    }//GEN-LAST:event_BotonModificarRegistroActionPerformed
+
+    private void BotonListarRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonListarRegistrosActionPerformed
+
+        //Listar basico, solo quiten el codigo que esta aqui, en el boton, si ya no se necesita o no lo cupan
+//      try {
+//            refrescarTabla();
+//        } catch (IOException ex) {
+//            mostrarError("Error al listar los registros:\n" + ex.getMessage());
+//        }
+    }//GEN-LAST:event_BotonListarRegistrosActionPerformed
+
+    private void BotonIntroducirRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonIntroducirRegistroActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonIntroducirRegistroActionPerformed
+
+    private void BotonBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonBuscarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonBuscarActionPerformed
+
+    private void BotonCargarRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCargarRegistrosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonCargarRegistrosActionPerformed
+
+    private void BotonCruzarArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCruzarArchivosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonCruzarArchivosActionPerformed
+
+    private void BotonAnteriorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonAnteriorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonAnteriorActionPerformed
+
+    private void BotonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonSiguienteActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonSiguienteActionPerformed
+
+    private void refrescarTabla() throws IOException {
+        modelTablaReg.setRowCount(0);
+
+        GestorRegistros.ResultadoBusquedaSecuencial resultado = gestorReg.listarRegistros(Integer.MAX_VALUE);
+
+        for (Registro registro : resultado.obtenerPagina(1)) {
+            modelTablaReg.addRow(registro.getDatos());
+        }
+    }
+
+    private int filaSeleccionadaModelo() {
+        int fila = TablaRegistros.getSelectedRow();
+        return fila < 0 ? -1 : TablaRegistros.convertRowIndexToModel(fila);
+    }
+    
+    private Llave llaveDeFila(int filaModelo) {
+        Object valor = modelTablaReg.getValueAt(filaModelo, enc.getLlavePrimaria());
+        return new Llave((Comparable) valor, 0);
+    }
+
+    private void guardarIndice() throws IOException {
+        indice.guardarArchivoIndice();
+    }
+
+    private Object parsearValor(Campo campo, String texto) {
+        String t = campo.getTipo().equals("Texto") ? texto : texto.trim();
+
+        if (t.isEmpty()) {
+            return null;
+        }
+
+        try {
+            switch (campo.getTipo()) {
+                case "Texto":
+                    if (campo.getLongitudMaxima() > 0 && t.length() > campo.getLongitudMaxima()) {
+                        throw new IllegalArgumentException("El campo " + campo.getNombre()
+                                + " excede la longitud máxima (" + campo.getLongitudMaxima() + ").");
+                    }
+                    return t;
+
+                case "Entero":
+                    return Integer.parseInt(t);
+
+                case "Decimal":
+                    return Double.parseDouble(t);
+
+                case "Fecha":
+                    return LocalDate.parse(t); // formato yyyy-MM-dd
+
+                case "Booleano":
+                    if (t.equalsIgnoreCase("true")) {
+                        return Boolean.TRUE;
+                    }
+                    if (t.equalsIgnoreCase("false")) {
+                        return Boolean.FALSE;
+                    }
+                    throw new IllegalArgumentException("El campo " + campo.getNombre() + " debe ser true o false.");
+
+                default:
+                    throw new IllegalArgumentException("Tipo de campo desconocido: " + campo.getTipo());
+            }
+        } catch (NumberFormatException | DateTimeParseException ex) {
+            throw new IllegalArgumentException("Valor inválido para el campo " + campo.getNombre()
+                    + " (" + campo.getTipo() + "): " + t);
+        }
+    }
+
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    
     /**
      * @param args the command line arguments
      */
