@@ -7,14 +7,21 @@ package proyecto_mini_dbms;
 import Archivos.*;
 import GestionIO.*;
 import Indices.*;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Vector;
+import javax.swing.ButtonGroup;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
@@ -25,6 +32,9 @@ import javax.swing.table.DefaultTableModel;
 public class MenuRegistros extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MenuRegistros.class.getName());
+    private static final int TAM_PAGINA = 20;
+    private static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
     private Menu menuPrincipal = null;
     private ArchivoIndice indice = null;
     private GestorRegistros gestorReg = null;
@@ -35,6 +45,10 @@ public class MenuRegistros extends javax.swing.JFrame {
     private Escritor escritor = null;
 
     private DefaultTableModel modelTablaReg;
+
+    private GestorRegistros.ResultadoBuscarRango busquedaRangoActiva = null;
+    private GestorRegistros.ResultadoBusquedaSecuencial busquedaSecuencialActiva = null;
+    private int paginaRangoActual = 1;
 
     /**
      * Creates new form MenuRegistros
@@ -48,15 +62,25 @@ public class MenuRegistros extends javax.swing.JFrame {
         this.lector = menuPrincipal.getLector();
         this.escritor = menuPrincipal.getEscritor();
 
-        Archivo archivoDeIndice = new Archivo(new File(enc.getNombreArchivoIndice() + ".idx"));
-
         try {
-            indice = new ArchivoIndice(archivoDeIndice, enc);
-        } catch (IOException ex) {
-            System.err.println("Error al cargar el archivo de indice: " + ex.getMessage());
-        }
+            if (enc != null && archivo != null && archivo.estaAbierto()) {
+                if (enc.getRegistrosActivos() == 0 && enc.getRegistrosEliminados() == 0 && escritor != null) {
+                    archivo.truncar();
+                    escritor.escribirEncabezado(enc);
+                }
 
-        gestorReg = new GestorRegistros(archivo, indice, enc);
+                File carpeta = archivo.getCarpeta();
+                File rutaIdx = (carpeta != null)
+                        ? new File(carpeta, enc.getNombreArchivoIndice() + ".idx")
+                        : new File(enc.getNombreArchivoIndice() + ".idx");
+
+                Archivo archivoDeIndice = new Archivo(rutaIdx);
+                indice = new ArchivoIndice(archivoDeIndice, enc);
+                gestorReg = new GestorRegistros(archivo, indice, enc);
+            }
+        } catch (IOException | IllegalArgumentException ex) {
+            mostrarError("Error al preparar el archivo o su índice:\n" + ex.getMessage());
+        }
 
         DefaultTableModel modelo = new DefaultTableModel() {
             @Override
@@ -70,9 +94,11 @@ public class MenuRegistros extends javax.swing.JFrame {
         modelTablaReg.setRowCount(0);
         modelTablaReg.setColumnCount(0);
 
-        Vector<Campo> campos = enc.getCampos();
-        for (Campo campo : campos) {
-            modelTablaReg.addColumn(campo.getNombre());
+        if (enc != null) {
+            Vector<Campo> campos = enc.getCampos();
+            for (Campo campo : campos) {
+                modelTablaReg.addColumn(campo.getNombre());
+            }
         }
 
         TablaRegistros.getTableHeader().setReorderingAllowed(false);
@@ -247,6 +273,7 @@ public class MenuRegistros extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        cerrarIndiceSeguro();
         menuPrincipal.setVisible(true);
     }//GEN-LAST:event_formWindowClosing
 
@@ -332,11 +359,11 @@ public class MenuRegistros extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonListarRegistrosActionPerformed
 
     private void BotonIntroducirRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonIntroducirRegistroActionPerformed
-        // TODO add your handling code here:
+        ejecutarIntroducirRegistro();
     }//GEN-LAST:event_BotonIntroducirRegistroActionPerformed
 
     private void BotonBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonBuscarActionPerformed
-        // TODO add your handling code here:
+        ejecutarBuscar();
     }//GEN-LAST:event_BotonBuscarActionPerformed
 
     private void BotonCargarRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCargarRegistrosActionPerformed
@@ -348,14 +375,15 @@ public class MenuRegistros extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonCruzarArchivosActionPerformed
 
     private void BotonAnteriorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonAnteriorActionPerformed
-        // TODO add your handling code here:
+        cambiarPagina(-1);
     }//GEN-LAST:event_BotonAnteriorActionPerformed
 
     private void BotonSiguienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonSiguienteActionPerformed
-        // TODO add your handling code here:
+        cambiarPagina(1);
     }//GEN-LAST:event_BotonSiguienteActionPerformed
 
     private void refrescarTabla() throws IOException {
+        limpiarPaginacion();
         modelTablaReg.setRowCount(0);
 
         GestorRegistros.ResultadoBusquedaSecuencial resultado = gestorReg.listarRegistros(Integer.MAX_VALUE);
@@ -402,7 +430,11 @@ public class MenuRegistros extends javax.swing.JFrame {
                     return Double.parseDouble(t);
 
                 case "Fecha":
-                    return LocalDate.parse(t); // formato yyyy-MM-dd
+                    try {
+                        return LocalDate.parse(t); // formato yyyy-MM-dd
+                    } catch (DateTimeParseException exIso) {
+                        return LocalDate.parse(t, FORMATO_FECHA); // formato dd/MM/yyyy
+                    }
 
                 case "Booleano":
                     if (t.equalsIgnoreCase("true")) {
@@ -419,6 +451,407 @@ public class MenuRegistros extends javax.swing.JFrame {
         } catch (NumberFormatException | DateTimeParseException ex) {
             throw new IllegalArgumentException("Valor inválido para el campo " + campo.getNombre()
                     + " (" + campo.getTipo() + "): " + t);
+        }
+    }
+
+    private void ejecutarIntroducirRegistro() {
+        if (!validarSesionActiva()) {
+            return;
+        }
+
+        Vector<Campo> campos = enc.getCampos();
+        int llavePrimaria = enc.getLlavePrimaria();
+        JTextField[] entradas = new JTextField[campos.size()];
+
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(4, 6, 4, 6);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        for (int i = 0; i < campos.size(); ++i) {
+            Campo campo = campos.get(i);
+            boolean esPK = (i == llavePrimaria);
+
+            gbc.gridx = 0;
+            gbc.gridy = i;
+            gbc.weightx = 0;
+            panel.add(new JLabel(construirEtiquetaCampo(campo, esPK)), gbc);
+
+            JTextField campoTexto = new JTextField(20);
+            if (campo.getValorDefecto() != null && !campo.getValorDefecto().isEmpty()) {
+                campoTexto.setText(campo.getValorDefecto());
+            }
+            entradas[i] = campoTexto;
+
+            gbc.gridx = 1;
+            gbc.weightx = 1.0;
+            panel.add(campoTexto, gbc);
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                panel,
+                "Introducir Registro",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (respuesta != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        try {
+            Vector<Object> datos = new Vector<>();
+            for (int i = 0; i < campos.size(); ++i) {
+                Campo campo = campos.get(i);
+                boolean requerido = (i == llavePrimaria) || campo.isObligatorio();
+                Object valor = convertirValorCampo(campo, entradas[i].getText(), requerido);
+                datos.add(valor);
+            }
+
+            Registro nuevoRegistro = new Registro(datos);
+            gestorReg.insertarRegistro(nuevoRegistro);
+            indice.guardarArchivoIndice();
+
+            limpiarPaginacion();
+            agregarFilaATabla(nuevoRegistro);
+            JOptionPane.showMessageDialog(this, "Registro insertado con éxito.");
+        } catch (IllegalArgumentException | IOException ex) {
+            mostrarError(ex.getMessage());
+        }
+    }
+
+    private void ejecutarBuscar() {
+        if (!validarSesionActiva()) {
+            return;
+        }
+
+        Vector<Campo> campos = enc.getCampos();
+        int llavePrimaria = enc.getLlavePrimaria();
+
+        String[] nombresCampos = new String[campos.size()];
+        for (int i = 0; i < campos.size(); ++i) {
+            Campo c = campos.get(i);
+            nombresCampos[i] = c.getNombre() + " (" + c.getTipo() + ")" + (i == llavePrimaria ? " [PK]" : "");
+        }
+
+        JComboBox<String> comboCampo = new JComboBox<>(nombresCampos);
+        if (llavePrimaria >= 0 && llavePrimaria < campos.size()) {
+            comboCampo.setSelectedIndex(llavePrimaria);
+        }
+
+        JRadioButton radioExacto = new JRadioButton("Valor exacto", true);
+        JRadioButton radioRango = new JRadioButton("Por rango");
+        ButtonGroup grupoModo = new ButtonGroup();
+        grupoModo.add(radioExacto);
+        grupoModo.add(radioRango);
+
+        JLabel labelInferior = new JLabel("Valor a buscar:");
+        JTextField fieldInferior = new JTextField(18);
+        JLabel labelSuperior = new JLabel("Límite superior:");
+        JTextField fieldSuperior = new JTextField(18);
+        fieldSuperior.setEnabled(false);
+
+        radioRango.addChangeListener(e -> {
+            boolean porRango = radioRango.isSelected();
+            labelInferior.setText(porRango ? "Límite inferior:" : "Valor a buscar:");
+            fieldSuperior.setEnabled(porRango);
+        });
+
+        JPanel panel = new JPanel(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(4, 6, 4, 6);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        panel.add(new JLabel("Campo:"), gbc);
+        gbc.gridx = 1;
+        panel.add(comboCampo, gbc);
+
+        JPanel panelModos = new JPanel();
+        panelModos.add(radioExacto);
+        panelModos.add(radioRango);
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        panel.add(new JLabel("Modo:"), gbc);
+        gbc.gridx = 1;
+        panel.add(panelModos, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        panel.add(labelInferior, gbc);
+        gbc.gridx = 1;
+        panel.add(fieldInferior, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = 3;
+        panel.add(labelSuperior, gbc);
+        gbc.gridx = 1;
+        panel.add(fieldSuperior, gbc);
+
+        int respuesta = JOptionPane.showConfirmDialog(
+                this,
+                panel,
+                "Buscar Registros",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (respuesta != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        int indiceCampo = comboCampo.getSelectedIndex();
+        Campo campoSeleccionado = campos.get(indiceCampo);
+        boolean esPK = (indiceCampo == llavePrimaria);
+        boolean esRango = radioRango.isSelected();
+
+        try {
+            Comparable valorInf = (Comparable) convertirValorCampo(campoSeleccionado, fieldInferior.getText(), true);
+
+            if (esPK && !esRango) {
+                limpiarPaginacion();
+                try {
+                    Registro encontrado = gestorReg.leerRegistro(new Llave(valorInf, 0));
+                    Vector<Registro> resultado = new Vector<>();
+                    resultado.add(encontrado);
+                    mostrarRegistrosEnTabla(resultado);
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Registro encontrado (nodos visitados en Árbol B: " + indice.getNodosVisitados() + ")."
+                    );
+                } catch (IllegalArgumentException ex) {
+                    modelTablaReg.setRowCount(0);
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "No se encontró ningún registro con la llave indicada.",
+                            "Sin resultados",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+                }
+            } else if (esPK) {
+                Comparable valorSup = (Comparable) convertirValorCampo(campoSeleccionado, fieldSuperior.getText(), true);
+                if (valorInf.compareTo(valorSup) > 0) {
+                    mostrarError("El límite inferior no puede superar al límite superior.");
+                    return;
+                }
+
+                limpiarPaginacion();
+                busquedaRangoActiva = gestorReg.busquedaRangoIndexada(new Llave(valorInf, 0), new Llave(valorSup, 0));
+
+                if (busquedaRangoActiva.getCantidadResultados() == 0) {
+                    modelTablaReg.setRowCount(0);
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "No se encontraron registros en el rango indicado.",
+                            "Sin resultados",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+                } else {
+                    paginaRangoActual = 1;
+                    mostrarRegistrosEnTabla(busquedaRangoActiva.obtenerPagina(1, TAM_PAGINA));
+                    actualizarBotonesPaginacion();
+                }
+            } else {
+                Comparable valorSup = esRango
+                        ? (Comparable) convertirValorCampo(campoSeleccionado, fieldSuperior.getText(), true)
+                        : valorInf;
+
+                limpiarPaginacion();
+                busquedaSecuencialActiva = gestorReg.buscarSecuencial(indiceCampo, valorInf, valorSup, TAM_PAGINA);
+                Vector<Registro> pagina = busquedaSecuencialActiva.obtenerPagina(1);
+
+                if (pagina.isEmpty()) {
+                    limpiarPaginacion();
+                    modelTablaReg.setRowCount(0);
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "No se encontraron registros que coincidan con la búsqueda.",
+                            "Sin resultados",
+                            JOptionPane.INFORMATION_MESSAGE
+                    );
+                } else {
+                    mostrarRegistrosEnTabla(pagina);
+                    actualizarBotonesPaginacion();
+                }
+            }
+        } catch (IllegalArgumentException | IOException ex) {
+            mostrarError(ex.getMessage());
+        }
+    }
+
+    private boolean validarSesionActiva() {
+        if (archivo == null || !archivo.estaAbierto() || enc == null) {
+            mostrarError("No hay ningún archivo abierto actualmente.");
+            return false;
+        }
+        if (indice == null || gestorReg == null) {
+            mostrarError("El gestor de registros o el archivo de índice no están disponibles.");
+            return false;
+        }
+        return true;
+    }
+
+    private String construirEtiquetaCampo(Campo campo, boolean esPK) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(campo.getNombre()).append(" (").append(campo.getTipo());
+        if ("Texto".equals(campo.getTipo()) && campo.getLongitudMaxima() > 0) {
+            sb.append(", máx ").append(campo.getLongitudMaxima());
+        } else if ("Fecha".equals(campo.getTipo())) {
+            sb.append(" dd/MM/yyyy o yyyy-MM-dd");
+        } else if ("Booleano".equals(campo.getTipo())) {
+            sb.append(" true/false o 1/0");
+        }
+        sb.append(")");
+        if (esPK) {
+            sb.append(" [PK]");
+        }
+        if (esPK || campo.isObligatorio()) {
+            sb.append(" *");
+        }
+        sb.append(":");
+        return sb.toString();
+    }
+
+    private Object convertirValorCampo(Campo campo, String textoCrudo, boolean requerido) {
+        String texto = (textoCrudo == null) ? "" : textoCrudo.trim();
+
+        if (texto.isEmpty()) {
+            if (requerido) {
+                throw new IllegalArgumentException(
+                        "El campo '" + campo.getNombre() + "' es obligatorio y no puede estar vacío."
+                );
+            }
+            return null;
+        }
+
+        switch (campo.getTipo()) {
+            case "Texto": {
+                if (campo.getLongitudMaxima() > 0 && texto.length() > campo.getLongitudMaxima()) {
+                    throw new IllegalArgumentException(
+                            "El campo '" + campo.getNombre() + "' excede la longitud máxima de "
+                            + campo.getLongitudMaxima() + " caracteres."
+                    );
+                }
+                return texto;
+            }
+            case "Entero": {
+                try {
+                    return Integer.valueOf(texto);
+                } catch (NumberFormatException ex) {
+                    throw new IllegalArgumentException(
+                            "El campo '" + campo.getNombre() + "' requiere un número entero válido."
+                    );
+                }
+            }
+            case "Decimal": {
+                try {
+                    double valor = Double.parseDouble(texto);
+                    if (Double.isNaN(valor) || Double.isInfinite(valor)) {
+                        throw new NumberFormatException();
+                    }
+                    return Double.valueOf(valor);
+                } catch (NumberFormatException ex) {
+                    throw new IllegalArgumentException(
+                            "El campo '" + campo.getNombre() + "' requiere un número decimal válido."
+                    );
+                }
+            }
+            case "Fecha": {
+                try {
+                    return LocalDate.parse(texto, FORMATO_FECHA);
+                } catch (DateTimeParseException ex) {
+                    try {
+                        return LocalDate.parse(texto);
+                    } catch (DateTimeParseException exIso) {
+                        throw new IllegalArgumentException(
+                                "El campo '" + campo.getNombre() + "' requiere una fecha válida (dd/MM/yyyy o yyyy-MM-dd)."
+                        );
+                    }
+                }
+            }
+            case "Booleano": {
+                if (texto.equalsIgnoreCase("true") || texto.equals("1")) {
+                    return Boolean.TRUE;
+                }
+                if (texto.equalsIgnoreCase("false") || texto.equals("0")) {
+                    return Boolean.FALSE;
+                }
+                throw new IllegalArgumentException(
+                        "El campo '" + campo.getNombre() + "' requiere un valor booleano (true/false o 1/0)."
+                );
+            }
+            default: {
+                throw new IllegalArgumentException("Tipo de campo desconocido: " + campo.getTipo());
+            }
+        }
+    }
+
+    private void agregarFilaATabla(Registro registro) {
+        modelTablaReg.addRow(new Vector<>(registro.getDatos()));
+    }
+
+    private void mostrarRegistrosEnTabla(Vector<Registro> registros) {
+        modelTablaReg.setRowCount(0);
+        for (Registro reg : registros) {
+            agregarFilaATabla(reg);
+        }
+    }
+
+    private void limpiarPaginacion() {
+        busquedaRangoActiva = null;
+        busquedaSecuencialActiva = null;
+        paginaRangoActual = 1;
+        BotonAnterior.setEnabled(false);
+        BotonSiguiente.setEnabled(false);
+    }
+
+    private void actualizarBotonesPaginacion() {
+        if (busquedaRangoActiva != null) {
+            int totalPaginas = busquedaRangoActiva.getCantidadPaginas(TAM_PAGINA);
+            BotonAnterior.setEnabled(paginaRangoActual > 1);
+            BotonSiguiente.setEnabled(paginaRangoActual < totalPaginas);
+        } else if (busquedaSecuencialActiva != null) {
+            BotonAnterior.setEnabled(busquedaSecuencialActiva.hayPaginaAnterior());
+            BotonSiguiente.setEnabled(busquedaSecuencialActiva.hayPaginaSiguiente());
+        } else {
+            BotonAnterior.setEnabled(false);
+            BotonSiguiente.setEnabled(false);
+        }
+    }
+
+    private void cambiarPagina(int delta) {
+        try {
+            if (busquedaRangoActiva != null) {
+                int nuevaPagina = paginaRangoActual + delta;
+                int totalPaginas = busquedaRangoActiva.getCantidadPaginas(TAM_PAGINA);
+                if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
+                    paginaRangoActual = nuevaPagina;
+                    mostrarRegistrosEnTabla(busquedaRangoActiva.obtenerPagina(paginaRangoActual, TAM_PAGINA));
+                    actualizarBotonesPaginacion();
+                }
+            } else if (busquedaSecuencialActiva != null) {
+                int nuevaPagina = busquedaSecuencialActiva.getPaginaActual() + delta;
+                if (nuevaPagina >= 1) {
+                    mostrarRegistrosEnTabla(busquedaSecuencialActiva.obtenerPagina(nuevaPagina));
+                    actualizarBotonesPaginacion();
+                }
+            }
+        } catch (IllegalArgumentException | IOException ex) {
+            mostrarError("Error al cambiar de página: " + ex.getMessage());
+        }
+    }
+
+    private void cerrarIndiceSeguro() {
+        if (indice != null) {
+            try {
+                indice.cerrar();
+            } catch (IOException ex) {
+                mostrarError("Error al guardar o cerrar el índice:\n" + ex.getMessage());
+            } finally {
+                indice = null;
+            }
         }
     }
 

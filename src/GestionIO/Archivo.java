@@ -173,6 +173,10 @@ public class Archivo {
         }
     }
 
+    public File getCarpeta() {
+        return (file != null) ? file.getParentFile() : null;
+    }
+
     public int longitudArchivo() {
         return (int) file.length();
     }
