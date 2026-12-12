@@ -14,6 +14,7 @@ public class Campo {
     private int longitudMaxima = -1; // -1 si no aplica; no es texto
     private boolean obligatorio;
     private String valorDefecto = ""; // Se va convertir de string al tipo indicado
+    private int id = -1; // El identificador del campo
     
     public Campo() {
         
@@ -57,6 +58,37 @@ public class Campo {
 
     public void setValorDefecto(String valorDefecto) {
         this.valorDefecto = valorDefecto;
+    }
+    
+    @Override
+    public boolean equals(Object otroCampo) {
+        if (otroCampo == null) {
+            return false;
+        }
+
+        if (otroCampo.getClass() != this.getClass()) {
+            return false;
+        }
+        
+        Campo otroCampoCast = (Campo) otroCampo;
+        if (!this.nombre.equals(otroCampoCast.nombre)
+                || !this.tipo.equals(otroCampoCast.tipo)
+                || this.longitudMaxima != otroCampoCast.longitudMaxima
+                || this.obligatorio != otroCampoCast.obligatorio
+                || !this.valorDefecto.equals(otroCampoCast.valorDefecto)
+                || this.id != otroCampoCast.id) {
+            return false;
+        }
+        
+        return true;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
     
     

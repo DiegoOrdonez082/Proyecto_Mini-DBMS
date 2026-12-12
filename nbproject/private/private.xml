@@ -3,6 +3,7 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
+<<<<<<< Updated upstream
             <file>file:/C:/Users/50432/Desktop/ESTRU_2/Proyecto_Mini-DBMS/src/GestionIO/Escritor.java</file>
             <file>file:/C:/Users/50432/Desktop/ESTRU_2/Proyecto_Mini-DBMS/src/GestionIO/Lector.java</file>
             <file>file:/C:/Users/50432/Desktop/ESTRU_2/Proyecto_Mini-DBMS/src/proyecto_mini_dbms/MenuRegistros.java</file>
@@ -13,6 +14,13 @@
             <file>file:/C:/Users/50432/Desktop/ESTRU_2/Proyecto_Mini-DBMS/src/Indices/ArchivoIndice.java</file>
             <file>file:/C:/Users/50432/Desktop/ESTRU_2/Proyecto_Mini-DBMS/src/GestionIO/GestorRegistros.java</file>
             <file>file:/C:/Users/50432/Desktop/ESTRU_2/Proyecto_Mini-DBMS/src/Archivos/Campo.java</file>
+=======
+            <file>file:/C:/Users/PC/Documents/Clases/Estructura%20de%20Datos%20II/Proyecto_Mini_DBMS/src/proyecto_mini_dbms/Menu.java</file>
+            <file>file:/C:/Users/PC/Documents/Clases/Estructura%20de%20Datos%20II/Proyecto_Mini_DBMS/src/GestionIO/Reconstructor.java</file>
+            <file>file:/C:/Users/PC/Documents/Clases/Estructura%20de%20Datos%20II/Proyecto_Mini_DBMS/src/proyecto_mini_dbms/MenuRegistros.java</file>
+            <file>file:/C:/Users/PC/Documents/Clases/Estructura%20de%20Datos%20II/Proyecto_Mini_DBMS/src/GestionIO/Lector.java</file>
+            <file>file:/C:/Users/PC/Documents/Clases/Estructura%20de%20Datos%20II/Proyecto_Mini_DBMS/src/GestionIO/GestorRegistros.java</file>
+>>>>>>> Stashed changes
         </group>
     </open-files>
 </project-private>

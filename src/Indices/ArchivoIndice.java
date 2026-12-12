@@ -8,7 +8,11 @@ import Archivos.Encabezado;
 import GestionIO.Archivo;
 import java.io.IOException;
 import Archivos.Campo;
+import Archivos.Registro;
+import GestionIO.Lector;
+import GestionIO.SerializadorRegistro;
 import java.io.EOFException;
+import java.io.File;
 import java.util.ArrayList;
 
 /**
@@ -18,7 +22,7 @@ import java.util.ArrayList;
 public class ArchivoIndice {
 
     // Funciones de reemplazo por mientras se ven estos conceptos.
-    private static final int TAM_ENCABEZADO = 7;
+    private static final int TAM_ENCABEZADO = 11;
 
     private static final char TIPO_STRING = 'S';
     private static final char TIPO_ENTERO = 'E';
@@ -27,16 +31,52 @@ public class ArchivoIndice {
     private ArbolB<Llave> arbol = null;
     private Archivo archivoIndice = null;
     private Encabezado enc = null;
-    
+
     private boolean indiceVacio;
 
-    public ArchivoIndice(Archivo archivoIndice, Encabezado enc) throws IOException {
+    private int idCampo;
+    private boolean indiceUnico;
+
+    public ArchivoIndice(Archivo archivoIndice, Encabezado enc, int idCampo, boolean indiceUnico) throws IOException {
         if (archivoIndice == null || enc == null) {
             throw new IllegalArgumentException("Los argumentos no pueden ser nulos.");
         }
 
         this.archivoIndice = archivoIndice;
         this.enc = enc;
+        this.idCampo = idCampo;
+        this.indiceUnico = indiceUnico;
+        cargarArchivoIndice();
+    }
+    
+    public ArchivoIndice(Archivo archivoIndice, Encabezado enc, int idCampo) throws IOException {
+        if (archivoIndice == null || enc == null) {
+            throw new IllegalArgumentException("Los argumentos no pueden ser nulos.");
+        }
+
+        this.archivoIndice = archivoIndice;
+        this.enc = enc;
+        this.idCampo = idCampo;
+
+        if (!archivoIndice.estaAbierto()) {
+            throw new IOException("El archivo de índice está cerrado.");
+        }
+
+        if (archivoIndice.longitudArchivo() < TAM_ENCABEZADO) {
+            throw new IOException("Encabezado de índice incompleto.");
+        }
+
+        // El byte 5 contiene el indicador de unicidad.
+        archivoIndice.buscar(5);
+        byte unico = archivoIndice.leerByte();
+
+        if (unico != '0' && unico != '1') {
+            throw new IOException("Indicador de unicidad inválido.");
+        }
+
+        this.indiceUnico = unico == '1';
+
+        // Cargar y validar el índice completo.
         cargarArchivoIndice();
     }
 
@@ -44,8 +84,9 @@ public class ArchivoIndice {
         // tipo [char], indiceUnico [boolean], estaVacio [boolean], grado [entero32]
         char tipo = obtenerTipoLlave();
 
+        archivoIndice.escribirEntero32(idCampo);
         archivoIndice.escribirByte(tipo);
-        archivoIndice.escribirByte(enc.getIndiceUnico() ? '1' : '0');
+        archivoIndice.escribirByte(indiceUnico ? '1' : '0');
 
         boolean vacio = arbol.getRaiz() == null;
 
@@ -54,12 +95,13 @@ public class ArchivoIndice {
     }
 
     private char deserializarEncabezado() throws IOException {
+        boolean indiceUnicoEsperado = indiceUnico;
+        
+        int idCampoArchivo = archivoIndice.leerEntero32();
         char tipo = (char) (archivoIndice.leerByte() & 0xFF);
 
         byte unico = archivoIndice.leerByte();
         byte vacio = archivoIndice.leerByte();
-        
-        indiceVacio = vacio == '1';
 
         int grado = archivoIndice.leerEntero32();
 
@@ -75,9 +117,11 @@ public class ArchivoIndice {
             throw new IOException("Indicador de árbol vacío inválido.");
         }
 
-        if (tipo != obtenerTipoLlave() || (unico == '1') != enc.getIndiceUnico() || grado != enc.getOrdenArbol()) {
+        if (tipo != obtenerTipoLlave() || (unico == '1') != indiceUnicoEsperado || grado != enc.getOrdenArbol() || idCampoArchivo != idCampo) {
             throw new IOException("La configuración del índice no coincide con el encabezado del archivo de registros.");
         }
+        
+        indiceVacio = vacio == '1';
 
         arbol = new ArbolB<>(grado);
 
@@ -147,13 +191,11 @@ public class ArchivoIndice {
     }
 
     private char obtenerTipoLlave() throws IOException {
-        int indice = enc.getLlavePrimaria();
+        Campo campo = enc.getCampoPorId(idCampo);
 
-        if (indice < 0 || indice >= enc.getCampos().size()) {
-            throw new IOException("Índice de llave primaria inválido.");
+        if (campo == null) {
+            throw new IOException("Llave primaria inválido/inexistente.");
         }
-
-        Campo campo = enc.getCampos().get(indice);
 
         switch (campo.getTipo().toLowerCase()) {
             case "texto":
@@ -237,7 +279,14 @@ public class ArchivoIndice {
         }
 
         int offset = archivoIndice.leerEntero32();
-        return new Llave(valor, offset);
+        Llave nuevaLlave;
+
+        if (indiceUnico) {
+            nuevaLlave = new Llave(valor, offset);
+        } else {
+            nuevaLlave = new LlaveNoUnica(valor, offset);
+        }
+        return nuevaLlave;
     }
 
     private void serializarNodo(ArbolB<Llave>.NodoB nodo, char tipo) throws IOException {
@@ -320,6 +369,114 @@ public class ArchivoIndice {
         return nodo;
     }
 
+    public void reconstruirIndice(Archivo archivoDatos) throws IOException {
+
+        if (archivoDatos == null || !archivoDatos.estaAbierto()) {
+            throw new IOException("El archivo de datos no está disponible.");
+        }
+
+        if (archivoIndice == null || !archivoIndice.estaAbierto()) {
+            throw new IOException("El archivo de índice no está disponible.");
+        }
+
+        // Comprobar que el campo del índice existe y tiene un tipo compatible.
+        int posicionCampo = enc.getIndiceCampoPorId(idCampo);
+        obtenerTipoLlave();
+
+        if (posicionCampo < 0) {
+            throw new IOException("El campo del índice no existe.");
+        }
+
+        // Construir un árbol nuevo sin modificar el árbol actual.
+        ArbolB<Llave> arbolNuevo = new ArbolB<>(enc.getOrdenArbol());
+
+        Lector lector = new Lector(archivoDatos);
+        SerializadorRegistro serializador = new SerializadorRegistro(enc.getCampos());
+
+        // Obtener el inicio de los bloques de registros.
+        int inicio = lector.leerLongitudEncabezado();
+
+        if (inicio < 4 || inicio > archivoDatos.longitudArchivo()) {
+            throw new IOException("Longitud del encabezado de datos inválida.");
+        }
+
+        int offset = inicio;
+        int longitudArchivo = archivoDatos.longitudArchivo();
+
+        while (offset < longitudArchivo) {
+            // Leer tamaño total del bloque.
+            archivoDatos.buscar(offset);
+
+            int tamanio = archivoDatos.leerEntero16();
+
+            if (tamanio < 9 || offset + tamanio > longitudArchivo) {
+                throw new IOException("Tamaño de bloque inválido en offset: " + offset);
+            }
+
+            // Leer estado del bloque.
+            char estado = lector.leerEstado(offset);
+
+            if (estado == 'A') {
+
+                // El bloque activo contiene:
+                // tamaño (2) + estado (1) + longitud (4) + datos + boundary tag (2).
+                archivoDatos.buscar(offset + 3);
+
+                int longitudDatos = archivoDatos.leerEntero32();
+
+                if (longitudDatos < 0 || longitudDatos > tamanio - 9) {
+                    throw new IOException("Longitud de registro inválida en offset: " + offset);
+                }
+
+                byte[] datos = archivoDatos.leerBytes(longitudDatos);
+
+                Registro registro = serializador.deserializar(datos);
+
+                Object valor = registro.getDatos().get(posicionCampo);
+
+                // Los valores nulos no generan llaves
+                if (valor != null) {
+                    if (!(valor instanceof Comparable)) {
+                        throw new IOException("El valor del campo no es comparable.");
+                    }
+
+                    Llave llave;
+
+                    if (indiceUnico) {
+                        llave = new Llave((Comparable) valor, offset);
+                    } else {
+                        llave = new LlaveNoUnica((Comparable) valor, offset);
+                    }
+
+                    // Si el índice es único y existe un duplicado,
+                    // ArbolB.insertar() lanza IllegalArgumentException
+                    arbolNuevo.insertar(llave);
+                }
+
+            } else if (estado != '*') {
+                throw new IOException("Estado de bloque desconocido en offset: " + offset);
+            }
+
+            // Avanzar al siguiente bloque
+            offset += tamanio;
+        }
+
+        if (offset != longitudArchivo) {
+            throw new IOException("El recorrido del archivo terminó en una posición inválida.");
+        }
+
+        // Sustituir el árbol anterior solamente cuando la construcción termine
+        ArbolB<Llave> arbolAnterior = arbol;
+        arbol = arbolNuevo;
+
+        try {
+            guardarArchivoIndice();
+        } catch (IOException ex) {
+            arbol = arbolAnterior;
+            throw ex;
+        }
+    }
+
     public Llave indiceBuscar(Llave llave) {
         return arbol.buscar(llave);
     }
@@ -331,11 +488,11 @@ public class ArchivoIndice {
     public void indiceEliminar(Llave llave) {
         arbol.eliminar(llave);
     }
-    
+
     public int getNodosVisitados() {
         return arbol.getNodosVisitados();
     }
-    
+
     public ArrayList<Llave> indiceBuscarRango(Llave inferior, Llave superior) {
         return arbol.buscarRango(inferior, superior);
     }
@@ -367,5 +524,17 @@ public class ArchivoIndice {
                     "Error al guardar o cerrar el archivo de índice.", error
             );
         }
+    }
+
+    public File getFile() {
+        return archivoIndice.getFile();
+    }
+    
+    public int getIdCampo() {
+        return idCampo;
+    }
+
+    public boolean isIndiceUnico() {
+        return indiceUnico;
     }
 }

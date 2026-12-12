@@ -72,6 +72,7 @@ public class Lector {
         for (int i = 0; i < cantidadCampos; ++i) {
             Campo campo = new Campo();
 
+            campo.setId(archivo.leerEntero32());
             campo.setNombre(archivo.leerDatos(48));
 
             String tipoCodificado = "";
@@ -122,6 +123,8 @@ public class Lector {
         enc.setIndiceUnico(archivo.leerByte() != 0);
         enc.setNombreArchivoIndice(archivo.leerDatos(64));
         
+        enc.setSiguienteIdCampo(archivo.leerEntero32());
+        
         return enc;
     }
 
@@ -153,5 +156,10 @@ public class Lector {
         datos[1] = archivo.leerEntero32();
         datos[2] = archivo.leerEntero32();
         return datos; // (tamaño, siguiente, anterior)
+    }
+    
+    public int leerTamanioBloque(int offset) throws IOException {
+        archivo.buscar(offset);
+        return archivo.leerEntero16();
     }
 }

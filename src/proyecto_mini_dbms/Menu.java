@@ -15,8 +15,12 @@ import javax.swing.JOptionPane;
 
 import GestionIO.*;
 import Archivos.*;
-import Indices.*;
+import Indices.ArchivoIndice;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Vector;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableModel;
 
@@ -31,6 +35,8 @@ public class Menu extends javax.swing.JFrame {
     private Encabezado enc = null;
     private Lector lectorMain = null;
     private Escritor escritorMain = null;
+    
+    private Encabezado encTrabajo = null;
 
     /**
      * Creates new form Menu
@@ -47,10 +53,10 @@ public class Menu extends javax.swing.JFrame {
 
                 Boolean estaMarcado = (Boolean) tablaCamposModel.getValueAt(fila, COLUMNA_BOOLEANA);
 
-                Vector<Campo> campos = enc.getCampos();
+                Vector<Campo> campos = encTrabajo.getCampos();
                 int campoSeleccionado = conseguirCampoConNombre(fila);
                 campos.get(campoSeleccionado).setObligatorio(estaMarcado);
-                enc.setCampos(campos);
+                encTrabajo.setCampos(campos);
             }
         });
 
@@ -66,6 +72,7 @@ public class Menu extends javax.swing.JFrame {
         this.VentanaMenuArchivo.pack();
         this.VentanaMenuCampos.pack();
         this.VentanaRenombrarCampo.pack();
+        this.VentanaMenuRegistros.pack();
     }
 
     /**
@@ -86,6 +93,9 @@ public class Menu extends javax.swing.JFrame {
         BotonCerrarArchivo = new javax.swing.JButton();
         BotonSalirArchivo = new javax.swing.JButton();
         LabelEstadoAbierto = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        FieldReconstruirGrado = new javax.swing.JTextField();
+        BotonReconstruirGrado = new javax.swing.JButton();
         VentanaMenuCampos = new javax.swing.JDialog();
         jPanel3 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
@@ -101,6 +111,20 @@ public class Menu extends javax.swing.JFrame {
         LabelCampoLlavePrimaria = new javax.swing.JLabel();
         BotonCambiarValorDefecto = new javax.swing.JButton();
         BotonCambiarLlavePrimaria = new javax.swing.JButton();
+        VentanaMenuRegistros = new javax.swing.JDialog();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        BotonBuscarRegistros = new javax.swing.JButton();
+        BotonIntroducirRegistros = new javax.swing.JButton();
+        BotonBorrarRegistros = new javax.swing.JButton();
+        BotonModificarRegistros = new javax.swing.JButton();
+        BotonSalirRegistros = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        TablaRegistros = new javax.swing.JTable();
+        LabelNombreBaseDatos = new javax.swing.JLabel();
+        BotonListarRegistros = new javax.swing.JButton();
+        BotonCargarRegistrosPrueba = new javax.swing.JButton();
+        BotonCruzarArchivosRegistros = new javax.swing.JButton();
         VentanaAgregarCampo = new javax.swing.JDialog();
         jLabel6 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
@@ -190,6 +214,15 @@ public class Menu extends javax.swing.JFrame {
 
         LabelEstadoAbierto.setText("Ningún archivo abierto aún");
 
+        jLabel8.setText("Cambiar grado de indice:");
+
+        BotonReconstruirGrado.setText("Reconstruir");
+        BotonReconstruirGrado.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonReconstruirGradoActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -216,7 +249,14 @@ public class Menu extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(LabelEstadoAbierto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(FieldReconstruirGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(BotonReconstruirGrado)))
+                .addGap(41, 41, 41))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -233,9 +273,18 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(BotonCerrarArchivo, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(BotonSalirArchivo, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 79, Short.MAX_VALUE)
-                .addComponent(LabelEstadoAbierto)
-                .addContainerGap())
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(LabelEstadoAbierto)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(FieldReconstruirGrado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(BotonReconstruirGrado))
+                        .addGap(10, 10, 10))))
         );
 
         javax.swing.GroupLayout VentanaMenuArchivoLayout = new javax.swing.GroupLayout(VentanaMenuArchivo.getContentPane());
@@ -422,6 +471,133 @@ public class Menu extends javax.swing.JFrame {
         VentanaMenuCamposLayout.setVerticalGroup(
             VentanaMenuCamposLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
+        jPanel4.setBackground(new java.awt.Color(51, 255, 204));
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 30)); // NOI18N
+        jLabel7.setText("Menu Registros");
+
+        BotonBuscarRegistros.setText("Buscar");
+
+        BotonIntroducirRegistros.setText("Introducir");
+
+        BotonBorrarRegistros.setText("Borrar");
+
+        BotonModificarRegistros.setText("Modificar");
+
+        BotonSalirRegistros.setText("Salir");
+        BotonSalirRegistros.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonSalirRegistrosActionPerformed(evt);
+            }
+        });
+
+        TablaRegistros.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Campo", "Tipo", "Notas"
+            }
+        ));
+        jScrollPane2.setViewportView(TablaRegistros);
+
+        LabelNombreBaseDatos.setText("Nombre de la base de datos");
+
+        BotonListarRegistros.setText("Listar");
+
+        BotonCargarRegistrosPrueba.setText("Cargar Registros de Prueba");
+        BotonCargarRegistrosPrueba.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonCargarRegistrosPruebaActionPerformed(evt);
+            }
+        });
+
+        BotonCruzarArchivosRegistros.setText("Cruzar Archivos");
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 440, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(LabelNombreBaseDatos))
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(24, 24, 24)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BotonListarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(BotonBorrarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(BotonModificarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(BotonCargarRegistrosPrueba, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addContainerGap())
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                                .addComponent(BotonIntroducirRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(6, 6, 6))
+                            .addComponent(BotonSalirRegistros, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(25, 25, 25))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BotonBuscarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 127, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(BotonCruzarArchivosRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(189, 189, 189)
+                .addComponent(jLabel7)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LabelNombreBaseDatos)
+                    .addComponent(BotonIntroducirRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addComponent(BotonBuscarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BotonModificarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BotonBorrarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BotonListarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BotonCargarRegistrosPrueba, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(BotonCruzarArchivosRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(BotonSalirRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 301, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+
+        javax.swing.GroupLayout VentanaMenuRegistrosLayout = new javax.swing.GroupLayout(VentanaMenuRegistros.getContentPane());
+        VentanaMenuRegistros.getContentPane().setLayout(VentanaMenuRegistrosLayout);
+        VentanaMenuRegistrosLayout.setHorizontalGroup(
+            VentanaMenuRegistrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        VentanaMenuRegistrosLayout.setVerticalGroup(
+            VentanaMenuRegistrosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         VentanaAgregarCampo.setResizable(false);
@@ -748,7 +924,7 @@ public class Menu extends javax.swing.JFrame {
             }
         });
 
-        BotonMenuRegistros.setText("Registros ( Aún sin implementar )");
+        BotonMenuRegistros.setText("Menú Registros");
         BotonMenuRegistros.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BotonMenuRegistrosActionPerformed(evt);
@@ -829,13 +1005,17 @@ public class Menu extends javax.swing.JFrame {
         this.setVisible(false);
     }//GEN-LAST:event_BotonMenuArchivoActionPerformed
 
+    private void BotonCargarRegistrosPruebaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCargarRegistrosPruebaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BotonCargarRegistrosPruebaActionPerformed
+
     private void BotonMenuCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMenuCamposActionPerformed
         if (archivoAbierto != null) {
             // Inicializar la tabla...
             DefaultTableModel tablaCamposModel = (DefaultTableModel) tablaCampos.getModel();
             tablaCamposModel.setRowCount(0);
 
-            Vector<Campo> campos = enc.getCampos();
+            Vector<Campo> campos = encTrabajo.getCampos();
 
             for (int campo = 0; campo < campos.size(); ++campo) {
                 Campo campoObj = campos.get(campo);
@@ -848,8 +1028,17 @@ public class Menu extends javax.swing.JFrame {
                 });
             }
 
-            this.LabelNombreMenuCampos.setText("Campos de archivo: " + enc.getNombreArchivo());
-            this.LabelCampoLlavePrimaria.setText("Campo llave primaria: " + campos.get(enc.getLlavePrimaria()).getNombre());
+            this.LabelNombreMenuCampos.setText("Campos de archivo: " + encTrabajo.getNombreArchivo());
+            
+            Campo campoLlave = encTrabajo.getCampoPorId(encTrabajo.getLlavePrimaria());
+
+            if (campoLlave == null) {
+                mostrarError("No se encontró el campo correspondiente a la llave primaria.");
+                return;
+            }
+
+            this.LabelCampoLlavePrimaria.setText("Campo llave primaria: " + campoLlave.getNombre());
+            
             this.VentanaMenuCampos.setVisible(true);
             this.setVisible(false);
         } else {
@@ -859,6 +1048,11 @@ public class Menu extends javax.swing.JFrame {
 
     private void BotonMenuRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMenuRegistrosActionPerformed
         if (archivoAbierto != null) {
+            if (!encTrabajo.mismoEsquema(enc)) {
+                JOptionPane.showMessageDialog(this, "Hay cambios que cambian el esquema de los campos. Porfavor guarde para reconstruir los datos, o descarte cerrando el archivo.");
+                return;
+            }
+            
             MenuRegistros menuRegistros = new MenuRegistros(this);
             menuRegistros.setVisible(true);
             this.setVisible(false);
@@ -876,6 +1070,11 @@ public class Menu extends javax.swing.JFrame {
         this.VentanaMenuCampos.setVisible(false);
         this.setVisible(true);
     }//GEN-LAST:event_jButton13ActionPerformed
+
+    private void BotonSalirRegistrosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonSalirRegistrosActionPerformed
+        this.VentanaMenuRegistros.setVisible(false);
+        this.setVisible(true);
+    }//GEN-LAST:event_BotonSalirRegistrosActionPerformed
 
     private void BotonCerrarAplicacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCerrarAplicacionActionPerformed
         System.exit(0);
@@ -932,11 +1131,13 @@ public class Menu extends javax.swing.JFrame {
                     campoDefecto.setTipo("Texto");
                     campoDefecto.setObligatorio(true);
                     campoDefecto.setLongitudMaxima(30);
+                    campoDefecto.setId(0);
 
                     campos.add(campoDefecto);
                     encDefecto.setCampos(campos);
                     encDefecto.setNombreArchivo(nombre);
                     encDefecto.setLlavePrimaria(0);
+                    encDefecto.setSiguienteIdCampo(1);
                     
                     encDefecto.setOrdenArbol(6);
                     encDefecto.setIndiceUnico(true);
@@ -1015,6 +1216,7 @@ public class Menu extends javax.swing.JFrame {
 
                         try {
                             enc = lectorMain.leerEncabezado();
+                            encTrabajo = lectorMain.leerEncabezado();
                         } catch (IOException ex) {
                             mostrarError("Error inesperado al leer encabezado denuevo.");
                         }
@@ -1034,13 +1236,48 @@ public class Menu extends javax.swing.JFrame {
     private void BotonGuardarArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonGuardarArchivoActionPerformed
         if (archivoAbierto != null) {
             try {
-                escritorMain.escribirEncabezado(enc);
-            } catch (IOException ex) {
-                mostrarError("ERROR al guardar archivo: " + ex.getMessage());
+                if (!encTrabajo.mismoEsquema(enc)) {
+                    Reconstructor reconstructor = iniciarReconstructor();
+
+                    Reconstructor.ResultadoReconstruccion resultado = reconstructor.reconstruir();
+
+                    // 6. Actualizar las referencias del archivo reconstruido.
+                    archivoAbierto = resultado.getArchivo();
+                    enc = resultado.getEncabezado();
+
+                    lectorMain = new Lector(archivoAbierto);
+                    escritorMain = new Escritor(archivoAbierto);
+
+                    // 7. Volver a cargar el encabezado persistido.
+                    encTrabajo = lectorMain.leerEncabezado();
+
+                    resultado.getGestor().cerrar();
+
+                } else {
+
+                    // No hubo cambios estructurales en el esquema.
+                    // Solo sincronizamos el siguiente ID de campo.
+                    enc.setSiguienteIdCampo(
+                            encTrabajo.getSiguienteIdCampo()
+                    );
+
+                    escritorMain.escribirEncabezado(enc);
+
+                    // Recargar el encabezado para evitar referencias obsoletas.
+                    encTrabajo = lectorMain.leerEncabezado();
+                }
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Archivo guardado con éxito."
+                );
+
+            } catch (Exception ex) {
+
+                mostrarError(
+                        "ERROR al guardar archivo: " + ex.getMessage()
+                );
             }
-            JOptionPane.showMessageDialog(this, "Archivo guardado con exito.");
-        } else {
-            JOptionPane.showMessageDialog(this, "No hay un archivo abierto para guardar.");
         }
     }//GEN-LAST:event_BotonGuardarArchivoActionPerformed
 
@@ -1075,7 +1312,7 @@ public class Menu extends javax.swing.JFrame {
             return;
         }
 
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
         for (int campo = 0; campo < campos.size(); ++campo) {
             if (campos.get(campo).getNombre().equals(nombreCampo)) {
                 mostrarError("Ya existe un campo con este nombre.");
@@ -1176,9 +1413,12 @@ public class Menu extends javax.swing.JFrame {
         nuevoCampo.setTipo(tipoCampo);
         nuevoCampo.setObligatorio(obligatorio);
         nuevoCampo.setValorDefecto(valorDefecto);
+        nuevoCampo.setId(encTrabajo.getSiguienteIdCampo());
+        
+        encTrabajo.setSiguienteIdCampo(encTrabajo.getSiguienteIdCampo() + 1);
 
         campos.add(nuevoCampo);
-        enc.setCampos(campos);
+        encTrabajo.setCampos(campos);
 
         DefaultTableModel tablaCamposModel = (DefaultTableModel) tablaCampos.getModel();
 
@@ -1221,7 +1461,7 @@ public class Menu extends javax.swing.JFrame {
         }
         int campoSeleccionado = 0;
 
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
         for (int campo = 0; campo < campos.size(); ++campo) {
             if (campos.get(campo).getNombre().equals(nombreCampo)) {
                 mostrarError("Ya existe un campo con este nombre.");
@@ -1235,8 +1475,8 @@ public class Menu extends javax.swing.JFrame {
 
         campos.get(campoSeleccionado).setNombre(nombreCampo);
         tablaCampos.setValueAt(nombreCampo, filaSeleccionada, 0);
-        enc.setCampos(campos);
-        if (campoSeleccionado == enc.getLlavePrimaria()) {
+        encTrabajo.setCampos(campos);
+        if (campos.get(campoSeleccionado).getId() == encTrabajo.getLlavePrimaria()) {
             actualizarLabelLlavePrimaria(filaSeleccionada);
         }
         JOptionPane.showMessageDialog(this, "Nombre de campo fue cambiado con éxito.");
@@ -1258,7 +1498,7 @@ public class Menu extends javax.swing.JFrame {
         String tipoCampo = (String) this.ComboCambiarTipoCampo.getSelectedItem();
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
 
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
 
         if (tipoCampo.equals(campos.get(campoSeleccionado).getTipo())) {
             JOptionPane.showMessageDialog(this, "El campo ya está configurado en este tipo.");
@@ -1298,9 +1538,9 @@ public class Menu extends javax.swing.JFrame {
             }
         }
 
-        enc.setCampos(campos);
+        encTrabajo.setCampos(campos);
         tablaCampos.setValueAt(tipoCampo, filaSeleccionada, 1);
-        enc.setCampos(campos);
+        encTrabajo.setCampos(campos);
         JOptionPane.showMessageDialog(this, "Tipo de campo cambiado con éxito.");
     }//GEN-LAST:event_BotonCambiarTipoCampoActionPerformed
 
@@ -1323,7 +1563,7 @@ public class Menu extends javax.swing.JFrame {
         int filaSeleccionada = tablaCampos.getSelectedRow();
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
 
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
         int longMax = 0;
 
         try {
@@ -1345,7 +1585,7 @@ public class Menu extends javax.swing.JFrame {
 
         tablaCampos.setValueAt(longMax, filaSeleccionada, 2);
         campos.get(campoSeleccionado).setLongitudMaxima(longMax);
-        enc.setCampos(campos);
+        encTrabajo.setCampos(campos);
         JOptionPane.showMessageDialog(this, "La longitud máxima ha sido cambiada con éxito.");
     }//GEN-LAST:event_BotonCambiarLongMaxCampoActionPerformed
 
@@ -1358,7 +1598,9 @@ public class Menu extends javax.swing.JFrame {
         }
 
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
-        if (enc.getLlavePrimaria() == campoSeleccionado) {
+        int idCampoSeleccionado = encTrabajo.getCampos().get(campoSeleccionado).getId();
+
+        if (idCampoSeleccionado == encTrabajo.getLlavePrimaria()) {
             mostrarError("No se puede borrar el campo llave primaria.");
             return;
         }
@@ -1372,19 +1614,13 @@ public class Menu extends javax.swing.JFrame {
         );
 
         if (respuesta == JOptionPane.YES_OPTION) {
-            Vector<Campo> campos = enc.getCampos();
-
-            int llavePrimaria = enc.getLlavePrimaria();
-
-            if (campoSeleccionado < llavePrimaria) {
-                enc.setLlavePrimaria(llavePrimaria - 1);
-            }
+            Vector<Campo> campos = encTrabajo.getCampos();
 
             campos.remove(campoSeleccionado);
             DefaultTableModel tablaCamposModel = (DefaultTableModel) tablaCampos.getModel();
             tablaCamposModel.removeRow(filaSeleccionada);
 
-            enc.setCampos(campos);
+            encTrabajo.setCampos(campos);
         }
     }//GEN-LAST:event_BotonBorrarCampoActionPerformed
 
@@ -1392,7 +1628,7 @@ public class Menu extends javax.swing.JFrame {
         int filaSeleccionada = tablaCampos.getSelectedRow();
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
 
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
 
         String tipoCampo = campos.get(campoSeleccionado).getTipo();
 
@@ -1467,7 +1703,7 @@ public class Menu extends javax.swing.JFrame {
         }
 
         campos.get(campoSeleccionado).setValorDefecto(valorDefecto);
-        enc.setCampos(campos);
+        encTrabajo.setCampos(campos);
         tablaCampos.setValueAt(valorDefecto, filaSeleccionada, 4);
         JOptionPane.showMessageDialog(this, "El valor por defecto se ha cambiado con éxito.");
     }//GEN-LAST:event_BotonCambiarValorDefectoCampoActionPerformed
@@ -1489,16 +1725,16 @@ public class Menu extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Seleccione un campo para hacerlo llave primaria.");
             return;
         }
+        
+        Vector<Campo> campos = encTrabajo.getCampos();
 
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
-        if (enc.getLlavePrimaria() == campoSeleccionado) {
+        if (campos.get(campoSeleccionado).getId() == encTrabajo.getLlavePrimaria()) {
             JOptionPane.showMessageDialog(this, "Este campo ya es la llave primaria.");
             return;
         }
 
-        Vector<Campo> campos = enc.getCampos();
-
-        enc.setLlavePrimaria(campoSeleccionado);
+        encTrabajo.setLlavePrimaria(campos.get(campoSeleccionado).getId());
         this.LabelCampoLlavePrimaria.setText("Campo Llave Primaria: " + campos.get(campoSeleccionado).getNombre());
         JOptionPane.showMessageDialog(this, "La llave primaria se cambió con éxito.");
     }//GEN-LAST:event_BotonCambiarLlavePrimariaActionPerformed
@@ -1519,6 +1755,39 @@ public class Menu extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_formWindowClosing
 
+    private void BotonReconstruirGradoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonReconstruirGradoActionPerformed
+        if (!encTrabajo.mismoEsquema(enc)) {
+            JOptionPane.showMessageDialog(this, "Hay cambios que cambian el esquema de los campos. Porfavor guarde para reconstruir los datos, o descarte cerrando el archivo.");
+            return;
+        }
+        
+        String texto = this.FieldReconstruirGrado.getText();
+        int nuevoGrado = 4;
+        
+        try {
+            nuevoGrado = Integer.parseInt(texto);
+        } catch (NumberFormatException ex) {
+            mostrarError("El grado solo puede ser un entero par.");
+            return;
+        }
+        
+        if (nuevoGrado % 2 == 1 || (nuevoGrado < 4 || nuevoGrado > 16)) {
+            mostrarError("El grado debe ser par y estar entre 4 y 16.");
+            return;
+        }
+        
+        try {
+            Reconstructor reconstructor = iniciarReconstructor();
+            reconstructor.reconstruirIndicePrimario(nuevoGrado);
+            
+            enc.setOrdenArbol(nuevoGrado);
+            encTrabajo.setOrdenArbol(nuevoGrado);
+            JOptionPane.showMessageDialog(this, "Índice reconstruido con éxito.");
+        } catch (IOException ex) {
+            mostrarError("Error al cambiar el grado de índice: " + ex.getMessage());
+        }
+    }//GEN-LAST:event_BotonReconstruirGradoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -1538,6 +1807,7 @@ public class Menu extends javax.swing.JFrame {
 
             archivoAbierto = null;
             enc = null;
+            encTrabajo = null;
             lectorMain = null;
             escritorMain = null;
 
@@ -1554,7 +1824,7 @@ public class Menu extends javax.swing.JFrame {
 
         int campoSeleccionado = 0;
 
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
         for (int campo = 0; campo < campos.size(); ++campo) {
             if (campos.get(campo).getNombre().equals(nombre)) {
                 campoSeleccionado = campo;
@@ -1575,7 +1845,7 @@ public class Menu extends javax.swing.JFrame {
 
     private void actualizarLabelLlavePrimaria(int filaSeleccionada) {
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
-        Vector<Campo> campos = enc.getCampos();
+        Vector<Campo> campos = encTrabajo.getCampos();
 
         LabelCampoLlavePrimaria.setText("Campo Llave Primaria: " + campos.get(campoSeleccionado).getNombre());
     }
@@ -1595,12 +1865,148 @@ public class Menu extends javax.swing.JFrame {
     public Escritor getEscritor() {
         return escritorMain;
     }
+    
+    private Map<Integer, ArchivoIndice> cargarIndicesSecundariosOriginales() throws IOException {
+        Map<Integer, ArchivoIndice> indices = new LinkedHashMap<>();
+
+        File archivoDatos = archivoAbierto.getFile();
+        File carpeta = archivoDatos.getAbsoluteFile().getParentFile();
+
+        String nombreArchivo = archivoDatos.getName();
+
+        // Obtener el nombre base del archivo de datos
+        int punto = nombreArchivo.lastIndexOf('.');
+
+        if (punto != -1) {
+            nombreArchivo = nombreArchivo.substring(0, punto);
+        }
+
+        // Patrón: nombreArchivo_IDCampo.idx
+        Pattern patron = Pattern.compile("^" + Pattern.quote(nombreArchivo) + "_(\\d+)\\.idx$");
+
+        File[] archivos = carpeta.listFiles();
+
+        if (archivos == null) {
+            throw new IOException("No se pudo examinar el directorio del archivo.");
+        }
+
+        try {
+            for (File candidato : archivos) {
+                Matcher matcher = patron.matcher(candidato.getName());
+
+                if (!matcher.matches()) {
+                    continue;
+                }
+
+                int idCampo;
+
+                try {
+                    idCampo = Integer.parseInt(matcher.group(1));
+                } catch (NumberFormatException ex) {
+                    throw new IOException(
+                            "ID de campo inválido en: " + candidato.getName(),
+                            ex
+                    );
+                }
+
+                // Ignorar índices que no correspondan a campos existentes.
+                Campo campo = enc.getCampoPorId(idCampo);
+
+                if (campo == null || idCampo == enc.getLlavePrimaria()) {
+                    continue;
+                }
+
+                Archivo archivoIndiceSecundario = new Archivo(candidato);
+
+                try {
+                    ArchivoIndice indiceSecundario = new ArchivoIndice(
+                            archivoIndiceSecundario,
+                            enc,
+                            idCampo
+                    );
+
+                    indices.put(idCampo, indiceSecundario);
+
+                } catch (IOException | RuntimeException ex) {
+
+                    try {
+                        archivoIndiceSecundario.cerrar();
+                    } catch (IOException cierre) {
+                        ex.addSuppressed(cierre);
+                    }
+
+                    throw new IOException("No se pudo cargar el índice secundario: " + candidato.getName(), ex);
+                }
+            }
+
+        } catch (IOException | RuntimeException ex) {
+            // Cerrar los índices que ya se habían cargado.
+            for (ArchivoIndice indiceSecundario : indices.values()) {
+                try {
+                    indiceSecundario.cerrar();
+                } catch (IOException cierre) {
+                    ex.addSuppressed(cierre);
+                }
+            }
+
+            throw ex;
+        }
+
+        return indices;
+    }
+    
+    public Reconstructor iniciarReconstructor() throws IOException {
+        try {
+            // 1. Obtener la carpeta del archivo de datos.
+            File archivoDatos = archivoAbierto.getFile();
+            File carpeta = archivoDatos.getAbsoluteFile().getParentFile();
+
+            // 2. Obtener la ruta del índice primario ORIGINAL
+            File rutaIndice = new File(
+                    carpeta,
+                    enc.getNombreArchivoIndice() + ".idx"
+            );
+
+            if (!rutaIndice.isFile()) {
+                throw new IOException(
+                        "No se encontró el índice primario: "
+                        + rutaIndice.getAbsolutePath()
+                );
+            }
+
+            // 3. Abrir el índice primario original.
+            Archivo archivoDeIndice = new Archivo(rutaIndice);
+
+            ArchivoIndice indiceOriginal = new ArchivoIndice(
+                    archivoDeIndice,
+                    enc,
+                    enc.getLlavePrimaria(),
+                    true
+            );
+
+            // 4. Cargar los índices secundarios originales.
+            Map<Integer, ArchivoIndice> indicesSecundarios = cargarIndicesSecundariosOriginales();
+
+            // 5. Reconstruir el archivo con el nuevo esquema.
+            Reconstructor reconstructor = new Reconstructor(
+                    archivoAbierto,
+                    indiceOriginal,
+                    encTrabajo,
+                    indicesSecundarios
+            );
+            return reconstructor;
+        } catch (IOException ex) {
+            throw new IOException("Error al abrir un reconstructor: " + ex.getMessage());
+        }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BotonAbrirArchivo;
     private javax.swing.JButton BotonAgregarCampo;
     private javax.swing.JButton BotonAgregarNuevoCampo;
     private javax.swing.JButton BotonBorrarCampo;
+    private javax.swing.JButton BotonBorrarRegistros;
+    private javax.swing.JButton BotonBuscarRegistros;
     private javax.swing.JButton BotonCambiarLlavePrimaria;
     private javax.swing.JButton BotonCambiarLongMaxCampo;
     private javax.swing.JButton BotonCambiarLongitudMax;
@@ -1609,15 +2015,22 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton BotonCambiarTipoCampo;
     private javax.swing.JButton BotonCambiarValorDefecto;
     private javax.swing.JButton BotonCambiarValorDefectoCampo;
+    private javax.swing.JButton BotonCargarRegistrosPrueba;
     private javax.swing.JButton BotonCerrarAplicacion;
     private javax.swing.JButton BotonCerrarArchivo;
     private javax.swing.JButton BotonCrearArchivo;
+    private javax.swing.JButton BotonCruzarArchivosRegistros;
     private javax.swing.JButton BotonGuardarArchivo;
+    private javax.swing.JButton BotonIntroducirRegistros;
+    private javax.swing.JButton BotonListarRegistros;
     private javax.swing.JButton BotonMenuArchivo;
     private javax.swing.JButton BotonMenuCampos;
     private javax.swing.JButton BotonMenuRegistros;
+    private javax.swing.JButton BotonModificarRegistros;
+    private javax.swing.JButton BotonReconstruirGrado;
     private javax.swing.JButton BotonRenombrarCampo;
     private javax.swing.JButton BotonSalirArchivo;
+    private javax.swing.JButton BotonSalirRegistros;
     private javax.swing.JCheckBox CheckObligatorioCampo;
     private javax.swing.JComboBox<String> ComboCambiarTipoCampo;
     private javax.swing.JComboBox<String> ComboTipoCampo;
@@ -1626,16 +2039,20 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JTextField FieldCambiarValorDefecto;
     private javax.swing.JTextField FieldLongMaxCampo;
     private javax.swing.JTextField FieldNombreCampo;
+    private javax.swing.JTextField FieldReconstruirGrado;
     private javax.swing.JTextField FieldValorDefectoCampo;
     private javax.swing.JLabel LabelCampoLlavePrimaria;
     private javax.swing.JLabel LabelEstadoAbierto;
+    private javax.swing.JLabel LabelNombreBaseDatos;
     private javax.swing.JLabel LabelNombreMenuCampos;
+    private javax.swing.JTable TablaRegistros;
     private javax.swing.JDialog VentanaAgregarCampo;
     private javax.swing.JDialog VentanaCambiarLongitudMax;
     private javax.swing.JDialog VentanaCambiarTipo;
     private javax.swing.JDialog VentanaCambiarValorDefecto;
     private javax.swing.JDialog VentanaMenuArchivo;
     private javax.swing.JDialog VentanaMenuCampos;
+    private javax.swing.JDialog VentanaMenuRegistros;
     private javax.swing.JDialog VentanaRenombrarCampo;
     private javax.swing.JButton jButton13;
     private javax.swing.JLabel jLabel1;
@@ -1659,11 +2076,15 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tablaCampos;
     // End of variables declaration//GEN-END:variables
 }

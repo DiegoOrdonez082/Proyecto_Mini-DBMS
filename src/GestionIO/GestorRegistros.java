@@ -5,11 +5,13 @@
 package GestionIO;
 
 import Archivos.*;
-import Indices.ArchivoIndice;
-import Indices.Llave;
+import Indices.*;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Vector;
 
 /**
@@ -27,6 +29,7 @@ public class GestorRegistros {
     private SerializadorRegistro serial;
     private ArchivoIndice indice;
     private Encabezado enc;
+    private Map<Integer, ArchivoIndice> indicesSecundarios;
 
     public GestorRegistros(Archivo file, ArchivoIndice indice, Encabezado enc) {
         if (file == null || indice == null || enc == null) {
@@ -39,6 +42,7 @@ public class GestorRegistros {
         lector = new Lector(archivo);
         this.enc = enc;
         serial = new SerializadorRegistro(enc.getCampos());
+        this.indicesSecundarios = new LinkedHashMap<>();
     }
 
     public class ResultadoBuscarRango {
@@ -120,7 +124,7 @@ public class GestorRegistros {
 
             iniciosPaginas.add(offsetInicial);
         }
-        
+
         public ResultadoBusquedaSecuencial(int indiceCampo, Comparable inferior, Comparable superior, int tamanioPagina, int offsetInicial, boolean aplicarFiltro) {
             this.indiceCampo = indiceCampo;
             this.inferior = inferior;
@@ -223,11 +227,11 @@ public class GestorRegistros {
                 }
 
                 int longitud = lectorSecuencial.leerInt();
-                
+
                 if (longitud < 0 || longitud > tamanio - 9) {
                     throw new IOException("Longitud de registro inválida.");
                 }
-                
+
                 byte[] datos = lectorSecuencial.leerBytes(longitud);
 
                 // Conseguir el registro
@@ -236,7 +240,7 @@ public class GestorRegistros {
                 int restante = tamanio - 7 - longitud; // 7 -> (datos de tamanio, estado, longitud y boundary tag)
                 // El siguiente bloque comienza después del boundary tag
                 lectorSecuencial.leerBytes(restante);
-                
+
                 if (!aplicarFiltro) {
                     offsetSiguienteEncontrado = offset;
                     return registro;
@@ -351,14 +355,14 @@ public class GestorRegistros {
 
         return new ResultadoBusquedaSecuencial(indiceCampo, inferior, superior, tamanioPagina, offsetInicial);
     }
-    
+
     public ResultadoBusquedaSecuencial listarRegistros(int tamanioPagina) throws IOException {
         int offsetInicial = lector.leerLongitudEncabezado();
 
         if (offsetInicial < 0 || offsetInicial > archivo.longitudArchivo()) {
             throw new IOException("Longitud de encabezado inválida.");
         }
-        
+
         return new ResultadoBusquedaSecuencial(0, null, null, tamanioPagina, offsetInicial, false);
     }
 
@@ -368,24 +372,39 @@ public class GestorRegistros {
     }
 
     public void insertarRegistro(Registro registro) throws IOException {
-        // Conseguir la llave primaria
-        int llavePrim = enc.getLlavePrimaria();
+        if (registro == null) {
+            throw new IllegalArgumentException("El registro no puede ser nulo.");
+        }
+        
         Vector<Object> datos = registro.getDatos();
+
+        if (datos.size() != enc.getCampos().size()) {
+            throw new IllegalArgumentException("La cantidad de valores no coincide con la estructura del archivo.");
+        }
+        
+        // Conseguir la llave primaria
+        int llavePrim = enc.getIndiceCampoPorId(enc.getLlavePrimaria());
 
         Llave llave = indice.indiceBuscar(new Llave((Comparable) datos.get(llavePrim), 0));
         if (llave != null) {
             throw new IllegalArgumentException("El registro a insertar ya existe.");
         }
+        
+        // Validar índices secundarios únicos antes de escribir físicamente
+        validarUnicidadSecundarios(registro, -1);
 
         int offset = escribirRegistroFisico(registro);
-        
+
         enc.setRegistrosActivos(enc.getRegistrosActivos() + 1);
         escritor.escribirEncabezado(enc);
 
         Llave llaveNueva = new Llave((Comparable) datos.get(llavePrim), offset);
         indice.indiceInsertar(llaveNueva);
+        
+        // Actualizar índices secundarios
+        insertarLlavesSecundarias(registro, offset);
     }
-    
+
     private int escribirRegistroFisico(Registro registro) throws IOException {
         byte[] registroSerializado = serial.serializar(registro);
         int longitudDatos = registroSerializado.length;
@@ -441,10 +460,10 @@ public class GestorRegistros {
         } catch (IOException ex) {
             throw new IOException("Error al tratar de escribir el nuevo registro.", ex);
         }
-        
+
         return offset;
     }
-    
+
     private void escribirRegistroEn(Registro registro, int offset, short tamanio) throws IOException {
         // Operacion riesgosa, forzosamente escribe el registro, asumiendo que las condiciones son validas
         byte[] registroSerializado = serial.serializar(registro);
@@ -469,17 +488,25 @@ public class GestorRegistros {
         }
 
         try {
+            int offset = llaveArbol.getOffset();
+
+            // Leer los valores antes de liberar el bloque.
+            Registro registro = leerRegistro(offset);
+        
             liberarHueco(llaveArbol.getOffset());
             enc.setRegistrosEliminados(enc.getRegistrosEliminados() + 1);
             enc.setRegistrosActivos(enc.getRegistrosActivos() - 1);
 
             escritor.escribirEncabezado(enc);
             indice.indiceEliminar(llaveArbol);
+            
+            // Eliminar de todos los índices secundarios
+            eliminarLlavesSecundarias(registro, offset);
         } catch (IOException ex) {
             throw new IOException("Error al eliminar el registro indicado.", ex);
         }
     }
-    
+
     private void liberarHueco(int offset) throws IOException {
         try {
             if (lector.leerEstado(offset) == '*') {
@@ -495,7 +522,7 @@ public class GestorRegistros {
             throw new IOException("Error al liberar el registro indicado.", ex);
         }
     }
-    
+
     private void fusionarHueco(int offset, int tamanio) throws IOException {
         int anterior = buscarBloqueAnterior(offset);
         int siguiente = buscarBloqueSiguiente(offset, tamanio);
@@ -524,7 +551,7 @@ public class GestorRegistros {
 
         insertarHueco(offsetFusionado, tamanioFusionado, tamanio);
     }
-    
+
     private void insertarHueco(int offset, int tamanio, int bytesHueco) throws IOException {
         archivo.buscar(offset);
         archivo.escribirEntero16((short) tamanio);
@@ -657,8 +684,16 @@ public class GestorRegistros {
 
         return leerRegistro(llaveArbol.getOffset());
     }
-    
+
     public void modificarRegistro(Registro nuevoRegistro, Llave llaveAnterior) throws IOException {
+        if (nuevoRegistro == null) {
+            throw new IllegalArgumentException("El nuevo registro no puede ser nulo.");
+        }
+
+        if (nuevoRegistro.getDatos().size() != enc.getCampos().size()) {
+            throw new IllegalArgumentException("La cantidad de valores no coincide con la estructura del archivo.");
+        }
+    
         Llave llaveArbol = indice.indiceBuscar(llaveAnterior);
 
         if (llaveArbol == null) {
@@ -666,13 +701,16 @@ public class GestorRegistros {
         }
 
         int offsetAnterior = llaveArbol.getOffset();
+        
+        // Recuperar el registro original antes de modificarlo
+        Registro registroAnterior = leerRegistro(offsetAnterior);
 
-        // Obtener tamaño del bloque anterior.
+        // Obtener tamaño del bloque anterior
         archivo.buscar(offsetAnterior);
         int tamanioAnterior = archivo.leerEntero16();
 
-        // Obtener nueva llave primaria.
-        int llavePrim = enc.getLlavePrimaria();
+        // Obtener nueva llave primaria
+        int llavePrim = enc.getIndiceCampoPorId(enc.getLlavePrimaria());
         Vector<Object> datos = nuevoRegistro.getDatos();
 
         Comparable valorNuevo = (Comparable) datos.get(llavePrim);
@@ -685,6 +723,9 @@ public class GestorRegistros {
         if (encontrada != null && cambioLlave) {
             throw new IllegalArgumentException("La nueva llave primaria ya existe.");
         }
+        
+        // Validar índices secundarios únicos
+        validarUnicidadSecundarios(nuevoRegistro, offsetAnterior);
 
         // Calcular tamaño necesario
         byte[] registroSerializado = serial.serializar(nuevoRegistro);
@@ -710,11 +751,14 @@ public class GestorRegistros {
             liberarHueco(offsetAnterior);
         }
 
-        // Actualizar índice cuando corresponda.
+        // Actualizar índice cuando corresponda
         if (cambioLlave || offsetNuevo != offsetAnterior) {
             indice.indiceEliminar(llaveArbol);
             indice.indiceInsertar(new Llave(valorNuevo, offsetNuevo));
         }
+        
+        // Actualizar índices secundarios.
+        actualizarLlavesSecundarias(registroAnterior, nuevoRegistro, offsetAnterior, offsetNuevo);
     }
 
     public ResultadoBuscarRango busquedaRangoIndexada(Llave inferior, Llave superior) {
@@ -722,5 +766,214 @@ public class GestorRegistros {
 
         ResultadoBuscarRango informe = new ResultadoBuscarRango(resultados);
         return informe;
+    }
+
+    public void agregarIndiceSecundario(int idCampo, ArchivoIndice indice) throws IOException {
+        if (indice == null) {
+            throw new IllegalArgumentException("El índice no puede ser nulo.");
+        }
+
+        if (enc.getCampoPorId(idCampo) == null) {
+            throw new IllegalArgumentException("El campo indicado no existe.");
+        }
+
+        if (idCampo == enc.getLlavePrimaria()) {
+            throw new IllegalArgumentException("La llave primaria no puede ser un índice secundario.");
+        }
+        
+        if (indice.getIdCampo() != idCampo) {
+            throw new IllegalArgumentException("El índice no corresponde al campo indicado.");
+        }
+
+        if (indicesSecundarios.containsKey(idCampo)) {
+            throw new IllegalArgumentException("Ya existe un índice secundario para ese campo.");
+        }
+
+        indicesSecundarios.put(idCampo, indice);
+    }
+
+    public void quitarIndiceSecundario(int idCampo) throws IOException {
+        ArchivoIndice indice = indicesSecundarios.remove(idCampo);
+
+        if (indice != null) {
+            indice.cerrar();
+        }
+    }
+
+    private Object obtenerValorCampo(Registro registro, int idCampo) {
+        int posicion = enc.getIndiceCampoPorId(idCampo);
+
+        if (posicion < 0 || posicion >= registro.getDatos().size()) {
+            throw new IllegalArgumentException(
+                    "No se encontró el campo indicado en el registro."
+            );
+        }
+
+        return registro.getDatos().get(posicion);
+    }
+
+    private Llave crearLlaveSecundaria(ArchivoIndice indiceSecundario, Object valor, int offset) {
+        if (valor == null) {
+            return null;
+        }
+
+        if (!(valor instanceof Comparable)) {
+            throw new IllegalArgumentException("El valor del índice secundario no es comparable.");
+        }
+
+        Comparable valorComparable = (Comparable) valor;
+
+        if (indiceSecundario.isIndiceUnico()) {
+            return new Llave(valorComparable, offset);
+        }
+
+        return new LlaveNoUnica(valorComparable, offset);
+    }
+
+    private void validarUnicidadSecundarios(Registro registro, int offsetActual) {
+        for (Map.Entry<Integer, ArchivoIndice> entrada : indicesSecundarios.entrySet()) {
+            int idCampo = entrada.getKey();
+            ArchivoIndice indiceSecundario = entrada.getValue();
+
+            if (!indiceSecundario.isIndiceUnico()) {
+                continue;
+            }
+
+            Object valor = obtenerValorCampo(registro, idCampo);
+
+            // Los valores null no generan llaves
+            if (valor == null) {
+                continue;
+            }
+
+            Llave llave = new Llave((Comparable) valor, 0);
+
+            Llave encontrada = indiceSecundario.indiceBuscar(llave);
+
+            if (encontrada != null && encontrada.getOffset() != offsetActual) {
+                throw new IllegalArgumentException(
+                        "Ya existe un registro con el valor '"
+                        + valor + "' en el campo indexado con ID " + idCampo + "."
+                );
+            }
+        }
+    }
+
+    private void insertarLlavesSecundarias(Registro registro, int offset) {
+        for (Map.Entry<Integer, ArchivoIndice> entrada : indicesSecundarios.entrySet()) {
+            int idCampo = entrada.getKey();
+            ArchivoIndice indiceSecundario = entrada.getValue();
+
+            Object valor = obtenerValorCampo(registro, idCampo);
+
+            if (valor == null) {
+                continue;
+            }
+
+            Llave llave = crearLlaveSecundaria(
+                    indiceSecundario,
+                    valor,
+                    offset
+            );
+
+            indiceSecundario.indiceInsertar(llave);
+        }
+    }
+
+    private void eliminarLlavesSecundarias(Registro registro, int offset) {
+        for (Map.Entry<Integer, ArchivoIndice> entrada : indicesSecundarios.entrySet()) {
+            int idCampo = entrada.getKey();
+            ArchivoIndice indiceSecundario = entrada.getValue();
+
+            Object valor = obtenerValorCampo(registro, idCampo);
+
+            if (valor == null) {
+                continue;
+            }
+
+            Llave llave = crearLlaveSecundaria(
+                    indiceSecundario,
+                    valor,
+                    offset
+            );
+
+            indiceSecundario.indiceEliminar(llave);
+        }
+    }
+
+    private void actualizarLlavesSecundarias(Registro anterior, Registro nuevo, int offsetAnterior, int offsetNuevo) {
+        for (Map.Entry<Integer, ArchivoIndice> entrada : indicesSecundarios.entrySet()) {
+            int idCampo = entrada.getKey();
+            ArchivoIndice indiceSecundario = entrada.getValue();
+
+            Object valorAnterior = obtenerValorCampo(anterior, idCampo);
+            Object valorNuevo = obtenerValorCampo(nuevo, idCampo);
+
+            boolean cambioValor = !Objects.equals(valorAnterior, valorNuevo);
+
+            boolean cambioOffset = offsetAnterior != offsetNuevo;
+
+            if (!cambioValor && !cambioOffset) {
+                continue;
+            }
+
+            // Eliminar la llave anterior si existía
+            if (valorAnterior != null) {
+
+                Llave llaveAnterior = crearLlaveSecundaria(
+                        indiceSecundario,
+                        valorAnterior,
+                        offsetAnterior
+                );
+
+                indiceSecundario.indiceEliminar(llaveAnterior);
+            }
+
+            // Insertar la nueva llave si el valor no es null
+            if (valorNuevo != null) {
+
+                Llave llaveNueva = crearLlaveSecundaria(
+                        indiceSecundario,
+                        valorNuevo,
+                        offsetNuevo
+                );
+
+                indiceSecundario.indiceInsertar(llaveNueva);
+            }
+        }
+    }
+    
+    public void cerrar() throws IOException {
+        IOException error = null;
+
+        // Cerrar índice primario
+        if (indice != null) {
+            try {
+                indice.cerrar();
+            } catch (IOException ex) {
+                error = ex;
+            }
+        }
+
+        // Intentar cerrar TODOS los índices secundarios
+        for (ArchivoIndice indiceSecundario : indicesSecundarios.values()) {
+            if (indiceSecundario == null) {
+                continue;
+            }
+
+            try {
+                indiceSecundario.cerrar();
+            } catch (IOException ex) {
+                if (error == null) {
+                    error = ex;
+                } else {
+                    error.addSuppressed(ex);
+                }
+            }
+        }
+
+        if (error != null) {
+            throw new IOException("No se pudieron cerrar correctamente todos los archivos de índices.", error);
+        }
     }
 }

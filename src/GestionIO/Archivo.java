@@ -186,4 +186,8 @@ public class Archivo {
             throw new IOException("Archivo cerrado.");
         }
     }
+
+    public File getFile() {
+        return file;
+    }
 }

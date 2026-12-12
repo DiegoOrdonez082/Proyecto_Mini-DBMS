@@ -67,6 +67,7 @@ public class Escritor {
         archivo.escribirEntero32(campos.size());
 
         for (Campo campo : campos) {
+            archivo.escribirEntero32(campo.getId());
             archivo.escribirDatos(campo.getNombre(), 48);
 
             String tipo = "XXX";
@@ -108,6 +109,8 @@ public class Escritor {
         archivo.escribirEntero32(enc.getOrdenArbol());
         archivo.escribirByte((char) (enc.getIndiceUnico() ? 1 : 0));
         archivo.escribirDatos(enc.getNombreArchivoIndice(), 64);
+        
+        archivo.escribirEntero32(enc.getSiguienteIdCampo());
     }
 
     public void escribirSiguiente(int offset, int siguiente) {
@@ -115,7 +118,7 @@ public class Escritor {
     }
 
     private static int calcularLongitudEncabezado(int cantidadCampos) {
-        return 162 + 184 * cantidadCampos;
+        return 166 + 188 * cantidadCampos;
         // Bytes del encabezado + Bytes de campo * cantidad de campos
     }
 }
