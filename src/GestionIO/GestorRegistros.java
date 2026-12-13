@@ -4,14 +4,18 @@
  */
 package GestionIO;
 
+import Adicionales.MetricasEspacio;
+import Adicionales.MetricasOperacion;
 import Archivos.*;
 import Indices.*;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.Vector;
 
 /**
@@ -30,6 +34,8 @@ public class GestorRegistros {
     private ArchivoIndice indice;
     private Encabezado enc;
     private Map<Integer, ArchivoIndice> indicesSecundarios;
+
+    private MetricasOperacion metricas = new MetricasOperacion();
 
     public GestorRegistros(Archivo file, ArchivoIndice indice, Encabezado enc) {
         if (file == null || indice == null || enc == null) {
@@ -66,30 +72,36 @@ public class GestorRegistros {
         }
 
         public Vector<Registro> obtenerPagina(int pagina, int tamanio) throws IOException {
-            int paginas = getCantidadPaginas(tamanio);
-
-            if (pagina < 1 || pagina > paginas) {
-                throw new IllegalArgumentException("La pagina consultada se excede del rango.");
-            }
-
-            int indiceInicio = (pagina - 1) * tamanio;
-            int indiceFinal = Math.min(pagina * tamanio - 1, getCantidadResultados() - 1);
-
-            Vector<Registro> registros = new Vector<>();
-
+            metricas.iniciarTiempo();
+            
             try {
-                for (int i = indiceInicio; i <= indiceFinal; ++i) {
-                    Llave llave = coincidencias.get(i);
-                    int offset = llave.getOffset();
+                int paginas = getCantidadPaginas(tamanio);
 
-                    Registro registro = leerRegistro(offset);
-                    registros.add(registro);
+                if (pagina < 1 || pagina > paginas) {
+                    throw new IllegalArgumentException("La pagina consultada se excede del rango.");
                 }
-            } catch (IOException ex) {
-                throw new IOException("Error al recopilar registros coincidentes de la página consultada.", ex);
-            }
 
-            return registros;
+                int indiceInicio = (pagina - 1) * tamanio;
+                int indiceFinal = Math.min(pagina * tamanio - 1, getCantidadResultados() - 1);
+
+                Vector<Registro> registros = new Vector<>();
+
+                try {
+                    for (int i = indiceInicio; i <= indiceFinal; ++i) {
+                        Llave llave = coincidencias.get(i);
+                        int offset = llave.getOffset();
+
+                        Registro registro = leerRegistro(offset);
+                        registros.add(registro);
+                    }
+                } catch (IOException ex) {
+                    throw new IOException("Error al recopilar registros coincidentes de la página consultada.", ex);
+                }
+
+                return registros;
+            } finally {
+                metricas.detenerTiempo();
+            }
         }
     }
 
@@ -112,6 +124,9 @@ public class GestorRegistros {
         private boolean haySiguiente = false;
         private int siguienteOffset = -1;
         private int offsetSiguienteEncontrado = -1; // Para busquedas secuenciales
+        
+        private final Set<Integer> offsetsResultados = new HashSet<>();
+        private boolean recorridoCompleto = false;
 
         public ResultadoBusquedaSecuencial(int indiceCampo, Comparable inferior, Comparable superior, int tamanioPagina, int offsetInicial) {
             this.indiceCampo = indiceCampo;
@@ -165,38 +180,44 @@ public class GestorRegistros {
         }
 
         private void cargarPagina(int pagina) throws IOException {
-            int offsetInicial = iniciosPaginas.get(pagina - 1); // Paginas inician en 1, hacer la resta
-            lectorSecuencial.posicionar(offsetInicial);
+            metricas.iniciarTiempo();
+            
+            try {
+                int offsetInicial = iniciosPaginas.get(pagina - 1); // Paginas inician en 1, hacer la resta
+                lectorSecuencial.posicionar(offsetInicial);
 
-            Vector<Registro> resultados = new Vector<>();
+                Vector<Registro> resultados = new Vector<>();
 
-            // Recopilar como máximo tamanioPagina coincidencias.
-            while (resultados.size() < tamanioPagina) {
-                Registro registro = buscarSiguienteCoincidencia();
+                // Recopilar como máximo tamanioPagina coincidencias
+                while (resultados.size() < tamanioPagina) {
+                    Registro registro = buscarSiguienteCoincidencia();
 
-                if (registro == null) {
-                    break;
+                    if (registro == null) {
+                        break;
+                    }
+
+                    resultados.add(registro);
                 }
 
-                resultados.add(registro);
+                // Buscar una coincidencia adicional para determinar si existe otra página.
+                Registro siguiente = buscarSiguienteCoincidencia();
+
+                if (siguiente != null) {
+                    haySiguiente = true;
+
+                    // El lector quedó después de la coincidencia adicional.
+                    // Su offset debe conservarse como inicio de la próxima página.
+                    siguienteOffset = offsetSiguienteEncontrado;
+                } else {
+                    haySiguiente = false;
+                    siguienteOffset = -1;
+                }
+
+                registrosActuales = resultados;
+                paginaActual = pagina;
+            } finally {
+                metricas.detenerTiempo();
             }
-
-            // Buscar una coincidencia adicional para determinar si existe otra página.
-            Registro siguiente = buscarSiguienteCoincidencia();
-
-            if (siguiente != null) {
-                haySiguiente = true;
-
-                // El lector quedó después de la coincidencia adicional.
-                // Su offset debe conservarse como inicio de la próxima página.
-                siguienteOffset = offsetSiguienteEncontrado;
-            } else {
-                haySiguiente = false;
-                siguienteOffset = -1;
-            }
-
-            registrosActuales = resultados;
-            paginaActual = pagina;
         }
 
         private Registro buscarSiguienteCoincidencia() throws IOException {
@@ -236,6 +257,7 @@ public class GestorRegistros {
 
                 // Conseguir el registro
                 Registro registro = serial.deserializar(datos);
+                metricas.incrementarRegistrosLeidos();
 
                 int restante = tamanio - 7 - longitud; // 7 -> (datos de tamanio, estado, longitud y boundary tag)
                 // El siguiente bloque comienza después del boundary tag
@@ -255,10 +277,15 @@ public class GestorRegistros {
 
                 if (cumpleRango(valor, inferior, superior)) {
                     offsetSiguienteEncontrado = offset;
+                    
+                    if (offsetsResultados.add(offset)) {
+                        metricas.incrementarResultadosEncontrados();
+                    }
                     return registro;
                 }
             }
 
+            recorridoCompleto = true;
             return null;
         }
 
@@ -276,6 +303,10 @@ public class GestorRegistros {
 
         public Vector<Registro> getRegistrosActuales() {
             return new Vector<>(registrosActuales);
+        }
+        
+        public boolean isRecorridoCompleto() {
+            return recorridoCompleto;
         }
     }
 
@@ -353,6 +384,7 @@ public class GestorRegistros {
             throw new IOException("Longitud de encabezado inválida.");
         }
 
+        metricas.reiniciar();
         return new ResultadoBusquedaSecuencial(indiceCampo, inferior, superior, tamanioPagina, offsetInicial);
     }
 
@@ -375,13 +407,13 @@ public class GestorRegistros {
         if (registro == null) {
             throw new IllegalArgumentException("El registro no puede ser nulo.");
         }
-        
+
         Vector<Object> datos = registro.getDatos();
 
         if (datos.size() != enc.getCampos().size()) {
             throw new IllegalArgumentException("La cantidad de valores no coincide con la estructura del archivo.");
         }
-        
+
         // Conseguir la llave primaria
         int llavePrim = enc.getIndiceCampoPorId(enc.getLlavePrimaria());
 
@@ -389,7 +421,7 @@ public class GestorRegistros {
         if (llave != null) {
             throw new IllegalArgumentException("El registro a insertar ya existe.");
         }
-        
+
         // Validar índices secundarios únicos antes de escribir físicamente
         validarUnicidadSecundarios(registro, -1);
 
@@ -400,7 +432,7 @@ public class GestorRegistros {
 
         Llave llaveNueva = new Llave((Comparable) datos.get(llavePrim), offset);
         indice.indiceInsertar(llaveNueva);
-        
+
         // Actualizar índices secundarios
         insertarLlavesSecundarias(registro, offset);
     }
@@ -465,7 +497,7 @@ public class GestorRegistros {
     }
 
     private void escribirRegistroEn(Registro registro, int offset, short tamanio) throws IOException {
-        // Operacion riesgosa, forzosamente escribe el registro, asumiendo que las condiciones son validas
+        // Operación riesgosa, forzosamente escribe el registro, asumiendo que las condiciones son válidas
         byte[] registroSerializado = serial.serializar(registro);
         int longitudDatos = registroSerializado.length;
 
@@ -492,14 +524,14 @@ public class GestorRegistros {
 
             // Leer los valores antes de liberar el bloque.
             Registro registro = leerRegistro(offset);
-        
+
             liberarHueco(llaveArbol.getOffset());
             enc.setRegistrosEliminados(enc.getRegistrosEliminados() + 1);
             enc.setRegistrosActivos(enc.getRegistrosActivos() - 1);
 
             escritor.escribirEncabezado(enc);
             indice.indiceEliminar(llaveArbol);
-            
+
             // Eliminar de todos los índices secundarios
             eliminarLlavesSecundarias(registro, offset);
         } catch (IOException ex) {
@@ -668,6 +700,7 @@ public class GestorRegistros {
             byte[] datos = archivo.leerBytes(longitud);
 
             Registro registro = serial.deserializar(datos);
+            metricas.incrementarRegistrosLeidos();
             return registro;
 
         } catch (IOException ex) {
@@ -693,7 +726,7 @@ public class GestorRegistros {
         if (nuevoRegistro.getDatos().size() != enc.getCampos().size()) {
             throw new IllegalArgumentException("La cantidad de valores no coincide con la estructura del archivo.");
         }
-    
+
         Llave llaveArbol = indice.indiceBuscar(llaveAnterior);
 
         if (llaveArbol == null) {
@@ -701,7 +734,7 @@ public class GestorRegistros {
         }
 
         int offsetAnterior = llaveArbol.getOffset();
-        
+
         // Recuperar el registro original antes de modificarlo
         Registro registroAnterior = leerRegistro(offsetAnterior);
 
@@ -723,7 +756,7 @@ public class GestorRegistros {
         if (encontrada != null && cambioLlave) {
             throw new IllegalArgumentException("La nueva llave primaria ya existe.");
         }
-        
+
         // Validar índices secundarios únicos
         validarUnicidadSecundarios(nuevoRegistro, offsetAnterior);
 
@@ -756,16 +789,24 @@ public class GestorRegistros {
             indice.indiceEliminar(llaveArbol);
             indice.indiceInsertar(new Llave(valorNuevo, offsetNuevo));
         }
-        
+
         // Actualizar índices secundarios.
         actualizarLlavesSecundarias(registroAnterior, nuevoRegistro, offsetAnterior, offsetNuevo);
     }
 
     public ResultadoBuscarRango busquedaRangoIndexada(Llave inferior, Llave superior) {
-        ArrayList<Llave> resultados = indice.indiceBuscarRango(inferior, superior);
+        iniciarMedicion();
+        
+        try {
+            ArrayList<Llave> resultados = indice.indiceBuscarRango(inferior, superior);
 
-        ResultadoBuscarRango informe = new ResultadoBuscarRango(resultados);
-        return informe;
+            metricas.setResultadosEncontrados(resultados.size());
+            metricas.setNodosVisitados(indice.getNodosVisitados());
+            ResultadoBuscarRango informe = new ResultadoBuscarRango(resultados);
+            return informe;
+        } finally {
+            finalizarMedicion();
+        }
     }
 
     public void agregarIndiceSecundario(int idCampo, ArchivoIndice indice) throws IOException {
@@ -780,7 +821,7 @@ public class GestorRegistros {
         if (idCampo == enc.getLlavePrimaria()) {
             throw new IllegalArgumentException("La llave primaria no puede ser un índice secundario.");
         }
-        
+
         if (indice.getIdCampo() != idCampo) {
             throw new IllegalArgumentException("El índice no corresponde al campo indicado.");
         }
@@ -942,7 +983,7 @@ public class GestorRegistros {
             }
         }
     }
-    
+
     public void cerrar() throws IOException {
         IOException error = null;
 
@@ -975,5 +1016,73 @@ public class GestorRegistros {
         if (error != null) {
             throw new IOException("No se pudieron cerrar correctamente todos los archivos de índices.", error);
         }
+    }
+    
+    public MetricasOperacion getMetricas() {
+        return metricas;
+    }
+    
+    private void iniciarMedicion() {
+        metricas.reiniciar();
+        metricas.iniciarTiempo();
+    }
+
+    private void finalizarMedicion() {
+        metricas.detenerTiempo();
+    }
+    
+    public MetricasEspacio obtenerMetricasEspacio() throws IOException {
+        MetricasEspacio metricas = new MetricasEspacio();
+
+        long tamanioTotal = archivo.longitudArchivo();
+        int registrosActivos = enc.getRegistrosActivos();
+        long bytesLibres = enc.getBytesLibres();
+
+        int cantidadHuecos = 0;
+        int huecoMasGrande = 0;
+
+        int actual = enc.getCabeza();
+
+        while (actual != -1) {
+            int[] datosHueco = lector.leerHueco(actual);
+
+            int tamanio = datosHueco[0];
+            int siguiente = datosHueco[1];
+
+            if (tamanio < 13 || tamanio > tamanioTotal - actual) {
+                throw new IOException("Se encontró un hueco inválido en el offset: " + actual);
+            }
+
+            if (tamanio > huecoMasGrande) {
+                huecoMasGrande = tamanio;
+            }
+
+            ++cantidadHuecos;
+            if (cantidadHuecos > archivo.longitudArchivo() / TAM_MIN_HUECO) {
+                throw new IOException("Ciclo detectado dentro de la avail list.");
+            }
+            actual = siguiente;
+        }
+
+        double porcentajeFragmentacion = 0;
+        double porcentajeEspacioLibre = 0;
+
+        if (bytesLibres > 0) {
+            porcentajeFragmentacion = (1.0 - (double) huecoMasGrande / bytesLibres) * 100.0;
+        }
+
+        if (tamanioTotal > 0) {
+            porcentajeEspacioLibre = (double) bytesLibres / tamanioTotal * 100.0;
+        }
+
+        metricas.setTamanioTotal(tamanioTotal);
+        metricas.setRegistrosActivos(registrosActivos);
+        metricas.setCantidadHuecos(cantidadHuecos);
+        metricas.setBytesLibres(bytesLibres);
+        metricas.setHuecoMasGrande(huecoMasGrande);
+        metricas.setPorcentajeFragmentacion(porcentajeFragmentacion);
+        metricas.setPorcentajeEspacioLibre(porcentajeEspacioLibre);
+
+        return metricas;
     }
 }

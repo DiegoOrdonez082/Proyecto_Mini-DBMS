@@ -134,6 +134,8 @@ public class MenuRegistros extends javax.swing.JFrame {
         TablaRegistros.setRowSorter(null);
         
         this.VentanaBorrarRegistro.pack();
+        this.VentanaMetricasEspacio.pack();
+        this.VentanaMetricasBusquedas.pack();
     }
 
     /**
@@ -149,6 +151,29 @@ public class MenuRegistros extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         FieldBorrarRegistro = new javax.swing.JTextField();
         BotonConfirmarEliminarRegistro = new javax.swing.JButton();
+        VentanaMetricasEspacio = new javax.swing.JDialog();
+        jLabel4 = new javax.swing.JLabel();
+        LabelTamanioTotal = new javax.swing.JLabel();
+        LabelRegistrosActivos = new javax.swing.JLabel();
+        LabelHuecosAvailList = new javax.swing.JLabel();
+        LabelBytesLibres = new javax.swing.JLabel();
+        LabelPorcentajeFragmentacion = new javax.swing.JLabel();
+        LabelPorcentajeEspacioLibre = new javax.swing.JLabel();
+        LabelPorcentajeEspacioLibre1 = new javax.swing.JLabel();
+        LabelPorcentajeEspacioLibre2 = new javax.swing.JLabel();
+        VentanaMetricasBusquedas = new javax.swing.JDialog();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        LabelSecuencialRegLeidos = new javax.swing.JLabel();
+        LabelSecuencialTiempo = new javax.swing.JLabel();
+        LabelSecuencialResultadosEncontrados = new javax.swing.JLabel();
+        LabelIndexadoRegLeidos = new javax.swing.JLabel();
+        LabelIndexadoTiempo = new javax.swing.JLabel();
+        LabelIndexadaResultadosEncontrados = new javax.swing.JLabel();
+        LabelIndexadaNodosVisitados = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jSeparator2 = new javax.swing.JSeparator();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -165,6 +190,8 @@ public class MenuRegistros extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         FieldCambiarTamanioPagina = new javax.swing.JTextField();
         BotonCambiarTamanioPagina = new javax.swing.JButton();
+        BotonMetricasEspacio = new javax.swing.JButton();
+        BotonMetricasBusqueda = new javax.swing.JButton();
 
         jLabel2.setText("Indique el registro a eliminar con la llave primaria:");
 
@@ -197,6 +224,187 @@ public class MenuRegistros extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(BotonConfirmarEliminarRegistro)
                 .addContainerGap(24, Short.MAX_VALUE))
+        );
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setText("Métricas de Espacio del Archivo");
+
+        LabelTamanioTotal.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelTamanioTotal.setText("Tamaño total: ");
+
+        LabelRegistrosActivos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelRegistrosActivos.setText("Registros activos: ");
+
+        LabelHuecosAvailList.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelHuecosAvailList.setText("Huecos de avail list: ");
+
+        LabelBytesLibres.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelBytesLibres.setText("Bytes libres: ");
+
+        LabelPorcentajeFragmentacion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelPorcentajeFragmentacion.setText("Porcentaje de fragmentación: ");
+
+        LabelPorcentajeEspacioLibre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelPorcentajeEspacioLibre.setText("Porcentaje de espacio libre: ");
+
+        LabelPorcentajeEspacioLibre1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelPorcentajeEspacioLibre1.setText("Fórmula de porcentaje de fragmentación:");
+
+        LabelPorcentajeEspacioLibre2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelPorcentajeEspacioLibre2.setText("(1 - (Hueco más grande / Bytes libres)) * 100%");
+
+        javax.swing.GroupLayout VentanaMetricasEspacioLayout = new javax.swing.GroupLayout(VentanaMetricasEspacio.getContentPane());
+        VentanaMetricasEspacio.getContentPane().setLayout(VentanaMetricasEspacioLayout);
+        VentanaMetricasEspacioLayout.setHorizontalGroup(
+            VentanaMetricasEspacioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                .addGroup(VentanaMetricasEspacioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(LabelTamanioTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 344, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(VentanaMetricasEspacioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(64, 64, 64)
+                            .addComponent(jLabel4))
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(21, 21, 21)
+                            .addComponent(LabelHuecosAvailList, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(21, 21, 21)
+                            .addComponent(LabelBytesLibres, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(21, 21, 21)
+                            .addComponent(LabelPorcentajeFragmentacion, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(21, 21, 21)
+                            .addComponent(LabelPorcentajeEspacioLibre, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(21, 21, 21)
+                            .addGroup(VentanaMetricasEspacioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                                    .addGap(6, 6, 6)
+                                    .addComponent(LabelPorcentajeEspacioLibre2, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(LabelPorcentajeEspacioLibre1, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                            .addGap(21, 21, 21)
+                            .addComponent(LabelRegistrosActivos, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(35, Short.MAX_VALUE))
+        );
+        VentanaMetricasEspacioLayout.setVerticalGroup(
+            VentanaMetricasEspacioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaMetricasEspacioLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel4)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(LabelTamanioTotal)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LabelRegistrosActivos)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LabelHuecosAvailList)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LabelBytesLibres)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LabelPorcentajeFragmentacion)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LabelPorcentajeEspacioLibre)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addComponent(LabelPorcentajeEspacioLibre1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(LabelPorcentajeEspacioLibre2)
+                .addGap(27, 27, 27))
+        );
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel5.setText("Comparación de Búsqueda Indexada contra Secuencial");
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel6.setText("Búsqueda Secuencial:");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel7.setText("Búsqueda Indexada:");
+
+        LabelSecuencialRegLeidos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelSecuencialRegLeidos.setText("Registros leídos: ");
+
+        LabelSecuencialTiempo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelSecuencialTiempo.setText("Tiempo (ms): ");
+
+        LabelSecuencialResultadosEncontrados.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelSecuencialResultadosEncontrados.setText("Resultados encontrados: ");
+
+        LabelIndexadoRegLeidos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelIndexadoRegLeidos.setText("Registros leídos: ");
+
+        LabelIndexadoTiempo.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelIndexadoTiempo.setText("Tiempo (ms): ");
+
+        LabelIndexadaResultadosEncontrados.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelIndexadaResultadosEncontrados.setText("Resultados encontrados: ");
+
+        LabelIndexadaNodosVisitados.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        LabelIndexadaNodosVisitados.setText("Nodos visitados: ");
+
+        javax.swing.GroupLayout VentanaMetricasBusquedasLayout = new javax.swing.GroupLayout(VentanaMetricasBusquedas.getContentPane());
+        VentanaMetricasBusquedas.getContentPane().setLayout(VentanaMetricasBusquedasLayout);
+        VentanaMetricasBusquedasLayout.setHorizontalGroup(
+            VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaMetricasBusquedasLayout.createSequentialGroup()
+                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(VentanaMetricasBusquedasLayout.createSequentialGroup()
+                        .addGap(106, 106, 106)
+                        .addComponent(jLabel5))
+                    .addGroup(VentanaMetricasBusquedasLayout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(181, 181, 181)
+                        .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(VentanaMetricasBusquedasLayout.createSequentialGroup()
+                        .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addGroup(VentanaMetricasBusquedasLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(LabelSecuencialTiempo, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(LabelSecuencialRegLeidos, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, VentanaMetricasBusquedasLayout.createSequentialGroup()
+                                .addGap(23, 23, 23)
+                                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 287, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(LabelSecuencialResultadosEncontrados, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGap(18, 18, 18)
+                        .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(LabelIndexadoRegLeidos, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LabelIndexadoTiempo, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LabelIndexadaResultadosEncontrados, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(LabelIndexadaNodosVisitados, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 321, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(17, Short.MAX_VALUE))
+        );
+        VentanaMetricasBusquedasLayout.setVerticalGroup(
+            VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaMetricasBusquedasLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(jLabel7))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LabelSecuencialRegLeidos)
+                    .addComponent(LabelIndexadoRegLeidos))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LabelSecuencialTiempo)
+                    .addComponent(LabelIndexadoTiempo))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(VentanaMetricasBusquedasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(LabelSecuencialResultadosEncontrados)
+                    .addComponent(LabelIndexadaResultadosEncontrados))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(LabelIndexadaNodosVisitados)
+                .addContainerGap(32, Short.MAX_VALUE))
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -268,15 +476,17 @@ public class MenuRegistros extends javax.swing.JFrame {
         BotonCambiarTamanioPagina.setText("Cambiar");
         BotonCambiarTamanioPagina.addActionListener(this::BotonCambiarTamanioPaginaActionPerformed);
 
+        BotonMetricasEspacio.setText("Métricas de Espacio");
+        BotonMetricasEspacio.addActionListener(this::BotonMetricasEspacioActionPerformed);
+
+        BotonMetricasBusqueda.setText("Métricas de Búsqueda");
+        BotonMetricasBusqueda.addActionListener(this::BotonMetricasBusquedaActionPerformed);
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(357, 357, 357))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(18, 18, 18)
@@ -287,28 +497,44 @@ public class MenuRegistros extends javax.swing.JFrame {
                         .addComponent(BotonAnterior, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(141, 141, 141)
                         .addComponent(BotonSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 227, Short.MAX_VALUE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 227, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(67, 67, 67)
+                        .addComponent(BotonMetricasBusqueda)
+                        .addGap(4, 4, 4)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(BotonCargarRegistros)
-                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(BotonBuscar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
-                        .addComponent(BotonIntroducirRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
-                        .addComponent(BotonModificarRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
-                        .addComponent(BotonBorrarRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
-                        .addComponent(BotonListarRegistros, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
-                        .addComponent(BotonCruzarArchivos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(FieldCambiarTamanioPagina, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(BotonCambiarTamanioPagina)))
+                        .addComponent(BotonCambiarTamanioPagina))
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                        .addComponent(BotonMetricasEspacio)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(BotonBuscar, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
+                            .addComponent(BotonIntroducirRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
+                            .addComponent(BotonModificarRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
+                            .addComponent(BotonBorrarRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
+                            .addComponent(BotonListarRegistros, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
+                            .addComponent(BotonCruzarArchivos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE))))
                 .addGap(13, 13, 13))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addComponent(jLabel1)
-                .addGap(12, 12, 12)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(BotonMetricasEspacio)
+                            .addComponent(BotonMetricasBusqueda)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -479,7 +705,8 @@ public class MenuRegistros extends javax.swing.JFrame {
             int llavePrimaria = enc.getLlavePrimaria();
             int llaveSeleccionada = enc.getIndiceCampoPorId(llavePrimaria);
             
-            String llave = (String) TablaRegistros.getValueAt(fila, llaveSeleccionada);
+            Object valorLlave = TablaRegistros.getValueAt(fila, llaveSeleccionada);
+            String llave = String.valueOf(valorLlave);
             
             FieldBorrarRegistro.setText(llave);
         }
@@ -533,6 +760,98 @@ public class MenuRegistros extends javax.swing.JFrame {
         TAM_PAGINA = tamanio;
         JOptionPane.showMessageDialog(this, "Tamaño de página cambiado con éxito.");
     }//GEN-LAST:event_BotonCambiarTamanioPaginaActionPerformed
+
+    private void BotonMetricasEspacioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMetricasEspacioActionPerformed
+        try {
+            MetricasEspacio metricas = gestorReg.obtenerMetricasEspacio();
+            
+            this.LabelTamanioTotal.setText("Tamaño total: " + String.valueOf(metricas.getTamanioTotal()) + " bytes");
+            this.LabelRegistrosActivos.setText("Registros activos: " + String.valueOf(metricas.getRegistrosActivos()));
+            this.LabelHuecosAvailList.setText("Huecos de avail list: " + String.valueOf(metricas.getCantidadHuecos()));
+            this.LabelBytesLibres.setText("Bytes libres: " + String.valueOf(metricas.getBytesLibres()) + " bytes");
+            this.LabelPorcentajeFragmentacion.setText("Porcentaje de fragmentación: " + String.format("%.2f", metricas.getPorcentajeFragmentacion()) + "%");
+            this.LabelPorcentajeEspacioLibre.setText("Porcentaje de espacio libre: " + String.format("%.2f", metricas.getPorcentajeEspacioLibre()) + "%");
+            
+            this.VentanaMetricasEspacio.setVisible(true);
+        } catch (IOException ex) {
+            mostrarError("Error al cargar las métricas de espacio del archivo: \n" + ex.getMessage());
+        }
+    }//GEN-LAST:event_BotonMetricasEspacioActionPerformed
+
+    private void BotonMetricasBusquedaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMetricasBusquedaActionPerformed
+        if (this.indiceCampoBusqueda != -1) {
+            try {
+                int llavePrim = enc.getLlavePrimaria();
+                int indiceLlavePrim = enc.getIndiceCampoPorId(llavePrim);
+                
+                if (indiceCampoBusqueda != indiceLlavePrim) {
+                    JOptionPane.showMessageDialog(this, "Solo se soporta la comparación por búsqueda de llave primaria.");
+                    return;
+                }
+                
+                Vector<Campo> campos = enc.getCampos();
+                Campo campo = campos.get(indiceCampoBusqueda);
+
+                boolean exacta = busquedaExacta;
+
+                String textoInferior = valorInferiorBusqueda;
+                String textoSuperior = valorSuperiorBusqueda;
+
+                // Convertimos los valores según el tipo del campo.
+                Object inferior = convertirValorCampo(campo, textoInferior, true);
+
+                Object superior = null;
+
+                if (!exacta) {
+                    superior = convertirValorCampo(campo, textoSuperior, true);
+
+                    if (((Comparable) inferior).compareTo(superior) > 0) {
+                        throw new IllegalArgumentException("El valor inferior no puede ser mayor que el superior.");
+                    }
+                } else {
+                    superior = inferior;
+                }
+
+                Llave llaveInf = new Llave((Comparable) inferior, 0);
+                Llave llaveSup = new Llave((Comparable) superior, 0);
+
+                GestorRegistros.ResultadoBuscarRango resultadoIndexado = gestorReg.busquedaRangoIndexada(llaveInf, llaveSup);
+                int cantidadPaginasIndexadas = resultadoIndexado.getCantidadPaginas(TAM_PAGINA);
+
+                for (int pagina = 1; pagina <= cantidadPaginasIndexadas; pagina++) {
+                    resultadoIndexado.obtenerPagina(pagina, TAM_PAGINA);
+                }
+                
+                MetricasOperacion metricasIndexado = new MetricasOperacion(gestorReg.getMetricas());
+
+                GestorRegistros.ResultadoBusquedaSecuencial resultadoSecuencial = gestorReg.buscarSecuencial(indiceCampoBusqueda, (Comparable) inferior, (Comparable) superior, TAM_PAGINA);
+                resultadoSecuencial.obtenerPagina(1);
+
+                while (resultadoSecuencial.hayPaginaSiguiente()) {
+                    resultadoSecuencial.obtenerPagina(
+                            resultadoSecuencial.getPaginaActual() + 1
+                    );
+                }
+                MetricasOperacion metricasSecuencial = new MetricasOperacion(gestorReg.getMetricas());
+
+                // Llenar los resultados:
+                this.LabelIndexadoRegLeidos.setText("Registros leídos: " + String.valueOf(metricasIndexado.getRegistrosLeidos()));
+                this.LabelIndexadoTiempo.setText("Tiempo (ms): " + String.format("%.2f", metricasIndexado.getTiempoEjecucion()) + " ms");
+                this.LabelIndexadaResultadosEncontrados.setText("Resultados encontrados: " + String.valueOf(metricasIndexado.getResultadosEncontrados()));
+                this.LabelIndexadaNodosVisitados.setText("Nodos visitados: " + String.valueOf(metricasIndexado.getNodosVisitados()));
+                
+                this.LabelSecuencialRegLeidos.setText("Registros leídos: " + String.valueOf(metricasSecuencial.getRegistrosLeidos()));
+                this.LabelSecuencialTiempo.setText("Tiempo (ms): " + String.format("%.2f", metricasSecuencial.getTiempoEjecucion()) + " ms");
+                this.LabelSecuencialResultadosEncontrados.setText("Resultados encontrados: " + String.valueOf(metricasSecuencial.getResultadosEncontrados()));
+                
+                this.VentanaMetricasBusquedas.setVisible(true);
+            } catch (IOException ex) {
+                mostrarError("Error al hacer la comparación de búsquedas: \n" + ex.getMessage());
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Antes de ver la comparación entre búsquedas primero defina los criterios usando el botón de 'Buscar'.");
+        }
+    }//GEN-LAST:event_BotonMetricasBusquedaActionPerformed
 
     private void ejecutarBuscar() {
         Vector<Campo> campos = enc.getCampos();
@@ -1113,16 +1432,41 @@ public class MenuRegistros extends javax.swing.JFrame {
     private javax.swing.JButton BotonCruzarArchivos;
     private javax.swing.JButton BotonIntroducirRegistro;
     private javax.swing.JButton BotonListarRegistros;
+    private javax.swing.JButton BotonMetricasBusqueda;
+    private javax.swing.JButton BotonMetricasEspacio;
     private javax.swing.JButton BotonModificarRegistro;
     private javax.swing.JButton BotonSiguiente;
     private javax.swing.JTextField FieldBorrarRegistro;
     private javax.swing.JTextField FieldCambiarTamanioPagina;
+    private javax.swing.JLabel LabelBytesLibres;
+    private javax.swing.JLabel LabelHuecosAvailList;
+    private javax.swing.JLabel LabelIndexadaNodosVisitados;
+    private javax.swing.JLabel LabelIndexadaResultadosEncontrados;
+    private javax.swing.JLabel LabelIndexadoRegLeidos;
+    private javax.swing.JLabel LabelIndexadoTiempo;
+    private javax.swing.JLabel LabelPorcentajeEspacioLibre;
+    private javax.swing.JLabel LabelPorcentajeEspacioLibre1;
+    private javax.swing.JLabel LabelPorcentajeEspacioLibre2;
+    private javax.swing.JLabel LabelPorcentajeFragmentacion;
+    private javax.swing.JLabel LabelRegistrosActivos;
+    private javax.swing.JLabel LabelSecuencialRegLeidos;
+    private javax.swing.JLabel LabelSecuencialResultadosEncontrados;
+    private javax.swing.JLabel LabelSecuencialTiempo;
+    private javax.swing.JLabel LabelTamanioTotal;
     private javax.swing.JTable TablaRegistros;
     private javax.swing.JDialog VentanaBorrarRegistro;
+    private javax.swing.JDialog VentanaMetricasBusquedas;
+    private javax.swing.JDialog VentanaMetricasEspacio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
     // End of variables declaration//GEN-END:variables
 }

@@ -164,7 +164,7 @@ public class Encabezado {
                 && Objects.equals(campos, otro.campos)
                 && ordenArbol == otro.ordenArbol
                 && unico == otro.unico
-                && Objects.equals(nombreArchivoIndice, otro.nombreArchivoIndice)
-                && politicaAvail == otro.politicaAvail;
+                && Objects.equals(nombreArchivoIndice, otro.nombreArchivoIndice);
+                // && politicaAvail == otro.politicaAvail;
     }
 }

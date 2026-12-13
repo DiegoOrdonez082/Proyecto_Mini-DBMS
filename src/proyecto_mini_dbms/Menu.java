@@ -38,6 +38,7 @@ public class Menu extends javax.swing.JFrame {
     
     private Encabezado encTrabajo = null;
 
+    private boolean actualizacionInternaTabla = false;
     /**
      * Creates new form Menu
      */
@@ -48,11 +49,30 @@ public class Menu extends javax.swing.JFrame {
         final int COLUMNA_BOOLEANA = 3;
 
         tablaCamposModel.addTableModelListener(e -> {
+            if (actualizacionInternaTabla) {
+                return;
+            }
+            
             if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == COLUMNA_BOOLEANA) {
                 int fila = e.getFirstRow();
 
                 Boolean estaMarcado = (Boolean) tablaCamposModel.getValueAt(fila, COLUMNA_BOOLEANA);
 
+                int llavePrim = encTrabajo.getLlavePrimaria();
+                int filaPrim = encTrabajo.getIndiceCampoPorId(llavePrim);
+                
+                if (fila == filaPrim && !estaMarcado) {
+                    mostrarError("No se puede hacer no obligatoria la llave primaria.");
+                    actualizacionInternaTabla = true;
+                    
+                    try {
+                        tablaCamposModel.setValueAt(true, fila, COLUMNA_BOOLEANA);
+                    } finally {
+                        actualizacionInternaTabla = false;
+                    }
+                    return;
+                }
+                
                 Vector<Campo> campos = encTrabajo.getCampos();
                 int campoSeleccionado = conseguirCampoConNombre(fila);
                 campos.get(campoSeleccionado).setObligatorio(estaMarcado);
@@ -73,6 +93,7 @@ public class Menu extends javax.swing.JFrame {
         this.VentanaMenuCampos.pack();
         this.VentanaRenombrarCampo.pack();
         this.VentanaMenuRegistros.pack();
+        this.VentanaCambiarPR.pack();
     }
 
     /**
@@ -96,6 +117,7 @@ public class Menu extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         FieldReconstruirGrado = new javax.swing.JTextField();
         BotonReconstruirGrado = new javax.swing.JButton();
+        BotonCambiarPR = new javax.swing.JButton();
         VentanaMenuCampos = new javax.swing.JDialog();
         jPanel3 = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
@@ -161,6 +183,13 @@ public class Menu extends javax.swing.JFrame {
         BotonCambiarValorDefectoCampo = new javax.swing.JButton();
         jLabel24 = new javax.swing.JLabel();
         jLabel25 = new javax.swing.JLabel();
+        VentanaCambiarPR = new javax.swing.JDialog();
+        jLabel21 = new javax.swing.JLabel();
+        RadioFirstFit = new javax.swing.JRadioButton();
+        RadioBestFit = new javax.swing.JRadioButton();
+        RadioWorstFit = new javax.swing.JRadioButton();
+        jLabel26 = new javax.swing.JLabel();
+        GrupoBotonCambiarPR = new javax.swing.ButtonGroup();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         BotonMenuArchivo = new javax.swing.JButton();
@@ -223,6 +252,13 @@ public class Menu extends javax.swing.JFrame {
             }
         });
 
+        BotonCambiarPR.setText("Cambiar política de reutilización");
+        BotonCambiarPR.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonCambiarPRActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -248,14 +284,19 @@ public class Menu extends javax.swing.JFrame {
                 .addContainerGap(196, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(LabelEstadoAbierto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(FieldReconstruirGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(BotonReconstruirGrado)))
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(BotonCambiarPR))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(LabelEstadoAbierto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(FieldReconstruirGrado, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(BotonReconstruirGrado)))))
                 .addGap(41, 41, 41))
         );
         jPanel1Layout.setVerticalGroup(
@@ -273,7 +314,9 @@ public class Menu extends javax.swing.JFrame {
                     .addComponent(BotonCerrarArchivo, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(BotonSalirArchivo, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 46, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addComponent(BotonCambiarPR)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -898,6 +941,73 @@ public class Menu extends javax.swing.JFrame {
                 .addGap(30, 30, 30))
         );
 
+        jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel21.setText("Cambiar Política de Reutilización");
+
+        GrupoBotonCambiarPR.add(RadioFirstFit);
+        RadioFirstFit.setText("FIRST-FIT");
+        RadioFirstFit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RadioFirstFitActionPerformed(evt);
+            }
+        });
+
+        GrupoBotonCambiarPR.add(RadioBestFit);
+        RadioBestFit.setText("BEST-FIT");
+        RadioBestFit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RadioBestFitActionPerformed(evt);
+            }
+        });
+
+        GrupoBotonCambiarPR.add(RadioWorstFit);
+        RadioWorstFit.setText("WORST-FIT");
+        RadioWorstFit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RadioWorstFitActionPerformed(evt);
+            }
+        });
+
+        jLabel26.setText("Hacer clic en Guardar para guardar los cambios");
+
+        javax.swing.GroupLayout VentanaCambiarPRLayout = new javax.swing.GroupLayout(VentanaCambiarPR.getContentPane());
+        VentanaCambiarPR.getContentPane().setLayout(VentanaCambiarPRLayout);
+        VentanaCambiarPRLayout.setHorizontalGroup(
+            VentanaCambiarPRLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaCambiarPRLayout.createSequentialGroup()
+                .addGap(33, 33, 33)
+                .addGroup(VentanaCambiarPRLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(RadioFirstFit, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(VentanaCambiarPRLayout.createSequentialGroup()
+                        .addGroup(VentanaCambiarPRLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(RadioBestFit, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(RadioWorstFit, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+            .addGroup(VentanaCambiarPRLayout.createSequentialGroup()
+                .addGap(73, 73, 73)
+                .addComponent(jLabel21, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(77, Short.MAX_VALUE))
+            .addGroup(VentanaCambiarPRLayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel26, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        VentanaCambiarPRLayout.setVerticalGroup(
+            VentanaCambiarPRLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaCambiarPRLayout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel21)
+                .addGap(18, 18, 18)
+                .addComponent(RadioFirstFit)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(RadioBestFit)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(RadioWorstFit)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel26)
+                .addContainerGap(8, Short.MAX_VALUE))
+        );
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
@@ -1077,6 +1187,7 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonSalirRegistrosActionPerformed
 
     private void BotonCerrarAplicacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCerrarAplicacionActionPerformed
+        cerrarArchivo();
         System.exit(0);
     }//GEN-LAST:event_BotonCerrarAplicacionActionPerformed
 
@@ -1254,14 +1365,9 @@ public class Menu extends javax.swing.JFrame {
                     resultado.getGestor().cerrar();
 
                 } else {
-
-                    // No hubo cambios estructurales en el esquema.
-                    // Solo sincronizamos el siguiente ID de campo.
-                    enc.setSiguienteIdCampo(
-                            encTrabajo.getSiguienteIdCampo()
-                    );
-
-                    escritorMain.escribirEncabezado(enc);
+                    escritorMain.escribirEncabezado(encTrabajo);
+                    
+                    enc = encTrabajo;
 
                     // Recargar el encabezado para evitar referencias obsoletas.
                     encTrabajo = lectorMain.leerEncabezado();
@@ -1729,13 +1835,27 @@ public class Menu extends javax.swing.JFrame {
         Vector<Campo> campos = encTrabajo.getCampos();
 
         int campoSeleccionado = conseguirCampoConNombre(filaSeleccionada);
-        if (campos.get(campoSeleccionado).getId() == encTrabajo.getLlavePrimaria()) {
+        Campo campo = campos.get(campoSeleccionado);
+        
+        if (campo.getId() == encTrabajo.getLlavePrimaria()) {
             JOptionPane.showMessageDialog(this, "Este campo ya es la llave primaria.");
             return;
         }
+        
+        if (!campo.isObligatorio()) {
+            JOptionPane.showMessageDialog(this, "Este campo no puede ser llave primaria ya que no es obligatorio.");
+            return;
+        }
+        
+        switch (campo.getTipo().toLowerCase()) {
+            case "fecha", "booleano": {
+                JOptionPane.showMessageDialog(this, "Solo se aceptan texto, enteros y decimales de tipo para llave primaria.");
+                return;
+            }
+        }
 
-        encTrabajo.setLlavePrimaria(campos.get(campoSeleccionado).getId());
-        this.LabelCampoLlavePrimaria.setText("Campo Llave Primaria: " + campos.get(campoSeleccionado).getNombre());
+        encTrabajo.setLlavePrimaria(campo.getId());
+        this.LabelCampoLlavePrimaria.setText("Campo Llave Primaria: " + campo.getNombre());
         JOptionPane.showMessageDialog(this, "La llave primaria se cambió con éxito.");
     }//GEN-LAST:event_BotonCambiarLlavePrimariaActionPerformed
 
@@ -1756,6 +1876,11 @@ public class Menu extends javax.swing.JFrame {
     }//GEN-LAST:event_formWindowClosing
 
     private void BotonReconstruirGradoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonReconstruirGradoActionPerformed
+        if (archivoAbierto == null || encTrabajo == null || enc == null) {
+            JOptionPane.showMessageDialog(this, "Aún no hay ningún archivo abierto para reconstruir su índice.");
+            return;
+        }
+        
         if (!encTrabajo.mismoEsquema(enc)) {
             JOptionPane.showMessageDialog(this, "Hay cambios que cambian el esquema de los campos. Porfavor guarde para reconstruir los datos, o descarte cerrando el archivo.");
             return;
@@ -1787,6 +1912,56 @@ public class Menu extends javax.swing.JFrame {
             mostrarError("Error al cambiar el grado de índice: " + ex.getMessage());
         }
     }//GEN-LAST:event_BotonReconstruirGradoActionPerformed
+
+    private void BotonCambiarPRActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonCambiarPRActionPerformed
+        if (archivoAbierto == null || enc == null || encTrabajo == null) {
+            JOptionPane.showMessageDialog(this, "Aún no hay ningún archivo abierto para cambiar su politica de reutilización.");
+            return;
+        }
+        
+        if (!encTrabajo.mismoEsquema(enc)) {
+            JOptionPane.showMessageDialog(this, "Hay cambios de esquema en la organización de los campos. Guarde o descartelos cerrando el archivo.");
+            return;
+        }
+        
+        this.VentanaCambiarPR.setVisible(true);
+        Encabezado.REUTILIZACION politica = encTrabajo.getPoliticaAvail();
+        
+        switch (politica) {
+            case Encabezado.REUTILIZACION.FIRST_FIT: {
+                this.RadioFirstFit.setSelected(true);
+                break;
+            }
+            
+            case Encabezado.REUTILIZACION.BEST_FIT: {
+                this.RadioBestFit.setSelected(true);
+                break;
+            }
+            
+            case Encabezado.REUTILIZACION.WORST_FIT: {
+                this.RadioWorstFit.setSelected(true);
+                break;
+            }
+        }
+    }//GEN-LAST:event_BotonCambiarPRActionPerformed
+
+    private void RadioFirstFitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RadioFirstFitActionPerformed
+        if (this.RadioFirstFit.isSelected()) {
+            encTrabajo.setPoliticaAvail(Encabezado.REUTILIZACION.FIRST_FIT);
+        }
+    }//GEN-LAST:event_RadioFirstFitActionPerformed
+
+    private void RadioBestFitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RadioBestFitActionPerformed
+        if (this.RadioBestFit.isSelected()) {
+            encTrabajo.setPoliticaAvail(Encabezado.REUTILIZACION.BEST_FIT);
+        }
+    }//GEN-LAST:event_RadioBestFitActionPerformed
+
+    private void RadioWorstFitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RadioWorstFitActionPerformed
+        if (this.RadioWorstFit.isSelected()) {
+            encTrabajo.setPoliticaAvail(Encabezado.REUTILIZACION.WORST_FIT);
+        }
+    }//GEN-LAST:event_RadioWorstFitActionPerformed
 
     /**
      * @param args the command line arguments
@@ -2011,6 +2186,7 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JButton BotonCambiarLongMaxCampo;
     private javax.swing.JButton BotonCambiarLongitudMax;
     private javax.swing.JButton BotonCambiarNombreCampo;
+    private javax.swing.JButton BotonCambiarPR;
     private javax.swing.JButton BotonCambiarTipo;
     private javax.swing.JButton BotonCambiarTipoCampo;
     private javax.swing.JButton BotonCambiarValorDefecto;
@@ -2041,13 +2217,18 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JTextField FieldNombreCampo;
     private javax.swing.JTextField FieldReconstruirGrado;
     private javax.swing.JTextField FieldValorDefectoCampo;
+    private javax.swing.ButtonGroup GrupoBotonCambiarPR;
     private javax.swing.JLabel LabelCampoLlavePrimaria;
     private javax.swing.JLabel LabelEstadoAbierto;
     private javax.swing.JLabel LabelNombreBaseDatos;
     private javax.swing.JLabel LabelNombreMenuCampos;
+    private javax.swing.JRadioButton RadioBestFit;
+    private javax.swing.JRadioButton RadioFirstFit;
+    private javax.swing.JRadioButton RadioWorstFit;
     private javax.swing.JTable TablaRegistros;
     private javax.swing.JDialog VentanaAgregarCampo;
     private javax.swing.JDialog VentanaCambiarLongitudMax;
+    private javax.swing.JDialog VentanaCambiarPR;
     private javax.swing.JDialog VentanaCambiarTipo;
     private javax.swing.JDialog VentanaCambiarValorDefecto;
     private javax.swing.JDialog VentanaMenuArchivo;
@@ -2068,10 +2249,12 @@ public class Menu extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;

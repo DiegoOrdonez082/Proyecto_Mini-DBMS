@@ -157,14 +157,17 @@ public class ImportadorCSV {
                     return Double.parseDouble(valor);
 
                 case "booleano":
-                    if (valor.equals("1")) {
-                        return true;
-                    } else if (valor.equals("0")) {
-                        return false;
+                    switch (valor.toLowerCase()) {
+                        case "1", "true": {
+                            return true;
+                        }
+                        case "0", "false": {
+                            return false;
+                        }
+                        default:
+                            throw new IllegalArgumentException("El campo " + campo.getNombre() + " debe contener 0, 1, true o false.");
                     }
-
-                    throw new IllegalArgumentException("El campo " + campo.getNombre() + " debe contener 0 o 1.");
-
+                    
                 case "fecha":
                     return LocalDate.parse(valor, DateTimeFormatter.ofPattern("dd/MM/uuuu"));
 

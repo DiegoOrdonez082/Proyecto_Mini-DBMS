@@ -530,7 +530,6 @@ public class Reconstructor {
             return resultado;
 
         } catch (IOException | RuntimeException ex) {
-
             // Si la sustitución había comenzado, intentar recuperar los archivos originales desde sus respaldos.
             if (sustitucionIniciada) {
                 restaurarRespaldos(ex);

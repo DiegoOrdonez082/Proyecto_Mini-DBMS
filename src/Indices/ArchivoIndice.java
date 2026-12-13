@@ -81,7 +81,7 @@ public class ArchivoIndice {
     }
 
     private void serializarEncabezado() throws IOException {
-        // tipo [char], indiceUnico [boolean], estaVacio [boolean], grado [entero32]
+        // ID Campo [entero32], tipo [char], indiceUnico [boolean], estaVacio [boolean], grado [entero32]
         char tipo = obtenerTipoLlave();
 
         archivoIndice.escribirEntero32(idCampo);

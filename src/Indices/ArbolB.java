@@ -379,15 +379,8 @@ public class ArbolB<T extends Comparable<T>> {
         ++nodosVisitados;
 
         for (int i = 0; i <= nodo.cantidadLlaves; ++i) {
-            boolean visitar = true;
-
-            if (i > 0 && lteq(superior, nodo.llaves.get(i - 1))) {
-                visitar = false;
-            }
-
-            if (i < nodo.cantidadLlaves && gteq(inferior, nodo.llaves.get(i))) {
-                visitar = true;
-            }
+            boolean visitar = (i == 0 || gt(superior, nodo.llaves.get(i - 1))) &&
+                (i == nodo.cantidadLlaves || lt(inferior, nodo.llaves.get(i)));
 
             if (!nodo.esHoja && visitar) {
                 buscarRango(nodo.hijos.get(i), inferior, superior, resultados);
