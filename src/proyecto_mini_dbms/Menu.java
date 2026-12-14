@@ -561,7 +561,7 @@ public class Menu extends javax.swing.JFrame {
             }
         });
 
-        BotonCruzarArchivosRegistros.setText("Cruzar Archivos");
+        BotonCruzarArchivosRegistros.setText("Cruzar archivos");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);

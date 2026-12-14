@@ -665,7 +665,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="BotonCruzarArchivosRegistros">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Cruzar Archivos"/>
+                <Property name="text" type="java.lang.String" value="Cruzar archivos"/>
               </Properties>
             </Component>
           </SubComponents>

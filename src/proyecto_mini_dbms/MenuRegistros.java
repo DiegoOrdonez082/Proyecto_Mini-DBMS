@@ -17,6 +17,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -174,6 +175,10 @@ public class MenuRegistros extends javax.swing.JFrame {
         LabelIndexadaNodosVisitados = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jSeparator2 = new javax.swing.JSeparator();
+        VentanaExporar = new javax.swing.JDialog();
+        jLabel8 = new javax.swing.JLabel();
+        BtnJson = new javax.swing.JButton();
+        BtnXML = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -186,7 +191,7 @@ public class MenuRegistros extends javax.swing.JFrame {
         BotonBorrarRegistro = new javax.swing.JButton();
         BotonListarRegistros = new javax.swing.JButton();
         BotonCargarRegistros = new javax.swing.JButton();
-        BotonCruzarArchivos = new javax.swing.JButton();
+        BotonExportarArchivos = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
         FieldCambiarTamanioPagina = new javax.swing.JTextField();
         BotonCambiarTamanioPagina = new javax.swing.JButton();
@@ -196,7 +201,11 @@ public class MenuRegistros extends javax.swing.JFrame {
         jLabel2.setText("Indique el registro a eliminar con la llave primaria:");
 
         BotonConfirmarEliminarRegistro.setText("Eliminar");
-        BotonConfirmarEliminarRegistro.addActionListener(this::BotonConfirmarEliminarRegistroActionPerformed);
+        BotonConfirmarEliminarRegistro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonConfirmarEliminarRegistroActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout VentanaBorrarRegistroLayout = new javax.swing.GroupLayout(VentanaBorrarRegistro.getContentPane());
         VentanaBorrarRegistro.getContentPane().setLayout(VentanaBorrarRegistroLayout);
@@ -407,6 +416,48 @@ public class MenuRegistros extends javax.swing.JFrame {
                 .addContainerGap(32, Short.MAX_VALUE))
         );
 
+        jLabel8.setText("Elegir en que formato exportar");
+
+        BtnJson.setText("Json");
+        BtnJson.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                BtnJsonMouseClicked(evt);
+            }
+        });
+
+        BtnXML.setText("XML");
+        BtnXML.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                BtnXMLMouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout VentanaExporarLayout = new javax.swing.GroupLayout(VentanaExporar.getContentPane());
+        VentanaExporar.getContentPane().setLayout(VentanaExporarLayout);
+        VentanaExporarLayout.setHorizontalGroup(
+            VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaExporarLayout.createSequentialGroup()
+                .addGap(117, 117, 117)
+                .addGroup(VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(VentanaExporarLayout.createSequentialGroup()
+                        .addComponent(BtnJson)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(BtnXML))
+                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(169, Short.MAX_VALUE))
+        );
+        VentanaExporarLayout.setVerticalGroup(
+            VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaExporarLayout.createSequentialGroup()
+                .addGap(44, 44, 44)
+                .addComponent(jLabel8)
+                .addGap(18, 18, 18)
+                .addGroup(VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(BtnXML)
+                    .addComponent(BtnJson))
+                .addContainerGap(58, Short.MAX_VALUE))
+        );
+
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
@@ -435,52 +486,101 @@ public class MenuRegistros extends javax.swing.JFrame {
         BotonAnterior.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonAnterior.setText("Anterior");
         BotonAnterior.setEnabled(false);
-        BotonAnterior.addActionListener(this::BotonAnteriorActionPerformed);
+        BotonAnterior.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonAnteriorActionPerformed(evt);
+            }
+        });
 
         BotonSiguiente.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonSiguiente.setText("Siguiente");
         BotonSiguiente.setEnabled(false);
-        BotonSiguiente.addActionListener(this::BotonSiguienteActionPerformed);
+        BotonSiguiente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonSiguienteActionPerformed(evt);
+            }
+        });
 
         BotonIntroducirRegistro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonIntroducirRegistro.setText("Introducir Registro");
-        BotonIntroducirRegistro.addActionListener(this::BotonIntroducirRegistroActionPerformed);
+        BotonIntroducirRegistro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonIntroducirRegistroActionPerformed(evt);
+            }
+        });
 
         BotonBuscar.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonBuscar.setText("Buscar");
-        BotonBuscar.addActionListener(this::BotonBuscarActionPerformed);
+        BotonBuscar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonBuscarActionPerformed(evt);
+            }
+        });
 
         BotonModificarRegistro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonModificarRegistro.setText("Modificar registro");
-        BotonModificarRegistro.addActionListener(this::BotonModificarRegistroActionPerformed);
+        BotonModificarRegistro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonModificarRegistroActionPerformed(evt);
+            }
+        });
 
         BotonBorrarRegistro.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonBorrarRegistro.setText("Borrar registro");
-        BotonBorrarRegistro.addActionListener(this::BotonBorrarRegistroActionPerformed);
+        BotonBorrarRegistro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonBorrarRegistroActionPerformed(evt);
+            }
+        });
 
         BotonListarRegistros.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonListarRegistros.setText("Listar Registros");
-        BotonListarRegistros.addActionListener(this::BotonListarRegistrosActionPerformed);
+        BotonListarRegistros.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonListarRegistrosActionPerformed(evt);
+            }
+        });
 
         BotonCargarRegistros.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         BotonCargarRegistros.setText("Cargar Registros (CSV)");
-        BotonCargarRegistros.addActionListener(this::BotonCargarRegistrosActionPerformed);
+        BotonCargarRegistros.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonCargarRegistrosActionPerformed(evt);
+            }
+        });
 
-        BotonCruzarArchivos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        BotonCruzarArchivos.setText("Cruzar Archivos");
+        BotonExportarArchivos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        BotonExportarArchivos.setText("Exportar Archivos");
+        BotonExportarArchivos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                BotonExportarArchivosMouseClicked(evt);
+            }
+        });
 
         jLabel3.setText("Cambiar tamaño de página:");
 
         FieldCambiarTamanioPagina.setText("30");
 
         BotonCambiarTamanioPagina.setText("Cambiar");
-        BotonCambiarTamanioPagina.addActionListener(this::BotonCambiarTamanioPaginaActionPerformed);
+        BotonCambiarTamanioPagina.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonCambiarTamanioPaginaActionPerformed(evt);
+            }
+        });
 
         BotonMetricasEspacio.setText("Métricas de Espacio");
-        BotonMetricasEspacio.addActionListener(this::BotonMetricasEspacioActionPerformed);
+        BotonMetricasEspacio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonMetricasEspacioActionPerformed(evt);
+            }
+        });
 
         BotonMetricasBusqueda.setText("Métricas de Búsqueda");
-        BotonMetricasBusqueda.addActionListener(this::BotonMetricasBusquedaActionPerformed);
+        BotonMetricasBusqueda.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BotonMetricasBusquedaActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -519,7 +619,7 @@ public class MenuRegistros extends javax.swing.JFrame {
                             .addComponent(BotonModificarRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
                             .addComponent(BotonBorrarRegistro, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
                             .addComponent(BotonListarRegistros, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE)
-                            .addComponent(BotonCruzarArchivos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE))))
+                            .addComponent(BotonExportarArchivos, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 162, Short.MAX_VALUE))))
                 .addGap(13, 13, 13))
         );
         jPanel1Layout.setVerticalGroup(
@@ -550,7 +650,7 @@ public class MenuRegistros extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(BotonCargarRegistros, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(BotonCruzarArchivos, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(BotonExportarArchivos, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
@@ -852,6 +952,31 @@ public class MenuRegistros extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Antes de ver la comparación entre búsquedas primero defina los criterios usando el botón de 'Buscar'.");
         }
     }//GEN-LAST:event_BotonMetricasBusquedaActionPerformed
+
+    private void BotonExportarArchivosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BotonExportarArchivosMouseClicked
+        if (!BotonExportarArchivos.isEnabled() || !SwingUtilities.isLeftMouseButton(evt)) {
+            return;
+        }
+        abrirVentanaExportar();
+    }//GEN-LAST:event_BotonExportarArchivosMouseClicked
+
+    private void BtnJsonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BtnJsonMouseClicked
+        if (!BtnJson.isEnabled() || !SwingUtilities.isLeftMouseButton(evt)) {
+            return;
+        }
+        VentanaExporar.setVisible(false);
+        VentanaExporar.dispose();
+        ejecutarExportacion(false);
+    }//GEN-LAST:event_BtnJsonMouseClicked
+
+    private void BtnXMLMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_BtnXMLMouseClicked
+        if (!BtnXML.isEnabled() || !SwingUtilities.isLeftMouseButton(evt)) {
+            return;
+        }
+        VentanaExporar.setVisible(false);
+        VentanaExporar.dispose();
+        ejecutarExportacion(true);
+    }//GEN-LAST:event_BtnXMLMouseClicked
 
     private void ejecutarBuscar() {
         Vector<Campo> campos = enc.getCampos();
@@ -1387,9 +1512,254 @@ public class MenuRegistros extends javax.swing.JFrame {
         modelTablaReg.setRowCount(0);
 
         resultadoActual = null;
+        resultadoBusquedaSecuencial = null;
+        resultadoBusquedaRango = null;
+        tipoVistaActual = TipoVista.NINGUNA;
 
         BotonAnterior.setEnabled(false);
         BotonSiguiente.setEnabled(false);
+    }
+
+    private boolean validarEstadoParaExportar() {
+        if (archivo == null || !archivo.estaAbierto() || gestorReg == null || enc == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No hay un archivo abierto ni un gestor de registros activo para exportar.",
+                    "Exportar archivos",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return false;
+        }
+
+        if (enc.getCampos() == null || enc.getCampos().isEmpty()) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "El archivo actual no posee campos definidos para exportar.",
+                    "Exportar archivos",
+                    JOptionPane.WARNING_MESSAGE
+            );
+            return false;
+        }
+
+        return true;
+    }
+
+    private void abrirVentanaExportar() {
+        if (!validarEstadoParaExportar()) {
+            return;
+        }
+
+        VentanaExporar.pack();
+        VentanaExporar.setLocationRelativeTo(this);
+        VentanaExporar.setVisible(true);
+    }
+
+    private boolean hayBusquedaActivaEnVista() {
+        if (!hayCriteriosBusqueda
+                || enc == null
+                || indiceCampoBusqueda < 0
+                || indiceCampoBusqueda >= enc.getCampos().size()) {
+            return false;
+        }
+
+        switch (tipoVistaActual) {
+            case BUSQUEDA_EXACTA:
+            case BUSQUEDA_RANGO:
+            case BUSQUEDA_SECUENCIAL:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private void ejecutarExportacion(boolean exportarXml) {
+        if (!validarEstadoParaExportar()) {
+            return;
+        }
+
+        boolean exportarSoloBusqueda = false;
+
+        if (hayBusquedaActivaEnVista()) {
+            Campo campoFiltro = enc.getCampos().get(indiceCampoBusqueda);
+            String descripcionCriterio = busquedaExacta
+                    ? ("'" + campoFiltro.getNombre() + "' = " + valorInferiorBusqueda)
+                    : ("'" + campoFiltro.getNombre() + "' entre " + valorInferiorBusqueda + " y " + valorSuperiorBusqueda);
+
+            Object[] opciones = {
+                "Resultados de búsqueda actual",
+                "Archivo completo",
+                "Cancelar"
+            };
+
+            int seleccion = JOptionPane.showOptionDialog(
+                    this,
+                    "Hay una búsqueda activa (" + descripcionCriterio + ").\n¿Qué registros deseas exportar?",
+                    "Alcance de exportación",
+                    JOptionPane.YES_NO_CANCEL_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    null,
+                    opciones,
+                    opciones[0]
+            );
+
+            if (seleccion == 0) {
+                exportarSoloBusqueda = true;
+            } else if (seleccion == 1) {
+                exportarSoloBusqueda = false;
+            } else {
+                return;
+            }
+        }
+
+        File destino = seleccionarDestinoExportacion(exportarXml, exportarSoloBusqueda);
+        if (destino == null) {
+            return;
+        }
+
+        int tamLote = Math.max(TAM_PAGINA, ExportadorJSON.TAM_LOTE_DEFECTO);
+
+        try {
+            FuenteExportacion fuente = exportarSoloBusqueda
+                    ? construirFuenteBusquedaActiva(tamLote)
+                    : FuenteExportacion.archivoCompleto(enc, gestorReg, tamLote);
+
+            ResultadoExportacion resultado;
+            if (exportarXml) {
+                ExportadorXML exportadorXml = new ExportadorXML();
+                resultado = exportadorXml.exportar(fuente, destino);
+            } else {
+                ExportadorJSON exportadorJson = new ExportadorJSON();
+                resultado = exportadorJson.exportar(fuente, destino);
+            }
+
+            String origenTexto = exportarSoloBusqueda
+                    ? "Resultados de búsqueda actual"
+                    : "Archivo completo";
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Exportación completada con éxito.\n"
+                    + "Origen: " + origenTexto + "\n"
+                    + resultado.generarResumen(),
+                    "Exportación exitosa",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+        } catch (Exception ex) {
+            mostrarError("No se pudo completar la exportación:\n" + ex.getMessage());
+        }
+    }
+
+    private FuenteExportacion construirFuenteBusquedaActiva(int tamLote) throws IOException {
+        Vector<Campo> campos = enc.getCampos();
+        Campo campo = campos.get(indiceCampoBusqueda);
+
+        Object inferior = convertirValorCampo(campo, valorInferiorBusqueda, true);
+        Object superior;
+
+        if (!busquedaExacta) {
+            superior = convertirValorCampo(campo, valorSuperiorBusqueda, true);
+            if (((Comparable) inferior).compareTo(superior) > 0) {
+                throw new IllegalArgumentException("El valor inferior no puede ser mayor que el superior.");
+            }
+        } else {
+            superior = inferior;
+        }
+
+        int posicionPK = enc.getIndiceCampoPorId(enc.getLlavePrimaria());
+        if (indiceCampoBusqueda == posicionPK) {
+            Llave llaveInf = new Llave((Comparable) inferior, 0);
+            Llave llaveSup = new Llave((Comparable) superior, 0);
+            return FuenteExportacion.busquedaIndexada(enc, gestorReg, llaveInf, llaveSup, tamLote);
+        }
+
+        return FuenteExportacion.busquedaSecuencial(
+                enc,
+                gestorReg,
+                indiceCampoBusqueda,
+                (Comparable) inferior,
+                (Comparable) superior,
+                tamLote
+        );
+    }
+
+    private File seleccionarDestinoExportacion(boolean exportarXml, boolean exportarSoloBusqueda) {
+        JFileChooser selector = new JFileChooser();
+        File carpetaBase = archivo.getCarpeta();
+        if (carpetaBase != null && carpetaBase.isDirectory()) {
+            selector.setCurrentDirectory(carpetaBase);
+        }
+
+        String extension = exportarXml ? ".xml" : ".json";
+        if (exportarXml) {
+            selector.setDialogTitle("Guardar exportación XML (+ esquema XSD)");
+            selector.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos XML (*.xml)", "xml"));
+        } else {
+            selector.setDialogTitle("Guardar exportación JSON");
+            selector.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Archivos JSON (*.json)", "json"));
+        }
+
+        String nombreBase = (enc.getNombreArchivo() == null || enc.getNombreArchivo().trim().isEmpty())
+                ? "exportacion"
+                : enc.getNombreArchivo().trim();
+        if (nombreBase.toLowerCase().endsWith(".dat") && nombreBase.length() > 4) {
+            nombreBase = nombreBase.substring(0, nombreBase.length() - 4);
+        }
+        if (exportarSoloBusqueda) {
+            nombreBase += "_busqueda";
+        }
+
+        selector.setSelectedFile(
+                carpetaBase != null
+                        ? new File(carpetaBase, nombreBase + extension)
+                        : new File(nombreBase + extension)
+        );
+
+        int respuesta = selector.showSaveDialog(this);
+        if (respuesta != JFileChooser.APPROVE_OPTION) {
+            return null;
+        }
+
+        File seleccionado = selector.getSelectedFile();
+        if (seleccionado == null) {
+            return null;
+        }
+
+        if (!seleccionado.getName().toLowerCase().endsWith(extension)) {
+            File padre = seleccionado.getParentFile();
+            seleccionado = (padre != null)
+                    ? new File(padre, seleccionado.getName() + extension)
+                    : new File(seleccionado.getName() + extension);
+        }
+
+        File xsdAsociado = exportarXml ? ExportadorXML.derivarArchivoXsd(seleccionado) : null;
+        boolean existePrincipal = seleccionado.exists();
+        boolean existeXsd = xsdAsociado != null && xsdAsociado.exists();
+
+        if (existePrincipal || existeXsd) {
+            StringBuilder aviso = new StringBuilder("Ya existe en disco:\n");
+            if (existePrincipal) {
+                aviso.append("- ").append(seleccionado.getName()).append("\n");
+            }
+            if (existeXsd) {
+                aviso.append("- ").append(xsdAsociado.getName()).append("\n");
+            }
+            aviso.append("¿Deseas sobrescribirlo?");
+
+            int confirmar = JOptionPane.showConfirmDialog(
+                    this,
+                    aviso.toString(),
+                    "Confirmar sobrescritura",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            if (confirmar != JOptionPane.YES_OPTION) {
+                return null;
+            }
+        }
+
+        return seleccionado;
     }
     
     private String formatearValorCampo(Campo campo, Object valor) {
@@ -1429,13 +1799,15 @@ public class MenuRegistros extends javax.swing.JFrame {
     private javax.swing.JButton BotonCambiarTamanioPagina;
     private javax.swing.JButton BotonCargarRegistros;
     private javax.swing.JButton BotonConfirmarEliminarRegistro;
-    private javax.swing.JButton BotonCruzarArchivos;
+    private javax.swing.JButton BotonExportarArchivos;
     private javax.swing.JButton BotonIntroducirRegistro;
     private javax.swing.JButton BotonListarRegistros;
     private javax.swing.JButton BotonMetricasBusqueda;
     private javax.swing.JButton BotonMetricasEspacio;
     private javax.swing.JButton BotonModificarRegistro;
     private javax.swing.JButton BotonSiguiente;
+    private javax.swing.JButton BtnJson;
+    private javax.swing.JButton BtnXML;
     private javax.swing.JTextField FieldBorrarRegistro;
     private javax.swing.JTextField FieldCambiarTamanioPagina;
     private javax.swing.JLabel LabelBytesLibres;
@@ -1455,6 +1827,7 @@ public class MenuRegistros extends javax.swing.JFrame {
     private javax.swing.JLabel LabelTamanioTotal;
     private javax.swing.JTable TablaRegistros;
     private javax.swing.JDialog VentanaBorrarRegistro;
+    private javax.swing.JDialog VentanaExporar;
     private javax.swing.JDialog VentanaMetricasBusquedas;
     private javax.swing.JDialog VentanaMetricasEspacio;
     private javax.swing.JLabel jLabel1;
@@ -1464,6 +1837,7 @@ public class MenuRegistros extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator1;
