@@ -157,11 +157,22 @@ public class Encabezado {
         if (otro == null) {
             return false;
         }
+        
+        boolean mismoEsquemaCampos = otro.campos.size() == campos.size();
+
+        if (mismoEsquemaCampos) {
+            for (int i = 0; i < campos.size(); ++i) {
+                if (!campos.get(i).dentroMismoEsquema(otro.campos.get(i))) {
+                    mismoEsquemaCampos = false;
+                    break;
+                }
+            }
+        }
 
         return Objects.equals(nombreArchivo, otro.nombreArchivo)
-                && siguienteIdCampo == otro.siguienteIdCampo
+                // && siguienteIdCampo == otro.siguienteIdCampo
                 && llavePrimaria == otro.llavePrimaria
-                && Objects.equals(campos, otro.campos)
+                && mismoEsquemaCampos
                 && ordenArbol == otro.ordenArbol
                 && unico == otro.unico
                 && Objects.equals(nombreArchivoIndice, otro.nombreArchivoIndice);

@@ -187,6 +187,23 @@ public class GestorRegistros {
                 lectorSecuencial.posicionar(offsetInicial);
 
                 Vector<Registro> resultados = new Vector<>();
+                
+                // Busqueda exacta con llave primaria: Asume que solo hay un registro coincidente
+                if (aplicarFiltro && inferior.compareTo(superior) == 0 &&
+                        enc.getIndiceCampoPorId(enc.getLlavePrimaria()) == indiceCampo) {
+                    Registro registro = buscarSiguienteCoincidencia();
+
+                    if (registro != null) {
+                        resultados.add(registro);
+                    }
+                    
+                    haySiguiente = false;
+                    siguienteOffset = -1;
+                    
+                    registrosActuales = resultados;
+                    paginaActual = pagina;
+                    return;
+                }
 
                 // Recopilar como máximo tamanioPagina coincidencias
                 while (resultados.size() < tamanioPagina) {
@@ -548,7 +565,7 @@ public class GestorRegistros {
             archivo.buscar(offset);
             int bytesHueco = archivo.leerEntero16();
 
-            // Buscar vecinos para posible fusion:
+            // Buscar vecinos para posible fusión:
             fusionarHueco(offset, bytesHueco);
         } catch (IOException ex) {
             throw new IOException("Error al liberar el registro indicado.", ex);

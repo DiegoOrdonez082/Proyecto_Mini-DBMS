@@ -162,4 +162,24 @@ public class Lector {
         archivo.buscar(offset);
         return archivo.leerEntero16();
     }
+    
+    public int contarHuecos() throws IOException {
+        Encabezado encLeido = leerEncabezado();
+        int actual = encLeido.getCabeza();
+        int longitudArchivo = archivo.longitudArchivo();
+        
+        int huecos = 0;
+        
+        while (actual != -1) {
+            ++huecos;
+            archivo.buscar(actual + 3);
+            actual = archivo.leerEntero32();
+            
+            if (huecos > longitudArchivo / 13) {
+                return -1;
+            }
+        }
+        
+        return huecos;
+    }
 }

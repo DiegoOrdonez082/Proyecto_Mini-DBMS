@@ -1,0 +1,14 @@
+Se utilizó Apache NetBeans como IDE para desarrollar el proyecto.
+
+Se recomienda utilizar JDK 26 para la compilación del proyecto.
+
+Para compilar, puede abrir NetBeans y abrir la carpeta donde extrae el ZIP del proyecto, y finalmente dar clic al botón de 'Run project', para que el IDE compile y ejecute la aplicación. 
+
+Como utilizar los datos de prueba:
+En el proyecto existe una carpeta 'ArchivosPrueba'. Esta incluye archivos .dat con su índice .idx vacíos, solamente se almacena la información de encabezado y la definición de los campos.
+
+Para usar estos archivos, cree una copia de tanto el archivo .dat como el archivo .idx en el directorio principal del proyecto, abra la aplicación, vaya al menú de archivos y seleccione la opción 'Generar datos de prueba' que le abrirá un selector de carpeta. Ubíquese en la carpeta principal del proyecto y acepte. El generador creará datos aleatorios para cada uno de los archivos: Aeropuertos, Vuelos, Pasajeros y Reservas, y le avisará cuando termine la operación para que después usted pueda abrir los archivos .dat con normalidad.
+
+Además, se incluye una estructura similar con un archivo ArchivoPeso.dat y su índice .idx, con un CSV para poder utilizar la opción de importación mediante CSV. Para esto, copie el .dat como .idx al directorio principal del proyecto, y vaya al menú de registros después de abrir el archivo, y presione la opción de Cargar Registros (CSV), seleccione el CSV respectivo y finalmente se le va a agregar los registros de prueba.
+
+Aclaración: Para importar un CSV, el formato esperado es que en cada posición este el dato específico, separado por comas, donde cada línea es un registro. No necesita información del encabezado o de los campos presentes.

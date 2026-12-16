@@ -82,6 +82,21 @@ public class Campo {
         
         return true;
     }
+    
+    public boolean dentroMismoEsquema(Campo nuevoCampo) {
+        if (nuevoCampo == null) {
+            return false;
+        }
+        
+        if (!this.tipo.equals(nuevoCampo.tipo)
+                || this.longitudMaxima != nuevoCampo.longitudMaxima
+                || this.obligatorio != nuevoCampo.obligatorio
+                || this.id != nuevoCampo.id) {
+            return false;
+        }
+        
+        return true;
+    }
 
     public int getId() {
         return id;

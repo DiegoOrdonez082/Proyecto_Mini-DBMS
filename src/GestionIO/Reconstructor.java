@@ -1061,6 +1061,7 @@ public class Reconstructor {
         if (encTemporal.getRegistrosActivos() != registrosCopiados) {
             throw new IOException("La cantidad de registros del archivo temporal es inconsistente.");
         }
+        
     }
 
     private Encabezado prepararEncabezado(Encabezado original) {

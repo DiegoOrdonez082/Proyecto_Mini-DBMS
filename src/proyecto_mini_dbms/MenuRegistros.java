@@ -175,7 +175,7 @@ public class MenuRegistros extends javax.swing.JFrame {
         LabelIndexadaNodosVisitados = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         jSeparator2 = new javax.swing.JSeparator();
-        VentanaExporar = new javax.swing.JDialog();
+        VentanaExportar = new javax.swing.JDialog();
         jLabel8 = new javax.swing.JLabel();
         BtnJson = new javax.swing.JButton();
         BtnXML = new javax.swing.JButton();
@@ -197,6 +197,9 @@ public class MenuRegistros extends javax.swing.JFrame {
         BotonCambiarTamanioPagina = new javax.swing.JButton();
         BotonMetricasEspacio = new javax.swing.JButton();
         BotonMetricasBusqueda = new javax.swing.JButton();
+
+        VentanaBorrarRegistro.setModal(true);
+        VentanaBorrarRegistro.setResizable(false);
 
         jLabel2.setText("Indique el registro a eliminar con la llave primaria:");
 
@@ -234,6 +237,9 @@ public class MenuRegistros extends javax.swing.JFrame {
                 .addComponent(BotonConfirmarEliminarRegistro)
                 .addContainerGap(24, Short.MAX_VALUE))
         );
+
+        VentanaMetricasEspacio.setModal(true);
+        VentanaMetricasEspacio.setResizable(false);
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setText("Métricas de Espacio del Archivo");
@@ -320,6 +326,9 @@ public class MenuRegistros extends javax.swing.JFrame {
                 .addComponent(LabelPorcentajeEspacioLibre2)
                 .addGap(27, 27, 27))
         );
+
+        VentanaMetricasBusquedas.setModal(true);
+        VentanaMetricasBusquedas.setResizable(false);
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setText("Comparación de Búsqueda Indexada contra Secuencial");
@@ -416,6 +425,9 @@ public class MenuRegistros extends javax.swing.JFrame {
                 .addContainerGap(32, Short.MAX_VALUE))
         );
 
+        VentanaExportar.setModal(true);
+        VentanaExportar.setResizable(false);
+
         jLabel8.setText("Elegir en que formato exportar");
 
         BtnJson.setText("Json");
@@ -432,30 +444,31 @@ public class MenuRegistros extends javax.swing.JFrame {
             }
         });
 
-        javax.swing.GroupLayout VentanaExporarLayout = new javax.swing.GroupLayout(VentanaExporar.getContentPane());
-        VentanaExporar.getContentPane().setLayout(VentanaExporarLayout);
-        VentanaExporarLayout.setHorizontalGroup(
-            VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(VentanaExporarLayout.createSequentialGroup()
-                .addGap(117, 117, 117)
-                .addGroup(VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(VentanaExporarLayout.createSequentialGroup()
-                        .addComponent(BtnJson)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(BtnXML))
-                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(169, Short.MAX_VALUE))
+        javax.swing.GroupLayout VentanaExportarLayout = new javax.swing.GroupLayout(VentanaExportar.getContentPane());
+        VentanaExportar.getContentPane().setLayout(VentanaExportarLayout);
+        VentanaExportarLayout.setHorizontalGroup(
+            VentanaExportarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaExportarLayout.createSequentialGroup()
+                .addGap(61, 61, 61)
+                .addComponent(BtnJson)
+                .addGap(78, 78, 78)
+                .addComponent(BtnXML)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, VentanaExportarLayout.createSequentialGroup()
+                .addContainerGap(83, Short.MAX_VALUE)
+                .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
-        VentanaExporarLayout.setVerticalGroup(
-            VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(VentanaExporarLayout.createSequentialGroup()
-                .addGap(44, 44, 44)
+        VentanaExportarLayout.setVerticalGroup(
+            VentanaExportarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(VentanaExportarLayout.createSequentialGroup()
+                .addGap(31, 31, 31)
                 .addComponent(jLabel8)
-                .addGap(18, 18, 18)
-                .addGroup(VentanaExporarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGap(31, 31, 31)
+                .addGroup(VentanaExportarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(BtnXML)
                     .addComponent(BtnJson))
-                .addContainerGap(58, Short.MAX_VALUE))
+                .addContainerGap(22, Short.MAX_VALUE))
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -593,15 +606,15 @@ public class MenuRegistros extends javax.swing.JFrame {
                         .addComponent(jScrollPane1)
                         .addGap(18, 18, 18))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(240, 240, 240)
+                        .addContainerGap(240, Short.MAX_VALUE)
                         .addComponent(BotonAnterior, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(141, 141, 141)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 141, Short.MAX_VALUE)
                         .addComponent(BotonSiguiente, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 227, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(67, 67, 67)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(BotonMetricasBusqueda)
                         .addGap(4, 4, 4)))
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -798,8 +811,6 @@ public class MenuRegistros extends javax.swing.JFrame {
     }//GEN-LAST:event_BotonBuscarActionPerformed
 
     private void BotonBorrarRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonBorrarRegistroActionPerformed
-        this.VentanaBorrarRegistro.setVisible(true);
-        
         int fila = TablaRegistros.getSelectedRow();
         if (fila != -1) {
             int llavePrimaria = enc.getLlavePrimaria();
@@ -810,6 +821,8 @@ public class MenuRegistros extends javax.swing.JFrame {
             
             FieldBorrarRegistro.setText(llave);
         }
+        
+        this.VentanaBorrarRegistro.setVisible(true);
     }//GEN-LAST:event_BotonBorrarRegistroActionPerformed
 
     private void BotonConfirmarEliminarRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonConfirmarEliminarRegistroActionPerformed
@@ -858,7 +871,7 @@ public class MenuRegistros extends javax.swing.JFrame {
         }
         
         TAM_PAGINA = tamanio;
-        JOptionPane.showMessageDialog(this, "Tamaño de página cambiado con éxito.");
+        JOptionPane.showMessageDialog(this, "Tamaño de página cambiado con éxito. Vuelva a hacer la búsqueda/lista para ver el cambio.");
     }//GEN-LAST:event_BotonCambiarTamanioPaginaActionPerformed
 
     private void BotonMetricasEspacioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BotonMetricasEspacioActionPerformed
@@ -964,8 +977,8 @@ public class MenuRegistros extends javax.swing.JFrame {
         if (!BtnJson.isEnabled() || !SwingUtilities.isLeftMouseButton(evt)) {
             return;
         }
-        VentanaExporar.setVisible(false);
-        VentanaExporar.dispose();
+        VentanaExportar.setVisible(false);
+        VentanaExportar.dispose();
         ejecutarExportacion(false);
     }//GEN-LAST:event_BtnJsonMouseClicked
 
@@ -973,8 +986,8 @@ public class MenuRegistros extends javax.swing.JFrame {
         if (!BtnXML.isEnabled() || !SwingUtilities.isLeftMouseButton(evt)) {
             return;
         }
-        VentanaExporar.setVisible(false);
-        VentanaExporar.dispose();
+        VentanaExportar.setVisible(false);
+        VentanaExportar.dispose();
         ejecutarExportacion(true);
     }//GEN-LAST:event_BtnXMLMouseClicked
 
@@ -1140,7 +1153,7 @@ public class MenuRegistros extends javax.swing.JFrame {
                 valorInicial = formatearValorCampo(campo, valor);
             }
 
-            entradas[i] = new JTextField(valorInicial);
+            entradas[i] = new JTextField(valorInicial, 30);
             panel.add(entradas[i]);
         }
 
@@ -1441,11 +1454,11 @@ public class MenuRegistros extends javax.swing.JFrame {
                 case "Texto":
                     int longitudMaxima = campo.getLongitudMaxima();
 
-                    if (longitudMaxima != -1 && texto.length() > longitudMaxima) {
+                    if (longitudMaxima != -1 && Archivo.longitudDe(texto) > longitudMaxima) {
                         throw new IllegalArgumentException(
                                 "El campo '" + campo.getNombre()
                                 + "' supera su longitud máxima de "
-                                + longitudMaxima + " caracteres."
+                                + longitudMaxima + " bytes."
                         );
                     }
 
@@ -1549,9 +1562,9 @@ public class MenuRegistros extends javax.swing.JFrame {
             return;
         }
 
-        VentanaExporar.pack();
-        VentanaExporar.setLocationRelativeTo(this);
-        VentanaExporar.setVisible(true);
+        VentanaExportar.pack();
+        VentanaExportar.setLocationRelativeTo(this);
+        VentanaExportar.setVisible(true);
     }
 
     private boolean hayBusquedaActivaEnVista() {
@@ -1827,7 +1840,7 @@ public class MenuRegistros extends javax.swing.JFrame {
     private javax.swing.JLabel LabelTamanioTotal;
     private javax.swing.JTable TablaRegistros;
     private javax.swing.JDialog VentanaBorrarRegistro;
-    private javax.swing.JDialog VentanaExporar;
+    private javax.swing.JDialog VentanaExportar;
     private javax.swing.JDialog VentanaMetricasBusquedas;
     private javax.swing.JDialog VentanaMetricasEspacio;
     private javax.swing.JLabel jLabel1;
